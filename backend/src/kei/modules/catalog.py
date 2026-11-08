@@ -1,0 +1,313 @@
+import hashlib
+import json
+import re
+from datetime import UTC
+from pathlib import Path
+from typing import cast
+from uuid import UUID
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session, sessionmaker
+
+from kei.adapters.blobs import BlobStore
+from kei.adapters.database import Asset, AssetVersion, PublicationEvent, Source
+from kei.contracts.catalog import (
+    AssetInput,
+    AssetKind,
+    AssetRead,
+    ImportMetadata,
+    QualityReport,
+    SourceApproval,
+    SourceInput,
+    SourceRead,
+    VersionRead,
+    VersionStatus,
+)
+from kei.processing.quality import inspect_content
+
+
+class CatalogError(Exception):
+    def __init__(self, status: int, detail: str) -> None:
+        self.status = status
+        self.detail = detail
+
+
+class Catalog:
+    def __init__(
+        self, sessions: sessionmaker[Session], blobs: BlobStore, max_upload_bytes: int
+    ) -> None:
+        self.sessions = sessions
+        self.blobs = blobs
+        self.max_upload_bytes = max_upload_bytes
+
+    def create_source(self, data: SourceInput) -> SourceRead:
+        with self.sessions.begin() as session:
+            source = Source(
+                name=data.name,
+                origin_url=str(data.origin_url) if data.origin_url else None,
+                license_name=data.license_name,
+                usage_notes=data.usage_notes,
+                approved_for_use=data.approved_for_use,
+            )
+            session.add(source)
+            session.flush()
+            return SourceRead.model_validate(source)
+
+    def list_sources(self, limit: int, offset: int) -> list[SourceRead]:
+        with self.sessions() as session:
+            rows = session.scalars(
+                select(Source)
+                .order_by(Source.created_at, Source.id)
+                .limit(limit)
+                .offset(offset)
+            )
+            return [SourceRead.model_validate(row) for row in rows]
+
+    def approve_source(self, source_id: UUID, data: SourceApproval) -> SourceRead:
+        with self.sessions.begin() as session:
+            source = session.scalar(
+                select(Source).where(Source.id == source_id).with_for_update()
+            )
+            if source is None:
+                raise CatalogError(404, "来源不存在。")
+            source.approved_for_use = data.approved_for_use
+            if "license_name" in data.model_fields_set:
+                source.license_name = data.license_name
+            if "usage_notes" in data.model_fields_set:
+                source.usage_notes = data.usage_notes
+            session.flush()
+            return SourceRead.model_validate(source)
+
+    def create_asset(self, data: AssetInput) -> AssetRead:
+        with self.sessions.begin() as session:
+            if session.get(Source, data.source_id) is None:
+                raise CatalogError(404, "来源不存在。")
+            asset = Asset(source_id=data.source_id, name=data.name, kind=data.kind)
+            session.add(asset)
+            session.flush()
+            return AssetRead.model_validate(asset)
+
+    def list_assets(self, limit: int, offset: int) -> list[AssetRead]:
+        with self.sessions() as session:
+            rows = session.scalars(
+                select(Asset)
+                .order_by(Asset.created_at, Asset.id)
+                .limit(limit)
+                .offset(offset)
+            )
+            return [AssetRead.model_validate(row) for row in rows]
+
+    def get_asset(self, asset_id: UUID) -> AssetRead:
+        with self.sessions() as session:
+            return AssetRead.model_validate(self._asset(session, asset_id))
+
+    @staticmethod
+    def _asset(session: Session, asset_id: UUID, *, lock: bool = False) -> Asset:
+        query = select(Asset).where(Asset.id == asset_id)
+        asset = session.scalar(query.with_for_update() if lock else query)
+        if asset is None:
+            raise CatalogError(404, "资产不存在。")
+        return asset
+
+    @staticmethod
+    def _version(
+        session: Session, version_id: UUID, *, lock: bool = False
+    ) -> AssetVersion:
+        query = select(AssetVersion).where(AssetVersion.id == version_id)
+        version = session.scalar(query.with_for_update() if lock else query)
+        if version is None:
+            raise CatalogError(404, "版本不存在。")
+        return version
+
+    @staticmethod
+    def _last_event(session: Session, version_id: UUID) -> PublicationEvent | None:
+        return session.scalar(
+            select(PublicationEvent)
+            .where(PublicationEvent.version_id == version_id)
+            .order_by(PublicationEvent.id.desc())
+            .limit(1)
+        )
+
+    @staticmethod
+    def _source_allowed(source: Source) -> bool:
+        return source.approved_for_use and bool(
+            source.license_name and source.license_name.strip()
+        )
+
+    def _view(self, session: Session, version: AssetVersion) -> VersionRead:
+        asset = self._asset(session, version.asset_id)
+        source = session.get(Source, asset.source_id)
+        if source is None:
+            raise CatalogError(409, "版本的来源记录缺失。")
+        event = self._last_event(session, version.id)
+        status = (
+            event.action
+            if event
+            else ("ready" if version.quality_status == "passed" else "quarantined")
+        )
+        return VersionRead(
+            id=version.id,
+            asset_id=version.asset_id,
+            number=version.number,
+            content_sha256=version.content_sha256,
+            byte_size=version.byte_size,
+            original_filename=version.original_filename,
+            media_type=version.media_type,
+            upstream_version=version.upstream_version,
+            source_published_at=version.source_published_at,
+            acquired_at=version.acquired_at,
+            quality=QualityReport.model_validate(version.quality_report),
+            status=cast(VersionStatus, status),
+            download_allowed=status == "published" and self._source_allowed(source),
+        )
+
+    def import_version(
+        self, asset_id: UUID, content: bytes, key: str, metadata: ImportMetadata
+    ) -> VersionRead:
+        if not re.fullmatch(r"[A-Za-z0-9._:-]{1,128}", key):
+            raise CatalogError(422, "幂等键格式无效。")
+        if len(content) > self.max_upload_bytes:
+            raise CatalogError(413, "文件超过上传大小限制。")
+        with self.sessions() as session:
+            kind = cast(AssetKind, self._asset(session, asset_id).kind)
+        digest = self.blobs.write(content)
+        published_at = metadata.source_published_at
+        if published_at is not None:
+            published_at = published_at.astimezone(UTC)
+        fields = metadata.model_dump(mode="json")
+        fields["source_published_at"] = (
+            published_at.isoformat() if published_at else None
+        )
+        fingerprint = hashlib.sha256(
+            json.dumps({"hash": digest, **fields}, sort_keys=True).encode("utf-8")
+        ).hexdigest()
+        media_type, quality = inspect_content(content, kind)
+        with self.sessions.begin() as session:
+            self._asset(session, asset_id, lock=True)
+            existing = session.scalar(
+                select(AssetVersion).where(
+                    AssetVersion.asset_id == asset_id,
+                    AssetVersion.idempotency_key == key,
+                )
+            )
+            if existing is not None:
+                if existing.request_digest != fingerprint:
+                    raise CatalogError(409, "幂等键已经用于不同的导入请求。")
+                return self._view(session, existing)
+            maximum = (
+                session.scalar(
+                    select(func.max(AssetVersion.number)).where(
+                        AssetVersion.asset_id == asset_id
+                    )
+                )
+                or 0
+            )
+            version = AssetVersion(
+                asset_id=asset_id,
+                number=maximum + 1,
+                idempotency_key=key,
+                request_digest=fingerprint,
+                content_sha256=digest,
+                byte_size=len(content),
+                original_filename=metadata.filename,
+                media_type=media_type,
+                upstream_version=metadata.upstream_version,
+                source_published_at=published_at,
+                quality_status="passed" if quality.passed else "failed",
+                quality_report=quality.model_dump(mode="json"),
+            )
+            session.add(version)
+            session.flush()
+            return self._view(session, version)
+
+    def get_version(self, version_id: UUID) -> VersionRead:
+        with self.sessions() as session:
+            return self._view(session, self._version(session, version_id))
+
+    def list_versions(
+        self, asset_id: UUID, limit: int, offset: int
+    ) -> list[VersionRead]:
+        with self.sessions() as session:
+            self._asset(session, asset_id)
+            rows = session.scalars(
+                select(AssetVersion)
+                .where(AssetVersion.asset_id == asset_id)
+                .order_by(AssetVersion.number.desc())
+                .limit(limit)
+                .offset(offset)
+            )
+            return [self._view(session, row) for row in rows]
+
+    def latest_published(self, asset_id: UUID) -> VersionRead:
+        with self.sessions() as session:
+            asset = self._asset(session, asset_id)
+            source = session.get(Source, asset.source_id)
+            if source is None or not self._source_allowed(source):
+                raise CatalogError(404, "没有当前允许交付的已发布版本。")
+            action = (
+                select(PublicationEvent.action)
+                .where(PublicationEvent.version_id == AssetVersion.id)
+                .order_by(PublicationEvent.id.desc())
+                .limit(1)
+                .scalar_subquery()
+            )
+            version = session.scalar(
+                select(AssetVersion)
+                .where(AssetVersion.asset_id == asset_id, action == "published")
+                .order_by(AssetVersion.number.desc())
+                .limit(1)
+            )
+            if version is None:
+                raise CatalogError(404, "没有当前允许交付的已发布版本。")
+            return self._view(session, version)
+
+    def publish(self, version_id: UUID) -> VersionRead:
+        with self.sessions.begin() as session:
+            version = self._version(session, version_id, lock=True)
+            asset = self._asset(session, version.asset_id)
+            source = session.scalar(
+                select(Source).where(Source.id == asset.source_id).with_for_update()
+            )
+            if source is None or not self._source_allowed(source):
+                raise CatalogError(409, "来源未批准使用或许可不明确，不能发布。")
+            if version.quality_status != "passed":
+                raise CatalogError(409, "质量检查失败的版本不能发布。")
+            self.blobs.verify(version.content_sha256, version.byte_size)
+            event = self._last_event(session, version_id)
+            if event is not None and event.action == "withdrawn":
+                raise CatalogError(409, "撤回版本不能再次发布，请登记新的导入版本。")
+            if event is None:
+                session.add(
+                    PublicationEvent(
+                        version_id=version_id,
+                        action="published",
+                        license_name=source.license_name,
+                    )
+                )
+                session.flush()
+            return self._view(session, version)
+
+    def withdraw(self, version_id: UUID, reason: str) -> VersionRead:
+        with self.sessions.begin() as session:
+            version = self._version(session, version_id, lock=True)
+            event = self._last_event(session, version_id)
+            if event is None:
+                raise CatalogError(409, "只有已发布版本可以撤回。")
+            if event.action != "withdrawn":
+                session.add(
+                    PublicationEvent(
+                        version_id=version_id,
+                        action="withdrawn",
+                        reason=reason,
+                        license_name=event.license_name,
+                    )
+                )
+                session.flush()
+            return self._view(session, version)
+
+    def download(self, version_id: UUID) -> tuple[Path, VersionRead]:
+        with self.sessions() as session:
+            view = self._view(session, self._version(session, version_id))
+            if not view.download_allowed:
+                raise CatalogError(409, "该版本当前不允许下载。")
+            return self.blobs.verify(view.content_sha256, view.byte_size), view

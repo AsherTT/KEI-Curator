@@ -5,6 +5,7 @@
 | 需要了解的内容 | 入口 |
 |---|---|
 | 本阶段做到哪里、下一步由谁做 | [CURRENT_STATE.md](CURRENT_STATE.md) |
+| 七个大阶段的范围、顺序和完成条件 | [开发路线](../development/ROADMAP.md) |
 | GPT、GLM、Deepseek 的职责和交接规则 | [ROLES_AND_WORKFLOW.md](ROLES_AND_WORKFLOW.md) |
 | 中文提交信息格式 | [COMMIT_CONVENTION.md](COMMIT_CONVENTION.md) |
 | 两个技能包的位置、来源和 DSH 加载边界 | [SKILLS.md](SKILLS.md) |

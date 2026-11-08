@@ -14,7 +14,7 @@
 
 架构入口为 [当前平台设计](docs/architecture/KEI_PLATFORM_DESIGN.md)。涉及 harness、Roboflow 或 A 方案可靠性时，同时读取 [本轮复核](docs/decisions/0001-harness-and-platform-boundaries.md)。历史调研不覆盖当前设计。
 
-用户已授权开始分阶段开发。当前阶段与范围以 CURRENT_STATE 指向的阶段 spec 为准；实际采集和部署尚未开始。
+用户已授权开始分阶段开发。阶段顺序与启动条件见 [七阶段开发路线](docs/development/ROADMAP.md)，当前阶段范围以 CURRENT_STATE 指向的 spec 为准。M2 正式前端实施前按前端简报完成 Huashu 三方向和用户选择；实际采集和部署尚未开始。
 
 ## 阶段验收与 Git
 

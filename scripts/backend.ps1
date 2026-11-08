@@ -1,5 +1,6 @@
+#Requires -Version 7.0
 param(
-    [ValidateSet('sync', 'check', 'serve')]
+    [ValidateSet('sync', 'check', 'serve', 'migrate')]
     [string]$Action = 'check',
 
     [ValidateRange(1024, 65535)]
@@ -25,6 +26,17 @@ $env:UV_LINK_MODE = 'copy'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $env:PYTHONUTF8 = '1'
 New-Item -ItemType Directory -Path $env:UV_CACHE_DIR, $env:TEMP -Force | Out-Null
+$environmentFile = 'E:\Codex存储\KEICurator-data\config\backend.env'
+if (Test-Path -LiteralPath $environmentFile) {
+    foreach ($line in Get-Content -LiteralPath $environmentFile) {
+        if ([string]::IsNullOrWhiteSpace($line) -or $line.StartsWith('#')) { continue }
+        $parts = $line.Split('=', 2)
+        if ($parts.Count -ne 2 -or $parts[0] -notin @('KEI_DATABASE_URL', 'KEI_TEST_DATABASE_URL', 'KEI_STORAGE_ROOT')) {
+            throw '本地配置包含未知字段。'
+        }
+        [Environment]::SetEnvironmentVariable($parts[0], $parts[1], 'Process')
+    }
+}
 
 function Invoke-Uv {
     param([string[]]$Arguments)
@@ -40,6 +52,9 @@ try {
     Invoke-Uv -Arguments @('sync', '--locked', '--python', '3.12')
 
     switch ($Action) {
+        'migrate' {
+            Invoke-Uv -Arguments @('run', '--locked', '--no-sync', 'alembic', 'upgrade', 'head')
+        }
         'check' {
             Invoke-Uv -Arguments @('run', '--locked', '--no-sync', 'ruff', 'check', '.')
             Invoke-Uv -Arguments @('run', '--locked', '--no-sync', 'ruff', 'format', '--check', '.')
