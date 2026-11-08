@@ -1,0 +1,34 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Dependencies, caches and generated output
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Project-local skills and design history stay on this machine
+/.agents/skills/
+.huashu-design/
+
+# Runtime assets live outside the repository
+/data/
+/models/
+/logs/
+/.scratch/
+/.tmp/

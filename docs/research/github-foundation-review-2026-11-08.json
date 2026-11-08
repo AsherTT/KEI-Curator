@@ -1,0 +1,10 @@
+{
+  "checked_on": "2026-11-08",
+  "status": "GitHub REST API anonymous request quota exhausted; no new repository metadata obtained",
+  "authoritative_prior_snapshots": [
+    "github-projects-2026-11-08.json",
+    "github-architecture-recheck-2026-11-08.json",
+    "github-data-access-2026-11-08.json"
+  ],
+  "note": "Use earlier same-day snapshots for counts and activity; consult official repository pages for capabilities. Null results from the failed refresh were discarded."
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "requested_repository": "OpenBB-finance/OpenBB",
+    "repository": "openbq-org/OpenBB",
+    "description": "Open Data Platform for analysts, quants and AI agents.",
+    "stars": 75222,
+    "archived": false,
+    "pushed_at": "2026-11-07T00:09:44Z",
+    "latest_commit_date": "2026-11-07T00:09:43Z",
+    "latest_commit_author": "Theodore Aptekarev",
+    "license_spdx": "NOASSERTION",
+    "default_branch": "develop",
+    "url": "https://github.com/openbq-org/OpenBB",
+    "homepage": "https://openbb.co"
+  },
+  {
+    "requested_repository": "akfamily/akshare",
+    "repository": "akfamily/akshare",
+    "description": "AKShare is an elegant and simple financial data interface library for Python, built for human beings! 开源财经数据接口库",
+    "stars": 23257,
+    "archived": false,
+    "pushed_at": "2026-11-06T15:44:59Z",
+    "latest_commit_date": "2026-11-06T15:44:56Z",
+    "latest_commit_author": "Albert",
+    "license_spdx": "MIT",
+    "default_branch": "main",
+    "url": "https://github.com/akfamily/akshare",
+    "homepage": "https://akshare.akfamily.xyz"
+  },
+  {
+    "requested_repository": "huggingface/datasets",
+    "repository": "huggingface/datasets",
+    "description": "🤗 The largest hub of ready-to-use datasets for AI models with fast, easy-to-use and efficient data manipulation tools",
+    "stars": 22117,
+    "archived": false,
+    "pushed_at": "2026-11-06T11:16:04Z",
+    "latest_commit_date": "2026-11-06T11:16:04Z",
+    "latest_commit_author": "vidigoat",
+    "license_spdx": "Apache-2.0",
+    "default_branch": "main",
+    "url": "https://github.com/huggingface/datasets",
+    "homepage": "https://huggingface.co/docs/datasets"
+  },
+  {
+    "requested_repository": "ckan/ckan",
+    "repository": "ckan/ckan",
+    "description": "CKAN is an open-source DMS (data management system) for powering data hubs and data portals. CKAN makes it easy to publish, share and use data. It powers catalog.data.gov, open.canada.ca/data, data.humdata.org among many other sites.",
+    "stars": 5152,
+    "archived": false,
+    "pushed_at": "2026-11-06T13:02:02Z",
+    "latest_commit_date": "2026-11-06T10:39:21Z",
+    "latest_commit_author": "Adrià Mercader",
+    "license_spdx": "NOASSERTION",
+    "default_branch": "master",
+    "url": "https://github.com/ckan/ckan",
+    "homepage": "https://ckan.org/"
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "fetched_at_utc": "2026-11-08T07:51:19.1725007Z",
+  "note": "Repository activity and popularity are screening signals, not validation of fitness, connector correctness, or data quality",
+  "repositories": [
+    {
+      "repository": "roboflow/roboflow-python",
+      "stars": 641,
+      "archived": false,
+      "pushed_at": "2026-11-05T22:12:54Z",
+      "license_spdx": "Apache-2.0",
+      "url": "https://github.com/roboflow/roboflow-python"
+    },
+    {
+      "repository": "roboflow/supervision",
+      "stars": 51547,
+      "archived": false,
+      "pushed_at": "2026-11-06T18:29:54Z",
+      "license_spdx": "MIT",
+      "url": "https://github.com/roboflow/supervision"
+    },
+    {
+      "repository": "voxel51/fiftyone",
+      "stars": 11281,
+      "archived": false,
+      "pushed_at": "2026-11-07T14:13:50Z",
+      "license_spdx": "Apache-2.0",
+      "url": "https://github.com/voxel51/fiftyone"
+    },
+    {
+      "repository": "fastapi/full-stack-fastapi-template",
+      "stars": 46194,
+      "archived": false,
+      "pushed_at": "2026-11-03T13:46:50Z",
+      "license_spdx": "MIT",
+      "url": "https://github.com/fastapi/full-stack-fastapi-template"
+    },
+    {
+      "repository": "langchain-ai/langgraph",
+      "stars": 44637,
+      "archived": false,
+      "pushed_at": "2026-11-08T00:33:40Z",
+      "license_spdx": "MIT",
+      "url": "https://github.com/langchain-ai/langgraph"
+    },
+    {
+      "repository": "run-llama/llama_index",
+      "stars": 52842,
+      "archived": false,
+      "pushed_at": "2026-11-06T22:58:11Z",
+      "license_spdx": "MIT",
+      "url": "https://github.com/run-llama/llama_index"
+    },
+    {
+      "repository": "deepset-ai/haystack",
+      "stars": 26943,
+      "archived": false,
+      "pushed_at": "2026-11-07T02:11:09Z",
+      "license_spdx": "Apache-2.0",
+      "url": "https://github.com/deepset-ai/haystack"
+    },
+    {
+      "repository": "vitejs/vite",
+      "stars": 83867,
+      "archived": false,
+      "pushed_at": "2026-11-06T11:40:02Z",
+      "license_spdx": "MIT",
+      "url": "https://github.com/vitejs/vite"
+    },
+    {
+      "repository": "vercel/next.js",
+      "stars": 143410,
+      "archived": false,
+      "pushed_at": "2026-11-08T07:01:35Z",
+      "license_spdx": "MIT",
+      "url": "https://github.com/vercel/next.js"
+    },
+    {
+      "repository": "fastapi/fastapi",
+      "stars": 104558,
+      "archived": false,
+      "pushed_at": "2026-11-07T21:01:52Z",
+      "license_spdx": "MIT",
+      "url": "https://github.com/fastapi/fastapi"
+    },
+    {
+      "repository": "astral-sh/uv",
+      "stars": 91753,
+      "archived": false,
+      "pushed_at": "2026-11-08T01:33:53Z",
+      "license_spdx": "Apache-2.0",
+      "url": "https://github.com/astral-sh/uv"
+    },
+    {
+      "repository": "pgvector/pgvector",
+      "stars": 23617,
+      "archived": false,
+      "pushed_at": "2026-11-05T07:04:51Z",
+      "license_spdx": "NOASSERTION",
+      "url": "https://github.com/pgvector/pgvector"
+    }
+  ]
+}

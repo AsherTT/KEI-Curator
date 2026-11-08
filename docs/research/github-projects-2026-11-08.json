@@ -1,0 +1,116 @@
+{
+  "fetched_at_utc": "2026-11-08T07:30:01.0979040Z",
+  "source": "GitHub REST API repository metadata; pushed_at is a repository push timestamp, not proof of quality or human maintenance",
+  "repositories": [
+    {
+      "repository": "infiniflow/ragflow",
+      "stars": 93746,
+      "forks": 11253,
+      "archived": false,
+      "pushed_at": "2026-11-06T13:09:08Z",
+      "license_spdx": "Apache-2.0",
+      "default_branch": "main",
+      "url": "https://github.com/infiniflow/ragflow"
+    },
+    {
+      "repository": "onyx-dot-app/onyx",
+      "stars": 33280,
+      "forks": 4718,
+      "archived": false,
+      "pushed_at": "2026-11-08T06:43:28Z",
+      "license_spdx": "NOASSERTION",
+      "default_branch": "main",
+      "url": "https://github.com/onyx-dot-app/onyx"
+    },
+    {
+      "repository": "langgenius/dify",
+      "stars": 160647,
+      "forks": 25415,
+      "archived": false,
+      "pushed_at": "2026-11-08T07:28:39Z",
+      "license_spdx": "NOASSERTION",
+      "default_branch": "main",
+      "url": "https://github.com/langgenius/dify"
+    },
+    {
+      "repository": "dagster-io/dagster",
+      "stars": 16377,
+      "forks": 2401,
+      "archived": false,
+      "pushed_at": "2026-11-07T03:20:48Z",
+      "license_spdx": "Apache-2.0",
+      "default_branch": "master",
+      "url": "https://github.com/dagster-io/dagster"
+    },
+    {
+      "repository": "dlt-hub/dlt",
+      "stars": 6064,
+      "forks": 651,
+      "archived": false,
+      "pushed_at": "2026-11-06T19:21:51Z",
+      "license_spdx": "Apache-2.0",
+      "default_branch": "devel",
+      "url": "https://github.com/dlt-hub/dlt"
+    },
+    {
+      "repository": "airbytehq/airbyte",
+      "stars": 22334,
+      "forks": 5442,
+      "archived": false,
+      "pushed_at": "2026-11-07T19:26:04Z",
+      "license_spdx": "NOASSERTION",
+      "default_branch": "master",
+      "url": "https://github.com/airbytehq/airbyte"
+    },
+    {
+      "repository": "datahub-project/datahub",
+      "stars": 12964,
+      "forks": 3744,
+      "archived": false,
+      "pushed_at": "2026-11-08T02:00:10Z",
+      "license_spdx": "Apache-2.0",
+      "default_branch": "master",
+      "url": "https://github.com/datahub-project/datahub"
+    },
+    {
+      "repository": "open-metadata/OpenMetadata",
+      "stars": 15714,
+      "forks": 2504,
+      "archived": false,
+      "pushed_at": "2026-11-08T06:30:10Z",
+      "license_spdx": "Apache-2.0",
+      "default_branch": "main",
+      "url": "https://github.com/open-metadata/OpenMetadata"
+    },
+    {
+      "repository": "docling-project/docling",
+      "stars": 70276,
+      "forks": 5285,
+      "archived": false,
+      "pushed_at": "2026-11-08T06:18:17Z",
+      "license_spdx": "MIT",
+      "default_branch": "main",
+      "url": "https://github.com/docling-project/docling"
+    },
+    {
+      "repository": "unclecode/crawl4ai",
+      "stars": 87072,
+      "forks": 9072,
+      "archived": false,
+      "pushed_at": "2026-11-04T12:20:01Z",
+      "license_spdx": "Apache-2.0",
+      "default_branch": "main",
+      "url": "https://github.com/unclecode/crawl4ai"
+    },
+    {
+      "repository": "PrefectHQ/prefect",
+      "stars": 24133,
+      "forks": 2640,
+      "archived": false,
+      "pushed_at": "2026-11-08T01:00:13Z",
+      "license_spdx": "Apache-2.0",
+      "default_branch": "main",
+      "url": "https://github.com/PrefectHQ/prefect"
+    }
+  ]
+}

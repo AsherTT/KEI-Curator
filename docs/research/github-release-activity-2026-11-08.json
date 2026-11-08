@@ -1,0 +1,74 @@
+[
+  {
+    "repository": "infiniflow/ragflow",
+    "stable_release": "v1.0.0",
+    "published_at": "2026-11-06T12:31:31Z",
+    "release_url": "https://github.com/infiniflow/ragflow/releases/tag/v1.0.0",
+    "latest_commit_date": "2026-11-06T12:47:08Z",
+    "latest_commit_author": "Severus",
+    "latest_commit_url": "https://github.com/infiniflow/ragflow/commit/3c6d2255af06164f0818d0959af10de0afd8b8fa"
+  },
+  {
+    "repository": "onyx-dot-app/onyx",
+    "stable_release": "v5.1.0",
+    "published_at": "2026-11-06T06:31:39Z",
+    "release_url": "https://github.com/onyx-dot-app/onyx/releases/tag/v5.1.0",
+    "latest_commit_date": "2026-11-08T05:43:35Z",
+    "latest_commit_author": "devin-ai-integration[bot]",
+    "latest_commit_url": "https://github.com/onyx-dot-app/onyx/commit/d3ca2aa2f5fc1ac6e06af000a5c2a3937f87c39a"
+  },
+  {
+    "repository": "langgenius/dify",
+    "stable_release": "1.19.0",
+    "published_at": "2026-11-04T07:36:16Z",
+    "release_url": "https://github.com/langgenius/dify/releases/tag/1.19.0",
+    "latest_commit_date": "2026-11-08T07:24:03Z",
+    "latest_commit_author": "yetuge",
+    "latest_commit_url": "https://github.com/langgenius/dify/commit/9ea42b882a6b746282f406cd09392a7119798510"
+  },
+  {
+    "repository": "dagster-io/dagster",
+    "stable_release": "1.13.29",
+    "published_at": "2026-11-05T18:38:24Z",
+    "release_url": "https://github.com/dagster-io/dagster/releases/tag/1.13.29",
+    "latest_commit_date": "2026-11-07T03:20:43Z",
+    "latest_commit_author": "Ben Gotow",
+    "latest_commit_url": "https://github.com/dagster-io/dagster/commit/55208da7a9dc8fe3cea511d39508b97f73ab8769"
+  },
+  {
+    "repository": "dlt-hub/dlt",
+    "stable_release": "1.32.0",
+    "published_at": "2026-10-29T23:35:12Z",
+    "release_url": "https://github.com/dlt-hub/dlt/releases/tag/1.32.0",
+    "latest_commit_date": "2026-11-06T19:21:45Z",
+    "latest_commit_author": "rudolfix",
+    "latest_commit_url": "https://github.com/dlt-hub/dlt/commit/9b0fbc0986db8a0fdedfe7cb42424bce917d7d42"
+  },
+  {
+    "repository": "airbytehq/airbyte",
+    "stable_release": "v2.0.0",
+    "published_at": "2025-10-15T21:21:41Z",
+    "release_url": "https://github.com/airbytehq/airbyte/releases/tag/v2.0.0",
+    "latest_commit_date": "2026-11-07T19:26:00Z",
+    "latest_commit_author": "Ian Alton",
+    "latest_commit_url": "https://github.com/airbytehq/airbyte/commit/ec1d42dec9104effb747ebfc3b532df8c5507e0a"
+  },
+  {
+    "repository": "datahub-project/datahub",
+    "stable_release": "v1.8.0",
+    "published_at": "2026-10-22T08:17:25Z",
+    "release_url": "https://github.com/datahub-project/datahub/releases/tag/v1.8.0",
+    "latest_commit_date": "2026-11-08T01:30:02Z",
+    "latest_commit_author": "Shirshanka Das",
+    "latest_commit_url": "https://github.com/datahub-project/datahub/commit/d01082edf4804b43d4e5bb509e67d47bc39e934c"
+  },
+  {
+    "repository": "open-metadata/OpenMetadata",
+    "stable_release": "2.0.7-release",
+    "published_at": "2026-10-27T06:36:02Z",
+    "release_url": "https://github.com/open-metadata/OpenMetadata/releases/tag/2.0.7-release",
+    "latest_commit_date": "2026-11-08T01:26:12Z",
+    "latest_commit_author": "Sriharsha Chintalapani",
+    "latest_commit_url": "https://github.com/open-metadata/OpenMetadata/commit/2561f69b1f4c46a78b00c019aac8421d2b50f3bb"
+  }
+]
