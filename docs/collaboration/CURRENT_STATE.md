@@ -1,47 +1,31 @@
 # 当前交接状态
 
-更新时间：2026-11-09（北京时间）。GPT 已完成原 GLM 报告独立复核，并修复两项遗漏；下一角色为真实 GLM，对修复候选增量复测，再交 GPT 复核。
+更新时间：2026-11-10（北京时间）。**M1已验收通过，下一步为M2的Huashu前端方向选择。** 架构与开发仍由GPT负责，正式前端尚未实施。
 
-## 当前规则与阶段
+## 当前任务
 
-用户已明确调整为：小阶段由开发者自检后继续，不要求独立 GLM 报告；大阶段结束才冻结、停止并交真实 GLM 全量测试与双轴审查，随后由 GPT 独立复核。
+- M1：`accepted`。运行实现固定candidate-05，质量规则m1-basic-4，80项独立检查通过。Deepseek独立测试/双轴审查，GPT最终复核与剩余P3裁定已完成。
+- M2：前置设计准备。用六候选筛选三个真实方向，展示后由用户选择并确认页面/流程；此前不编写正式React业务界面，不代填direction-approved.md。
+- 角色：GPT开发，Deepseek/GLM独立验收；没有切换开发模型。下一步用户参与前端选择。
 
-P0.1 后端运行底座已完成开发者自检，按新规则归档。其 GLM 静态审查和 GPT 复核保留，不把尚未执行的 GLM 运行测试改写为通过。
+## M1验收依据
 
-M1 保持 `awaiting_glm`，子状态为修复增量待复测。原 GLM 测试/审查对应 candidate-01；GPT 核对原始证据后发现多帧 PNG 漏检、合法长 CSV 字段误拒，已修复。新规则为 `m1-basic-2`，原报告不能直接覆盖新实现。用户已授权本地提交修复供审查；GLM 增量复测及 GPT 复核完成前不进入 M2。
+[Deepseek候选05测试](records/M1/DEEPSEEK_RETEST_05_TEST_REPORT.md)、[双轴审查](records/M1/DEEPSEEK_RETEST_05_CODE_REVIEW.md)署名workbuddy/deepseek-v4.1-flash。原表实际34行而非36，51项证据清单全匹配；62文件候选、32个非Markdown运行文件及6份旧报告核对通过。APNG和JPEG多图逃逸均已修复，旧版本/报告及发布门禁有效。
 
-七个大阶段的统一规划已写入 [开发路线](../development/ROADMAP.md)。M2～M7 需在各自启动前细化 Spec；M2 为前端工作台，先用 Huashu 展示三方向，由用户选择并确认关键页面/流程后再正式实现。
+GPT纠正Exif样例的证据误称，并通过实际API补证真正Exif头/IFD1主图及缩略图完整解码。浏览器附件另存为、完整调用链等未覆盖项保留，不改写为通过。具体逐条采纳/驳回/延后、证据位置见 [M1最终技术复核](records/M1/CODEX_RETEST_05_AUDIT.md)。
 
-## 当前已有能力
+剩余 **M3-Q1（P3）**：非规范JPEG段间/扫描外填充的容错及诊断细分。当前保守隔离、原件保留，不是多图放行；已记录到M3待办，未声称已修复。为此不改变已验收实现，不再制造candidate-06。验收澄清文档与旧候选清单单列。
 
-- FastAPI、健康/OpenAPI、真实 PostgreSQL 18.6 与 Alembic 迁移、E 盘独立原件存储。
-- 来源许可和批准、资产登记、UTF-8 文本/CSV/单帧静态 PNG/JPEG 导入、固定版本、基础质检/隔离、发布/撤回及下载；APNG 隔离，合法长 CSV 字段可正常交付。
-- 修复版 Ruff、格式和类型检查通过，50 项测试通过，包含真实数据库集成、并发/幂等、迁移、失败路径及新发现问题的回归。
-- 实际 HTTP 9 组检查通过；实际数据库停机时 health=200、数据接口=503；重启后中文元数据、四个版本状态及原件哈希的 5 组检查通过。
-- 本地 skills 完整并由 Git 忽略。Huashu 为 3.2.0，文件安装正常；可选渲染/导出环境按实际任务准备。
+## 阶段与边界
 
-原 GLM 报告的有效运行证据已核对：原版本 41 项测试、HTTP 主要矩阵和数据库停启记录有日志支持，33 项证据文件哈希一致；实际清单是 `E:\Codex存储\KEICurator-review\M1\evidence\glm-run-manifest.json`。原报告的数量、部分截图说明和插件调用取证存在限制，逐项判断见 [GPT 独立复核](records/M1/CODEX_REPORT_AUDIT.md)，不再沿用“证据全部齐备”的概括。
+M1完成可信本机资产API：来源许可、资产、UTF-8文本/CSV/静态PNG/JPEG、原件/固定版本、基础检查隔离、发布撤回与下载，使用真实PostgreSQL及E盘存储。格式门禁不证明语义高质量。持续外部取数、Roboflow/Hugging Face、PDF/OCR、知识检索、Agent、认证和部署尚未实现。
 
-修复后 GPT 使用独立新进程完成 6 组 HTTP 检查，并检查当时三个可交付旧图片版本均为单帧；旧质量报告未改写。以上是开发者复验，不是真实 GLM 对修复版的验收。本机数据库地址为 `127.0.0.1:55432`；原 8877 进程不能视为已加载修复。GLM 按交接说明另启修复版 8878 并实际记录进程和版本。凭据不得放进报告。
+[七阶段路线](../development/ROADMAP.md)继续有效；小阶段自检后继续，大阶段由实际独立验收者完成测试/审查，再由GPT复核。M2以[前端简报](../design/FRONTEND_BRIEF.md)为输入，先让用户选方案。本地skills继续忽略，不入Git。
 
-原 candidate-01、规划文档 candidate-02 和原 GLM 报告保留。本轮实现修复与复核文档另存为 candidate-03，具体变更见 [交接单](records/M1/HANDOFF.md)。本轮用户授权保存中文本地提交，不包含 push 或合并。
+## 入口与Git
 
-## 入口
+- [M1验收归档](records/M1/HANDOFF.md)、[M1 Spec](records/M1/SPEC.md)、[最终复核](records/M1/CODEX_RETEST_05_AUDIT.md)
+- [角色规则](ROLES_AND_WORKFLOW.md)、[中文提交规范](COMMIT_CONVENTION.md)、[架构](../architecture/KEI_PLATFORM_DESIGN.md)、[运行说明](../../backend/README.md)
+- [上一轮复核](records/M1/CODEX_RETEST_04_AUDIT.md)、[更早Deepseek复核](records/M1/CODEX_DEEPSEEK_AUDIT.md)
 
-- [角色规则](ROLES_AND_WORKFLOW.md)、[中文提交规范](COMMIT_CONVENTION.md)
-- [当前架构](../architecture/KEI_PLATFORM_DESIGN.md)
-- [七阶段开发路线](../development/ROADMAP.md)、[前端设计与用户选择](../design/FRONTEND_BRIEF.md)
-- [M1 交接单](records/M1/HANDOFF.md)、[M1 Spec](records/M1/SPEC.md)、[M1 开发者自检](records/M1/SELF_CHECK.md)
-- [M1 GLM 测试报告](records/M1/GLM_TEST_REPORT.md)、[M1 GLM 双轴审查](records/M1/GLM_CODE_REVIEW.md)、[规划补充记录](records/M1/PLANNING_UPDATE.md)
-- [GPT 最终技术复核与修复](records/M1/CODEX_REPORT_AUDIT.md)
-- [后端运行说明](../../backend/README.md)
-- [P0.1 历史自检](records/P0.1/SELF_CHECK.md)、[GLM 静态审查](records/P0.1/GLM_CODE_REVIEW.md)、[GPT 复核](records/P0.1/CODEX_REPORT_AUDIT.md)
-- [技能记录](SKILLS.md)、[Huashu 核对](HUASHU_INSTALL_CHECK.md)
-
-## 限制与证据
-
-当前仅可信本机 API，无身份认证或自建前端。基础质检不代表事实、标注语义或行业适用性通过。真实数据来源采集、定时更新、Roboflow/Hugging Face 接入、知识检索和 Agent 均未实现，也未部署或验证整个中台可靠性。
-
-初始基线为 `93b0bd10612d554d6ed45c72fd47423d7917a236`。用户本轮授权核对、修复并提交 M1；包含本复核记录的中文 M1 提交与 candidate-03 对应，具体提交号以 Git 为准。没有授权 push 或合并。Git 远端为 AsherTT/KEI-Curator。
-
-M1 通过后，M2 的下一步先做 Huashu 三方向原型，让用户选择并确认关键页面/流程；选定前不编写正式前端，不代填 direction-approved.md。
+用户此前授权验收后保存中文本地提交，本轮完成M1闭环后执行；不push、不合并。M1验收运行候选为candidate-05，具体保存后的提交号以Git与仓库外accepted元数据为准。M2原型改动另列，不混入M1提交。

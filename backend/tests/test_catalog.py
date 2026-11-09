@@ -6,7 +6,7 @@ from uuid import UUID
 
 import pytest
 from alembic import command
-from conftest import animated_png_bytes, migration_config
+from conftest import animated_png_bytes, migration_config, mpo_bytes
 from fastapi.testclient import TestClient
 from PIL import Image
 from pydantic import SecretStr
@@ -156,6 +156,12 @@ def test_idempotency_and_metadata_conflict(client: TestClient) -> None:
         ("image", animated_png_bytes()),
         ("image", animated_png_bytes(damaged=True)),
         ("image", animated_png_bytes(damaged=True, misdeclared=True)),
+        ("image", animated_png_bytes(declared_frames=0)),
+        ("image", animated_png_bytes(declared_frames=0x80000001)),
+        ("image", animated_png_bytes(misdeclared=True)),
+        ("image", mpo_bytes()),
+        ("image", mpo_bytes(damaged=True)),
+        ("image", image_bytes("JPEG") + image_bytes("JPEG")),
     ],
 )
 def test_bad_version_does_not_replace_published(
@@ -169,6 +175,7 @@ def test_bad_version_does_not_replace_published(
     assert rejected["status"] == "quarantined"
     assert not rejected["quality"]["passed"]
     assert client.post(f"/api/v1/versions/{rejected['id']}/publish").status_code == 409
+    assert client.get(f"/api/v1/versions/{rejected['id']}/download").status_code == 409
     assert client.get(f"/api/v1/assets/{asset}/published").json()["id"] == good
 
 

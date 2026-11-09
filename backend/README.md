@@ -100,7 +100,11 @@ E:\Codex存储\runtimes\pg18\pgsql\
 - 表格：单个 UTF-8 CSV，表头非空且不重复、列数一致、包含数据行；支持文件大小范围内的长字段，不自动推测类型或单位。
 - 图片：单帧静态 PNG/JPEG，能够完整解码，不超过 2,000 万像素；APNG（包括声明只有一帧的 APNG）和其它多帧图片隔离，不判断内容事实或标注语义。PNG 必须以完整 IEND 块结束，不接受尾部附加数据。
 
-新导入使用质量规则 `m1-basic-2`；既有版本保留原规则编号和检查报告。同一幂等键重试仍返回原版本，不自动重新判定旧质量报告。
+新导入使用质量规则 `m1-basic-4`；按 PNG 数据块边界拒绝 `acTL`/`fcTL`/`fdAT`，不信任解码器降级后的帧数信息。首个 IEND 必须完整且位于文件末尾。JPEG 按段长度及扫描标记找到首个外层 EOI，拒绝其后的任何数据，包括多图、第二 EOI 和填充；合法段内的 Exif 缩略图、普通/渐进式 JPEG 与重启标记仍允许。通过容器边界和类型门禁后，才由 Pillow 验证及完整解码。既有版本保留原规则编号和检查报告，同一幂等键重试仍返回原版本，不自动重新判定旧质量报告。
+
+Deepseek G1 测试中误发布的两份合成 APNG 样本已由 GPT 核对哈希并通过现有撤回接口停止交付，保留原件和历史质量报告。历史处理见 [G1复核](../docs/collaboration/records/M1/CODEX_DEEPSEEK_AUDIT.md)。M1现已独立验收并经GPT复核通过，运行文件保持candidate-05不变；已知P3限制见[最终复核](../docs/collaboration/records/M1/CODEX_RETEST_05_AUDIT.md)。
+
+candidate-04 复测中新发现的合成 MPO 误发布样本同样已核对并撤回。本轮 JPEG 修复、证据纠正和新复测对象见 [候选04报告复核](../docs/collaboration/records/M1/CODEX_RETEST_04_AUDIT.md)；旧报告与旧质量 JSON 保留。
 
 导入请求体为原始文件二进制，`Content-Type: application/octet-stream`，须提供 `Idempotency-Key` 请求头，以及 `filename` 查询参数；不是 multipart 表单。文件名只用于展示，不能填写磁盘路径。同一资产中，同键同请求重试复用原版本；同键但内容/元数据不同返回冲突。
 
@@ -112,4 +116,4 @@ E:\Codex存储\runtimes\pg18\pgsql\
 
 **当前没有身份认证，只允许可信本机使用。** 不要暴露到局域网或公网。本阶段不包含用户系统、多租户、真实外部采集、周期更新、Roboflow 订阅、PDF/OCR、XLSX、ZIP、标注集、RAG 或 Agent；基础格式检查也不等于高质量行业数据已验收。
 
-M1 范围和验收条件见 [M1 Spec](../docs/collaboration/records/M1/SPEC.md)，当前进度见 [协作状态](../docs/collaboration/CURRENT_STATE.md)。开发者自检与 GLM 独立验收分开记录；大阶段完成后才交 GLM 全量测试和审查。
+M1 范围和验收条件见 [M1 Spec](../docs/collaboration/records/M1/SPEC.md)，当前进度见 [协作状态](../docs/collaboration/CURRENT_STATE.md)。开发者自检与独立验收分开记录；大阶段完成后可交 GLM 或 Deepseek 全量测试和审查，再由 GPT 复核。

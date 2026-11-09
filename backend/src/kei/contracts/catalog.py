@@ -85,7 +85,7 @@ class QualityCheck(BaseModel):
 
 
 class QualityReport(BaseModel):
-    rule_version: str = "m1-basic-2"
+    rule_version: str = "m1-basic-4"
     passed: bool
     checks: list[QualityCheck]
     scope: str = "仅验证文件基础完整性，不证明事实、来源或标签语义正确。"

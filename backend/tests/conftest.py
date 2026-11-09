@@ -17,7 +17,11 @@ from kei.bootstrap import create_app
 from kei.settings import Settings
 
 
-def animated_png_bytes(damaged: bool = False, misdeclared: bool = False) -> bytes:
+def animated_png_bytes(
+    damaged: bool = False,
+    misdeclared: bool = False,
+    declared_frames: int | None = None,
+) -> bytes:
     stream = io.BytesIO()
     Image.new("RGB", (3, 2), "red").save(
         stream,
@@ -42,15 +46,34 @@ def animated_png_bytes(damaged: bool = False, misdeclared: bool = False) -> byte
             position += size + 12
         else:
             raise AssertionError("样本未生成第二帧。")
-    if misdeclared:
+    if misdeclared or declared_frames is not None:
         chunk_type = content.index(b"acTL")
         size = int.from_bytes(content[chunk_type - 4 : chunk_type], "big")
-        content[chunk_type + 4 : chunk_type + 8] = (1).to_bytes(4, "big")
+        count = 1 if declared_frames is None else declared_frames
+        content[chunk_type + 4 : chunk_type + 8] = count.to_bytes(4, "big")
         checksum = zlib.crc32(content[chunk_type : chunk_type + 4 + size])
         content[chunk_type + 4 + size : chunk_type + 8 + size] = checksum.to_bytes(
             4, "big"
         )
     return bytes(content)
+
+
+def png_chunk_bytes(kind: bytes, data: bytes) -> bytes:
+    checksum = zlib.crc32(kind + data)
+    return len(data).to_bytes(4, "big") + kind + data + checksum.to_bytes(4, "big")
+
+
+def mpo_bytes(damaged: bool = False) -> bytes:
+    stream = io.BytesIO()
+    Image.new("RGB", (32, 32), (0, 100, 150)).save(
+        stream,
+        format="MPO",
+        save_all=True,
+        append_images=[Image.new("RGB", (32, 32), (80, 100, 150))],
+    )
+    content = stream.getvalue()
+    assert b"MPF\x00" in content
+    return content.replace(b"MPF\x00", b"XXXX", 1) if damaged else content
 
 
 def migration_config(url: SecretStr) -> Config:

@@ -4,9 +4,9 @@
 
 平台持续获取、加工、检查和保存数据；Curator 为人工与其他业务 Agent 提供带来源、版本和质量说明的数据服务。
 
-当前阶段：M1 原版本的 GLM 测试/审查已完成，GPT 复核修复多帧图片漏检和长 CSV 字段误拒；修复版 50 项测试通过，待 GLM 增量复测。已支持来源登记、本地文本/CSV/单帧 PNG/JPEG 导入、基础检查、版本发布/撤回和固定版本下载；实际周期取数、Agent 与部署尚未开始。项目技能保留本地，不进入 Git。
+当前阶段：M1本地资产闭环已由Deepseek独立测试/审查并经GPT复核通过，运行规则`m1-basic-4`、80项检查通过；已知P3容错/诊断问题留待M3。下一步为Huashu前端方向选择，正式前端在用户选定后实施。当前架构和开发仍由GPT负责。实际周期取数、Agent与部署尚未开始；本地技能不进入Git。详情见[当前状态](docs/collaboration/CURRENT_STATE.md)。
 
-后端启动和自检见 [backend/README.md](backend/README.md)。小阶段自检后继续，大阶段结束才交 GLM 全量测试和审查，GPT 独立复核后推进下一大阶段。提交说明遵循 [中文约定式提交](docs/collaboration/COMMIT_CONVENTION.md)。
+后端启动和自检见 [backend/README.md](backend/README.md)。小阶段自检后继续，大阶段结束才交 GLM 或 Deepseek 独立全量测试和审查，GPT 复核后推进下一大阶段。提交说明遵循 [中文约定式提交](docs/collaboration/COMMIT_CONVENTION.md)。
 
 开发顺序、各阶段能力和完成条件统一见 [七阶段开发路线](docs/development/ROADMAP.md)。M1 已有正式 Spec，M2～M7 在启动前细化；前端从 M2 开始并随阶段补齐，Huashu 三方向由用户选择后实施。
 
