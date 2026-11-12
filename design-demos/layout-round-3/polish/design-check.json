@@ -1,0 +1,119 @@
+{
+  "method": "Original Huashu COLLECT_JS and judge/fingerprint/similar via existing Node Playwright and Python Pillow; CLI not run",
+  "checks": [
+    {
+      "file": "dir-a",
+      "viewport": "desktop",
+      "mode": "initial",
+      "red": [],
+      "yellow": [],
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "file": "dir-a",
+      "viewport": "mobile",
+      "mode": "initial",
+      "red": [],
+      "yellow": [],
+      "overflow": {
+        "width": 375,
+        "scroll": 375
+      }
+    },
+    {
+      "file": "dir-b",
+      "viewport": "desktop",
+      "mode": "initial",
+      "red": [],
+      "yellow": [],
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "file": "dir-b",
+      "viewport": "desktop",
+      "mode": "expanded",
+      "red": [],
+      "yellow": [],
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "file": "dir-b",
+      "viewport": "mobile",
+      "mode": "initial",
+      "red": [],
+      "yellow": [],
+      "overflow": {
+        "width": 375,
+        "scroll": 375
+      }
+    },
+    {
+      "file": "dir-b",
+      "viewport": "mobile",
+      "mode": "expanded",
+      "red": [],
+      "yellow": [],
+      "overflow": {
+        "width": 375,
+        "scroll": 375
+      }
+    },
+    {
+      "file": "dir-c",
+      "viewport": "desktop",
+      "mode": "initial",
+      "red": [],
+      "yellow": [],
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "file": "dir-c",
+      "viewport": "mobile",
+      "mode": "initial",
+      "red": [],
+      "yellow": [],
+      "overflow": {
+        "width": 375,
+        "scroll": 375
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "dir-a",
+      "b": "dir-b",
+      "brand_context": true,
+      "hits": [],
+      "palette_distance": 0.004,
+      "layout_correlation": -0.026382414062500005
+    },
+    {
+      "a": "dir-a",
+      "b": "dir-c",
+      "brand_context": true,
+      "hits": [],
+      "palette_distance": 0.012,
+      "layout_correlation": 0.196799896875
+    },
+    {
+      "a": "dir-b",
+      "b": "dir-c",
+      "brand_context": true,
+      "hits": [],
+      "palette_distance": 0.016,
+      "layout_correlation": 0.012095589062500006
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-11T16:37:11.631Z",
+  "scope": "GPT preview self-check only; user visibility not confirmed",
+  "checks": [
+    {
+      "width": 1440,
+      "status": 200,
+      "documentWidth": 1440,
+      "images": [
+        true,
+        true,
+        true
+      ],
+      "errors": []
+    },
+    {
+      "width": 375,
+      "status": 200,
+      "documentWidth": 375,
+      "images": [
+        true,
+        true,
+        true
+      ],
+      "errors": []
+    }
+  ]
+}

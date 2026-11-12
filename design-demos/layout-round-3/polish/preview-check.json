@@ -1,0 +1,20 @@
+[
+  {
+    "name": "desktop",
+    "errors": [],
+    "external": [],
+    "broken": [],
+    "threeCandidates": true,
+    "httpPreview": true,
+    "noOverflow": true
+  },
+  {
+    "name": "mobile",
+    "errors": [],
+    "external": [],
+    "broken": [],
+    "threeCandidates": true,
+    "httpPreview": true,
+    "noOverflow": true
+  }
+]

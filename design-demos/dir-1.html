@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KEI-Curator · 资料工作台 · 设计样例</title>
+  <style>
+    :root{--ink:#202832;--muted:#596674;--line:#dce1e7;--soft:#f4f6f8;--blue:#285fe8;--tint:#edf2ff;--paper:#fff;--nav:176px;--detail:330px}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 "Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    button,input,select{font:inherit;color:inherit}
+    button{cursor:pointer}button:disabled{cursor:not-allowed}
+    button,input,select{min-height:44px}
+    button{border:0;background:none}button:hover{background:#eef1f5}
+    :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    a{color:var(--blue)}
+    h1,h2,h3,p{margin:0}svg{flex-shrink:0;display:block}
+    .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .shell{display:grid;grid-template-columns:var(--nav) minmax(0,1fr);min-height:100vh}
+    .sidebar{background:#f7f8fa;border-right:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+    .brand{height:76px;padding:25px 20px 0;font-size:18px;font-weight:700;letter-spacing:-.6px;white-space:nowrap}
+    .brand-note{display:block;font-weight:400;color:var(--muted);font-size:12px;letter-spacing:1px;margin-top:1px}
+    .nav-group{padding:33px 12px 0;display:grid;gap:5px}
+    .nav-item{display:flex;align-items:center;gap:12px;text-align:left;min-height:46px;padding:10px 12px;border-radius:4px;color:#44505e}
+    .nav-item.active{color:var(--blue);background:#e9eefb;font-weight:600}
+    .nav-caption{margin:28px 24px 0;color:var(--muted);font-size:12px}
+    .side-note{margin:auto 20px 24px;padding-top:28px;color:var(--muted);font-size:12px;line-height:1.8}
+    .side-note strong{display:block;font-size:13px;font-weight:500;color:var(--ink)}
+    .side-note button{padding:0;color:var(--muted);text-align:left}
+    .topbar{height:76px;border-bottom:1px solid var(--line);padding:0 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .breadcrumb{display:flex;align-items:center;gap:11px;color:var(--muted)}
+    .breadcrumb span:last-child{color:var(--ink)}
+    .sample-tag{border:1px solid #bcc5cf;padding:4px 9px;font-size:12px;line-height:1.4;white-space:nowrap;background:#fafbfc}
+    .top-right{display:flex;align-items:center;gap:13px}
+    .local-note{color:var(--muted);font-size:12px}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) var(--detail);min-height:calc(100vh - 76px)}
+    .main{padding:28px 30px 22px;min-width:0;border-right:1px solid var(--line)}
+    .page-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    h1{font-size:27px;line-height:1.4;letter-spacing:-.7px;font-weight:600}
+    .subheading{color:var(--muted);margin-top:7px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 15px;border:1px solid #c7cfd8;border-radius:4px;white-space:nowrap;background:#fff;font-weight:500}
+    .btn:hover{background:#f3f5f8;border-color:#8794a3}
+    .btn.primary{color:#fff;background:var(--blue);border-color:var(--blue)}
+    .btn.primary:hover{background:#194bc7;border-color:#194bc7}
+    .btn:disabled,.btn.primary:disabled{background:#f0f2f5;color:#596674;border-color:#d4dbe2}
+    .toolbar{margin-top:28px;display:grid;grid-template-columns:minmax(160px,1fr) 123px 142px;gap:10px}
+    .search-wrap{display:flex;align-items:center;gap:10px;border:1px solid #c7cfd8;border-radius:4px;padding:0 13px;background:#fff;min-width:0}
+    .search-wrap:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+    .search-wrap .icon{width:18px;color:#677482}
+    .search-wrap input{border:0;outline:none;min-width:0;width:100%;background:transparent;padding:10px 0}
+    input::placeholder{color:#657382;opacity:1}
+    select{width:100%;border:1px solid #c7cfd8;border-radius:4px;padding:8px 9px;background:#fff}
+    .viewbar{display:flex;gap:21px;align-items:center;margin-top:17px;border-bottom:1px solid var(--line)}
+    .view{min-height:48px;padding:10px 0;position:relative;white-space:nowrap;color:var(--muted);font-size:13px}
+    .view[aria-pressed="true"]{color:var(--blue);font-weight:600}
+    .view[aria-pressed="true"]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue)}
+    .view small{font:inherit;margin-left:6px}
+    .list-grid{display:grid;grid-template-columns:minmax(210px,1fr) 122px 106px 105px;gap:12px;align-items:center}
+    .list-heading{font-size:12px;color:var(--muted);padding:18px 13px 12px}
+    .asset-row{width:100%;text-align:left;min-height:84px;border-top:1px solid var(--line);padding:13px;border-radius:0;transition:background .14s}
+    .asset-row:last-child{border-bottom:1px solid var(--line)}
+    .asset-row[aria-pressed="true"]{background:var(--tint);box-shadow:inset 0 0 0 1px #cedbfc}
+    .asset-row:hover{background:#f2f5fa}
+    .asset-row[aria-pressed="true"]:hover{background:#e7eeff}
+    .row-name{display:flex;align-items:center;gap:12px;min-width:0}
+    .file-tile{width:37px;height:43px;flex-shrink:0;background:#fff;border:1px solid #c9d1db;display:flex;align-items:center;justify-content:center;position:relative;border-radius:2px;color:#455566}
+    .file-tile:after{content:"";width:9px;height:9px;position:absolute;right:-1px;top:-1px;background:linear-gradient(45deg,#e9edf2 50%,#f7f8fa 51%);border-left:1px solid #c9d1db;border-bottom:1px solid #c9d1db}
+    .file-tile b{font-size:12px;letter-spacing:.5px;margin-top:7px;font-weight:600}
+    .file-tile svg{width:29px;height:30px}
+    .asset-name{display:block;font-weight:600;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+    .row-sub{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+    .latest{font-size:14px;white-space:nowrap}
+    .version{display:inline-block;font-family:"Segoe UI",sans-serif;color:var(--muted);margin-right:6px;font-size:14px}
+    .state-dot{display:inline-block;width:6px;height:6px;margin-right:6px;background:#596674;border-radius:50%;vertical-align:2px}
+    .state-dot.quarantine{background:none;border:1.5px solid #414d5a;width:7px;height:7px}
+    .deliverable{font-size:14px;white-space:nowrap}
+    .deliverable.none{color:var(--muted)}
+    .delivery-check{display:inline-flex;margin-right:5px;font-weight:600}
+    .row-time{font-size:14px;color:var(--muted);line-height:1.6;font-variant-numeric:tabular-nums}
+    .empty{padding:60px 18px;border-bottom:1px solid var(--line);color:var(--muted);text-align:center}
+    .list-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:17px 0 0;color:var(--muted);font-size:14px}
+    .list-foot p{max-width:420px}
+    .clear-filter{min-height:44px;padding:0 7px;margin-top:-11px;color:var(--blue);white-space:nowrap;font-size:12px}
+    .workspace-note{margin-top:33px;border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:flex-start;gap:11px;color:var(--muted);font-size:14px}
+    .workspace-note .icon{width:17px;height:17px;margin-top:2px}
+    .workspace-note strong{font-weight:500;color:#465360}
+    .detail{background:#fcfcfd;min-width:0;display:flex;flex-direction:column;position:sticky;top:0;height:calc(100vh - 76px)}
+    .detail-top{padding:25px 22px 0}
+    .eyebrow{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:13px}
+    .eyebrow .icon{width:17px;height:17px}
+    h2{font-size:19px;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+    .detail-sub{color:var(--muted);font-size:12px;margin-top:6px}
+    .detail-tabs{display:flex;margin-top:22px;border-bottom:1px solid var(--line);gap:23px}
+    .detail-tab{padding:10px 0;position:relative;color:var(--muted);min-height:44px;font-size:13px}
+    .detail-tab[aria-selected="true"]{color:var(--blue);font-weight:600}
+    .detail-tab[aria-selected="true"]:after{content:"";height:2px;background:var(--blue);left:0;right:0;bottom:-1px;position:absolute}
+    .detail-body{padding:20px 22px 10px;flex:1;min-height:0;overflow:auto}
+    .section-label{font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+    .preview{background:#fff;border:1px solid var(--line);overflow:hidden;margin-bottom:19px;min-height:166px}
+    .preview-caption{background:#f1f3f6;border-bottom:1px solid var(--line);font-size:12px;color:#4e5c6c;padding:9px 11px;overflow-wrap:anywhere}
+    .csv{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.25;font-variant-numeric:tabular-nums}
+    .csv th,.csv td{padding:7px 8px;border-bottom:1px solid #e9edf1;white-space:nowrap;font-weight:400}
+    .csv th{color:#566372;background:#fafbfc}.csv tr:last-child td{border-bottom:0}
+    .texture{height:136px;width:100%;display:block}
+    .text-preview{padding:14px;font-size:14px;line-height:1.9;color:#43505e}
+    .text-preview strong{display:block;font-weight:600;color:var(--ink);margin-bottom:5px}
+    .detail-callout{padding:11px 12px;background:#f0f2f5;border:1px solid #dce1e6;font-size:14px;margin-bottom:17px;line-height:1.7}
+    .detail-callout strong{font-weight:600;display:block;color:var(--ink)}
+    .facts{margin:0;padding:0}
+    .fact{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;margin-top:13px;font-size:14px}
+    .fact dt{color:var(--muted)}.fact dd{margin:0;overflow-wrap:anywhere;color:#303e4c}
+    .source-link{color:var(--blue);padding:0;min-height:44px;margin-top:-12px;margin-bottom:-12px;text-align:left;font-size:14px}
+    .quality-inline{margin-top:20px;padding-top:17px;border-top:1px solid var(--line);font-size:14px;font-weight:500;display:flex;gap:8px;align-items:center}
+    .quality-inline .icon{width:17px;height:17px}
+    .quiet{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.7}
+    .detail-actions{border-top:1px solid var(--line);padding:17px 22px 21px;background:#fcfcfd}
+    .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .action-grid .btn{padding:10px 7px;font-size:14px}
+    .action-reason{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.7;min-height:41px}
+    .version-card{padding:0 0 17px;margin-bottom:17px;border-bottom:1px solid var(--line)}
+    .version-head{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+    .version-head span:last-child{font-size:12px;font-weight:400;padding:3px 7px;border:1px solid #cbd3dc;background:#fff}
+    .version-card p{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.8}
+    .check-row{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:12px}
+    .check-row span:last-child{font-size:12px;color:var(--muted)}
+    .quality-result{padding:14px 0 15px;font-size:16px;font-weight:600}
+    .legal-note{margin-top:20px;color:var(--muted);font-size:14px;line-height:1.8}
+    dialog{width:min(520px,calc(100vw - 36px));padding:0;border:1px solid #bfc9d4;border-radius:6px;color:var(--ink);box-shadow:0 18px 70px #16273926;background:#fff}
+    dialog::backdrop{background:#18233257}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;padding:19px 23px 13px;gap:12px}
+    .modal-head h2{font-size:20px}
+    .icon-button{width:44px;height:44px;display:flex;justify-content:center;align-items:center;border-radius:3px}
+    .modal-content{padding:0 23px 24px}
+    .modal-content p{color:var(--muted);margin:5px 0 18px;line-height:1.8}
+    .modal-content label{display:block;font-size:13px;margin:17px 0 6px;font-weight:500}
+    .modal-content input{width:100%;padding:10px 12px;border:1px solid #c7cfd8;border-radius:4px}
+    .modal-content .modal-note{font-size:14px;background:var(--soft);border:1px solid var(--line);padding:12px;margin:18px 0 0}
+    .modal-footer{padding:16px 23px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;background:#fafbfc}
+    .source-record{border-top:1px solid var(--line);padding:17px 0;font-size:14px}
+    .source-record strong{font-size:14px;font-weight:600}.source-record p{font-size:14px;margin:7px 0 0}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:20;max-width:min(580px,calc(100vw - 32px));background:#202c3a;color:#fff;border-radius:4px;box-shadow:0 7px 24px #202c3a26;padding:13px 19px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .18s}
+    .toast.visible{opacity:1}
+    @media(min-width:1600px){.main{padding-left:40px;padding-right:40px}.list-grid{grid-template-columns:minmax(240px,1fr) 145px 120px 115px}}
+    @media(max-width:1230px) and (min-width:901px){:root{--nav:154px;--detail:310px}.brand{font-size:16px;padding-left:17px}.main{padding-left:22px;padding-right:22px}.topbar{padding:0 22px}.list-grid{grid-template-columns:minmax(160px,1fr) 109px 85px;gap:8px}.row-time,.list-heading span:last-child{display:none}.toolbar{grid-template-columns:1fr 110px 126px}.viewbar{gap:15px}.detail-top,.detail-body{padding-left:18px;padding-right:18px}.detail-actions{padding-left:18px;padding-right:18px}}
+    @media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line)}.brand{height:auto;padding:17px 20px 10px}.brand-note,.nav-caption,.side-note{display:none}.nav-group{padding:0 12px 9px;display:flex;gap:4px}.nav-item{flex:1;justify-content:center;padding:9px;gap:7px}.topbar{height:59px;padding:0 22px}.workspace{grid-template-columns:minmax(0,1fr) 320px;min-height:calc(100vh - 177px)}.main{padding:23px 22px}.toolbar{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}.list-grid{grid-template-columns:minmax(170px,1fr) 105px;gap:8px}.deliverable,.row-time,.list-heading span:nth-child(3),.list-heading span:last-child{display:none}.viewbar{gap:17px;flex-wrap:wrap}.view{font-size:12px}.workspace-note{margin-top:25px}.list-foot{display:block}.clear-filter{margin-top:0}.local-note{display:none}}
+    @media(max-width:640px){body{font-size:16px}.nav-item{font-size:16px;min-height:46px;gap:7px}.nav-item .icon{width:18px}.topbar{padding:0 20px}.breadcrumb{font-size:16px;gap:8px}.sample-tag{font-size:16px;padding:3px 8px}.workspace{display:block}.main{padding:24px 20px 27px;border:0}.page-heading{align-items:flex-start;gap:10px}h1{font-size:25px}.subheading{font-size:16px;margin-top:8px;max-width:210px}.page-heading .btn{font-size:16px;padding:9px 11px}.page-heading .btn .icon{display:none}.toolbar{margin-top:23px}.toolbar select{font-size:16px;padding:9px 8px}.viewbar{gap:0;display:grid;grid-template-columns:1fr 1fr;margin-top:12px}.view{font-size:16px;min-height:48px;text-align:left;margin-right:18px}.list-heading{display:none}.asset-list{margin-top:15px}.asset-row{grid-template-columns:1fr auto;padding:16px 10px;gap:10px;min-height:138px}.row-name{grid-column:1/-1;gap:12px}.asset-name{font-size:16px}.row-sub{font-size:16px;margin-top:3px}.file-tile{width:39px;height:45px}.file-tile b{font-size:12px}.latest{font-size:16px;grid-column:1;grid-row:2}.version{font-size:16px}.deliverable{display:block;font-size:16px;grid-column:2;grid-row:2}.row-time{display:block;font-size:16px;grid-column:1/-1;grid-row:3}.row-time br{display:none}.row-time:before{content:"样例登记 "}.list-foot,.clear-filter,.workspace-note,.side-note{font-size:16px}.list-foot p{line-height:1.75}.workspace-note{margin-top:18px}.workspace-note .icon{width:19px;height:19px}.detail{border-top:1px solid #c9d2dc}.detail-top{padding:25px 20px 0}.eyebrow,.detail-sub,.section-label,.detail-tab{font-size:16px}.detail-tabs{gap:29px}.detail-body{padding:20px}.detail-actions{padding:18px 20px 24px}.detail-actions .btn,.action-reason{font-size:16px}.action-reason{min-height:0}.detail-callout,.quiet,.fact,.source-link,.quality-inline,.version-card p,.version-head span:last-child,.check-row,.check-row span:last-child,.legal-note{font-size:16px}.fact{grid-template-columns:86px minmax(0,1fr);gap:12px;margin-top:17px}.preview-caption,.csv,.text-preview{font-size:16px}.csv th,.csv td{padding:10px 7px}.version-head{font-size:18px}h2{font-size:22px}.quality-result{font-size:20px}.modal-head{padding:16px 18px 10px}.modal-content{padding:0 18px 20px}.modal-content label,.modal-content .modal-note,.source-record,.source-record strong,.source-record p{font-size:16px}.modal-footer{padding:14px 18px}.modal-footer .btn{font-size:16px}.toast{font-size:16px}.top-right{gap:0}.file-tile:after{background:linear-gradient(45deg,#e9edf2 50%,#fff 51%)}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4h6v16H4zM14 4l5-1 3 16-5 1zM4 8h6M15 8l5-1"/></symbol>
+      <symbol id="i-source" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></symbol>
+      <symbol id="i-flow" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 14h6v6h-6zM7 10v7h7M14 5h6m-3-3 3 3-3 3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M15 4v16"/></symbol>
+      <pattern id="grain" width="13" height="13" patternUnits="userSpaceOnUse"><path d="m-2 2 4-4M0 13 13 0M11 15l4-4" stroke="#83909d" stroke-width="1"/><circle cx="6" cy="7" r="1" fill="#687787"/></pattern>
+      <pattern id="regression" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h20v20H0z" fill="#f0f2f5"/><path d="M0 10h20M10 0v20" stroke="#c5cdd6"/><circle cx="10" cy="10" r="5" fill="none" stroke="#647282" stroke-width="1.5"/></pattern>
+    </defs>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">KEI-Curator<span class="brand-note">资料管理工作台</span></div>
+      <nav class="nav-group">
+        <button class="nav-item active" id="library-nav" aria-current="page"><svg class="icon"><use href="#i-library"/></svg>资产库</button>
+        <button class="nav-item" data-open="source-dialog"><svg class="icon"><use href="#i-source"/></svg>来源管理</button>
+        <button class="nav-item" data-open="flow-dialog"><svg class="icon"><use href="#i-flow"/></svg>导入与发布</button>
+      </nav>
+      <div class="nav-caption">当前工作空间</div>
+      <div class="nav-caption" style="margin-top:9px;color:#303e4c">本地资料库</div>
+      <div class="side-note"><strong>资料工作台原型</strong>离线视觉原型<br><button data-open="about-dialog">查看样例说明</button></div>
+    </aside>
+    <div>
+      <header class="topbar">
+        <div class="breadcrumb"><span>本地资料库</span><span aria-hidden="true">/</span><span>资产库</span></div>
+        <div class="top-right"><span class="sample-tag">设计样例</span></div>
+      </header>
+      <div class="workspace">
+        <main class="main">
+          <div class="page-heading"><div><h1>资产库</h1><p class="subheading">查找资料，确认可用的固定版本。</p></div><button class="btn primary" data-testid="import-open" data-open="import-dialog"><svg class="icon"><use href="#i-plus"/></svg>导入样例</button></div>
+          <div class="toolbar" role="search">
+            <label class="search-wrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input data-testid="search" id="search" type="search" placeholder="搜索名称或资产编号" aria-label="搜索资产名称或编号"></label>
+            <select id="type-filter" aria-label="按资料类型筛选"><option value="all">所有类型</option><option>CSV</option><option>PNG</option><option>TXT</option><option>JPEG</option></select>
+            <select id="status-filter" aria-label="按状态筛选"><option value="all">所有状态</option><option value="deliverable">可交付</option><option value="ready">待发布</option><option value="quarantine">已隔离</option><option value="withdrawn">已撤回</option></select>
+          </div>
+          <div class="viewbar" aria-label="快速筛选"><button class="view" data-view="all" aria-pressed="true">全部资产<small>6</small></button><button class="view" data-view="deliverable" aria-pressed="false">可交付<small>3</small></button><button class="view" data-view="ready" aria-pressed="false">待发布<small>2</small></button><button class="view" data-view="quarantine" aria-pressed="false">已隔离<small>1</small></button></div>
+          <div class="list-heading list-grid" aria-hidden="true"><span>资产名称</span><span>最新版本状态</span><span>可交付版本</span><span>样例登记时间</span></div>
+          <div id="asset-list" class="asset-list" aria-label="资产列表"></div>
+          <div class="list-foot"><p><span id="result-count" aria-live="polite">显示 6 份设计样例。</span> “可交付”与最新状态有重叠，不能相加为总数。</p><button class="clear-filter" id="clear-filter">清除筛选</button></div>
+          <div class="workspace-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div><strong>最新版本隔离，不影响旧发布版的获取。</strong><br>选择“图像格式回归样本”，可查看 v2 的隔离结果与仍可交付的 v1。</div></div>
+        </main>
+        <aside class="detail" aria-label="选中资产详情">
+          <div class="detail-top"><div class="eyebrow"><span>资产检查</span><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></div><h2 id="detail-title" data-testid="detail-title">设备运行记录</h2><p class="detail-sub" id="detail-sub">最新版本 v3</p><div class="detail-tabs" role="tablist" aria-label="资产检查内容"><button class="detail-tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="detail-body" data-tab="overview">概览</button><button class="detail-tab" id="tab-versions" data-testid="tab-versions" role="tab" aria-selected="false" aria-controls="detail-body" data-tab="versions">版本</button><button class="detail-tab" id="tab-quality" data-testid="tab-quality" role="tab" aria-selected="false" aria-controls="detail-body" data-tab="quality">质量</button></div></div>
+          <div class="detail-body" id="detail-body" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></div>
+          <div class="detail-actions"><div class="action-grid"><button class="btn primary" id="download" data-testid="download">演示下载 v3</button><button class="btn" id="publish" data-testid="publish" aria-describedby="action-reason">演示发布</button></div><p class="action-reason" id="action-reason"></p></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <dialog id="import-dialog" data-testid="import-dialog" aria-labelledby="import-title">
+    <div class="modal-head"><h2 id="import-title">导入样例</h2><button class="icon-button" data-close data-testid="import-close" aria-label="关闭导入窗口"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <form id="import-form"><div class="modal-content"><p>预览资料进入资产库前的基本信息。</p><label for="import-name">样例名称</label><input id="import-name" value="设备运行记录（样例）" required><label for="import-type">资料类型</label><select id="import-type"><option>CSV</option><option>PNG</option><option>TXT</option><option>JPEG</option></select><label for="import-license">来源与许可</label><select id="import-license"><option value="approved">本地合成样本（已批准）</option><option value="unknown">待确认来源（未批准）</option></select><p class="modal-note">设计样例：本窗口不选择或上传本地文件，不连接真实接口，也不会新增资产。</p></div><div class="modal-footer"><button type="button" class="btn" data-close>取消</button><button class="btn primary" type="submit">演示校验</button></div></form>
+  </dialog>
+  <dialog id="source-dialog" aria-labelledby="source-title"><div class="modal-head"><h2 id="source-title">来源管理</h2><button class="icon-button" data-close aria-label="关闭来源说明"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="modal-content"><p>来源和许可决定版本是否具备发布条件。</p><div class="source-record"><strong>本地合成样本</strong><p>许可：CC0<br>审批：已批准<br>关联设计样例：a1、a2、a3、a4、a5。</p></div><div class="source-record"><strong>待确认来源</strong><p>许可：未知<br>审批：未批准<br>关联设计样例：a6。发布操作保持禁用。</p></div><p class="modal-note">这是来源管理的离线说明。当前原型不采集外部来源，不提交审批。</p></div><div class="modal-footer"><button class="btn" data-close>返回资产库</button></div></dialog>
+  <dialog id="flow-dialog" aria-labelledby="flow-title"><div class="modal-head"><h2 id="flow-title">导入与发布</h2><button class="icon-button" data-close aria-label="关闭流程说明"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="modal-content"><p>样例流程：登记资料 → 基础完整性检查 → 核对来源与许可 → 发布固定版本。</p><div class="source-record"><strong>导入</strong><p>点击“导入样例”可体验信息填写和校验提示。没有真实导入记录。</p></div><div class="source-record"><strong>发布</strong><p>选择 a3 可演示发布已通过基础检查、来源与许可已批准的 v1。a4 的最新 v2 已隔离，禁止发布；a6 的许可未确认，禁止发布。</p></div><p class="modal-note">所有操作只显示演示结果。样例状态保持固定，没有真实发布、撤回或下载。</p></div><div class="modal-footer"><button class="btn" data-close>我知道了</button></div></dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title"><div class="modal-head"><h2 id="about-title">关于这份设计样例</h2><button class="icon-button" data-close aria-label="关闭样例说明"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="modal-content"><p>A 方向：资料工作台。用列表和常驻检查面板，帮助维护者在资料、固定版本与交付状态之间作判断。</p><p>6 份资产、预览内容和 11-09 登记时间全部为固定设计样例。质量仅表示基础完整性，不代表行业数据质量或语义准确性。</p><p class="modal-note">KEI-Curator 为临时纯文字字标。此稿用于选择视觉方向，尚未进入生产前端实施。</p></div><div class="modal-footer"><button class="btn" data-close>关闭说明</button></div></dialog>
+  <dialog id="publish-dialog" aria-labelledby="publish-title"><div class="modal-head"><h2 id="publish-title">演示发布固定版本</h2><button class="icon-button" data-close aria-label="关闭发布窗口"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="modal-content"><p id="publish-summary"></p><div class="source-record"><strong>发布条件</strong><p>基础完整性通过<br>本地合成样本 · CC0 · 来源已批准</p></div><p class="modal-note">确认后只显示演示提示，不调用真实接口，也不改变资产状态。</p></div><div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn primary" id="publish-confirm">确认演示</button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const assets = [
+      {id:'a1',name:'设备运行记录',type:'CSV',latest:'v3',state:'published',status:'已发布',deliver:'v3',time:'09:20',source:'本地合成样本',license:'CC0',approved:true,quality:true,file:'equipment-log.csv',description:'设备编号与温度记录，供固定版本预览。'},
+      {id:'a2',name:'表面纹理参考',type:'PNG',latest:'v2',state:'published',status:'已发布',deliver:'v2',time:'09:35',source:'本地合成样本',license:'CC0',approved:true,quality:true,file:'surface-texture.png',description:'自制 SVG 纹理预览，不是真实行业图像。'},
+      {id:'a3',name:'产品规格说明',type:'TXT',latest:'v1',state:'ready',status:'待发布',deliver:null,time:'09:50',source:'本地合成样本',license:'CC0',approved:true,quality:true,file:'product-spec.txt',description:'已通过基础检查，来源与许可已批准。'},
+      {id:'a4',name:'图像格式回归样本',type:'JPEG',latest:'v2',state:'quarantine',status:'已隔离',deliver:'v1',time:'10:05',source:'本地合成样本',license:'CC0',approved:true,quality:false,file:'image-regression.jpg',description:'最新版本隔离，旧发布版 v1 仍可交付。'},
+      {id:'a5',name:'统计口径备忘',type:'TXT',latest:'v1',state:'withdrawn',status:'已撤回',deliver:null,time:'10:20',source:'本地合成样本',license:'CC0',approved:true,quality:true,file:'counting-notes.txt',description:'版本已撤回，当前无可交付版本。'},
+      {id:'a6',name:'采样区间说明',type:'CSV',latest:'v1',state:'ready',status:'待发布',deliver:null,time:'10:30',source:'待确认来源',license:'未知',approved:false,quality:true,file:'sampling-window.csv',description:'来源与许可尚未确认，不能发布。'}
+    ];
+    let current = assets[0], activeTab = 'overview', toastTimer;
+    const $ = selector => document.querySelector(selector);
+    const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+    function tile(a){
+      if(a.type==='PNG') return '<span class="file-tile"><svg viewBox="0 0 30 32" aria-hidden="true"><rect x="3" y="7" width="24" height="23" fill="url(#grain)"/></svg></span>';
+      if(a.type==='JPEG') return '<span class="file-tile"><svg viewBox="0 0 30 32" aria-hidden="true"><rect x="3" y="7" width="24" height="23" fill="url(#regression)"/></svg></span>';
+      return `<span class="file-tile" aria-hidden="true"><b>${a.type}</b></span>`;
+    }
+    function renderList(){
+      const term = $('#search').value.trim().toLowerCase(), type = $('#type-filter').value, status = $('#status-filter').value;
+      const shown = assets.filter(a => (!term || `${a.name} ${a.id}`.toLowerCase().includes(term)) && (type==='all'||a.type===type) && (status==='all'||(status==='deliverable'?!!a.deliver:a.state===status)));
+      $('#asset-list').innerHTML = shown.length ? shown.map(a => `<button class="asset-row list-grid" data-testid="asset-${a.id}" data-asset="${a.id}" aria-pressed="${a.id===current.id}" aria-label="${a.name}，最新${a.latest}${a.status}，${a.deliver?`可交付${a.deliver}`:'无可交付版本'}"><span class="row-name">${tile(a)}<span><span class="asset-name">${a.name}</span><span class="row-sub">${a.type}</span></span></span><span class="latest"><span class="version">${a.latest}</span><span class="state-dot ${a.state}"></span>${a.status}</span><span class="deliverable ${a.deliver?'':'none'}">${a.deliver?`<span class="delivery-check" aria-hidden="true">✓</span>${a.deliver}`:'暂无'}</span><span class="row-time">11-09<br>${a.time}</span></button>`).join('') : '<div class="empty">没有符合条件的样例。<br>试试其他关键词或清除筛选。</div>';
+      $('#result-count').textContent = `显示 ${shown.length} 份设计样例。`;
+      document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed',b.dataset.view===status));
+    }
+    function preview(a){
+      if(a.type==='CSV') return `<div class="preview"><div class="preview-caption">${a.file}</div><table class="csv"><thead><tr><th>time</th><th>${a.id==='a1'?'unit':'interval'}</th><th>${a.id==='a1'?'temp_c':'sample'}</th></tr></thead><tbody><tr><td>09:00</td><td>${a.id==='a1'?'P-01':'5 min'}</td><td>${a.id==='a1'?'24.6':'A'}</td></tr><tr><td>09:05</td><td>${a.id==='a1'?'P-01':'5 min'}</td><td>${a.id==='a1'?'24.8':'B'}</td></tr><tr><td>09:10</td><td>${a.id==='a1'?'P-02':'5 min'}</td><td>${a.id==='a1'?'25.1':'C'}</td></tr></tbody></table></div>`;
+      if(a.type==='PNG'||a.type==='JPEG') return `<div class="preview"><div class="preview-caption">${a.id==='a4'?'可交付 v1：':''}自制 SVG 图形预览</div><svg class="texture" viewBox="0 0 280 136" role="img" aria-label="${a.id==='a4'?'规则网格与圆形的合成测试图':'斜线与点阵的合成表面纹理'}"><rect width="280" height="136" fill="${a.id==='a4'?'url(#regression)':'#eef0f3'}"/>${a.id==='a2'?'<rect x="20" y="16" width="240" height="104" fill="url(#grain)"/>':''}</svg></div>`;
+      return `<div class="preview"><div class="preview-caption">${a.file}</div><div class="text-preview"><strong>${a.name}</strong>${a.id==='a3'?'资料编号：SAMPLE-003<br>用途：说明固定版本的规格字段。<br>本文件仅用于界面设计。':'口径：按固定版本记录样例。<br>状态：已撤回。<br>本文件仅用于界面设计。'}</div></div>`;
+    }
+    function overview(a){
+      return `<div class="section-label"><span>内容预览</span><span>${a.id==='a4'?'已发布 v1':a.latest}</span></div>${preview(a)}${a.id==='a4'?'<div class="detail-callout"><strong>v2 已隔离；v1 仍可交付</strong>下方获取操作始终指向已发布的 v1。</div>':''}<dl class="facts"><div class="fact"><dt>最新状态</dt><dd>${a.status}</dd></div><div class="fact"><dt>可交付版本</dt><dd>${a.deliver||'暂无'}</dd></div><div class="fact"><dt>来源</dt><dd><button class="source-link" data-open="source-dialog">${a.source}</button></dd></div><div class="fact"><dt>许可 / 审批</dt><dd>${a.license} / ${a.approved?'已批准':'未批准'}</dd></div><div class="fact"><dt>样例登记</dt><dd>11-09 ${a.time}（固定时间）</dd></div></dl><div class="quality-inline">${icon(a.quality?'check':'info')}基础完整性${a.quality?'通过':'失败'}</div><p class="quiet">检查对象：最新 ${a.latest}。仅表示基础完整性，不代表语义质量。</p>`;
+    }
+    function versions(a){
+      let html = `<div class="section-label"><span>固定版本</span><span>设计样例</span></div><div class="version-card"><div class="version-head"><span>${a.latest}</span><span>${a.status}</span></div><p>11-09 ${a.time}（样例登记）<br>${a.description}</p></div>`;
+      if(a.id==='a4') html += '<div class="version-card"><div class="version-head"><span>v1</span><span>已发布，可交付</span></div><p>11-09 09:00（样例登记）<br>基础完整性通过。最新 v2 的隔离不会替换这份已发布版本。</p></div>';
+      return html+'<p class="legal-note">获取操作只指向已发布的固定版本。此处为样例版本记录，不读取真实历史。</p>';
+    }
+    function quality(a){
+      return `<div class="section-label"><span>检查对象</span><span>最新 ${a.latest}</span></div><div class="quality-result">基础完整性${a.quality?'通过':'失败'}</div><div class="check-row"><span>文件可读取</span><span>${a.quality?'通过':'失败'}</span></div><div class="check-row"><span>基础结构完整</span><span>${a.quality?'通过':'未通过'}</span></div><div class="check-row"><span>来源与许可审批</span><span>${a.approved?'已批准':'未批准'}</span></div>${a.id==='a4'?'<div class="detail-callout" style="margin-top:20px"><strong>最新 v2 已隔离</strong>发布被禁止。已发布的 v1 通过基础完整性检查，仍可演示获取。</div>':''}<p class="legal-note">结果为固定设计样例；没有质量评分，也未执行行业语义检查、OCR 或标注加工。</p>`;
+    }
+    function renderDetail(){
+      const a = current;
+      $('#detail-title').textContent=a.name;
+      $('#detail-sub').textContent=`最新版本 ${a.latest}`;
+      $('#detail-body').innerHTML=activeTab==='overview'?overview(a):activeTab==='versions'?versions(a):quality(a);
+      $('#detail-body').setAttribute('aria-labelledby',`tab-${activeTab}`);
+      document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===activeTab);b.tabIndex=b.dataset.tab===activeTab?0:-1;});
+      $('#download').disabled=!a.deliver;
+      $('#download').textContent=a.deliver?`演示下载 ${a.deliver}`:'暂无可交付版本';
+      $('#download').setAttribute('aria-describedby','action-reason');
+      const canPublish=a.state==='ready'&&a.quality&&a.approved;
+      $('#publish').disabled=!canPublish;
+      const reasons={published:`${a.latest} 已发布，无需重复发布。`,ready:a.approved?'基础完整性通过，来源与许可已批准。可演示发布。':'来源未批准、许可未知，禁止发布；当前无可交付版本。',quarantine:'v2 已隔离，禁止发布；v1 仍可交付。',withdrawn:'v1 已撤回，当前无可交付版本。本演示不提供重新发布。'};
+      $('#action-reason').textContent=reasons[a.state];
+    }
+    function notify(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').classList.add('visible');toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),5500);}
+    function openDialog(id){const d=document.getElementById(id);if(d&&!d.open)d.showModal();}
+    function resetFilters(){$('#search').value='';$('#type-filter').value='all';$('#status-filter').value='all';renderList();}
+    document.addEventListener('click',event=>{
+      const row=event.target.closest('[data-asset]');
+      if(row){current=assets.find(a=>a.id===row.dataset.asset);activeTab='overview';renderList();renderDetail();}
+      const opener=event.target.closest('[data-open]');if(opener)openDialog(opener.dataset.open);
+      const closer=event.target.closest('[data-close]');if(closer)closer.closest('dialog').close();
+      const view=event.target.closest('[data-view]');if(view){$('#status-filter').value=view.dataset.view;renderList();}
+      const tab=event.target.closest('[data-tab]');if(tab){activeTab=tab.dataset.tab;renderDetail();tab.focus();}
+    });
+    $('#search').addEventListener('input',renderList);$('#type-filter').addEventListener('change',renderList);$('#status-filter').addEventListener('change',renderList);
+    $('#clear-filter').addEventListener('click',resetFilters);$('#library-nav').addEventListener('click',()=>{resetFilters();notify('已显示全部 6 份设计样例。');});
+    $('#download').addEventListener('click',()=>{if(current.deliver)notify(`演示：获取「${current.name}」${current.deliver}。未创建真实下载。`);});
+    $('#publish').addEventListener('click',()=>{if(current.state==='ready'&&current.approved&&current.quality){$('#publish-summary').textContent=`${current.name} ${current.latest}（设计样例）`;openDialog('publish-dialog');}});
+    $('#publish-confirm').addEventListener('click',()=>{$('#publish-dialog').close();notify(`演示：${current.name} ${current.latest} 满足发布条件。未创建真实发布记录。`);});
+    $('#import-form').addEventListener('submit',event=>{event.preventDefault();const approved=$('#import-license').value==='approved';$('#import-dialog').close();notify(approved?'演示校验完成：来源与许可已批准。没有导入文件或新增资产。':'演示校验提示：来源与许可未批准，禁止发布。没有导入文件。');});
+    document.querySelector('.detail-tabs').addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const tabs=[...document.querySelectorAll('[data-tab]')];let index=tabs.findIndex(t=>t.dataset.tab===activeTab);index=event.key==='Home'?0:event.key==='End'?2:(index+(event.key==='ArrowRight'?1:2))%3;activeTab=tabs[index].dataset.tab;renderDetail();tabs[index].focus();});
+    document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',event=>{if(event.target===d){const r=d.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)d.close();}}));
+    renderList();renderDetail();
+  </script>
+</body>
+</html>

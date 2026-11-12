@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KEI-Curator · 内容资料库 · 设计样例</title>
+  <style>
+    :root { --paper:#eeeadd; --ink:#202923; --muted:#59635a; --line:#c4c8b7; --green:#255b3e; --tint:#e7ece2; --warn:#805222; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:14px/1.55 "Microsoft YaHei","PingFang SC",sans-serif; }
+    button,input,select,textarea { font:inherit; color:inherit; }
+    button { cursor:pointer; }
+    button:disabled { cursor:not-allowed; }
+    button,input,select { min-height:44px; }
+    button { border-radius:0; }
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid var(--green); outline-offset:4px; }
+    ::selection { background:#c7d8ba; }
+    .top { display:flex; align-items:center; gap:52px; min-height:82px; padding:0 42px; border-bottom:1px solid var(--ink); }
+    .wordmark { font-weight:700; font-size:21px; letter-spacing:-.7px; white-space:nowrap; }
+    .top nav { display:flex; align-self:stretch; gap:30px; }
+    .nav-button { border:0; background:none; padding:0 1px; color:var(--muted); position:relative; }
+    .nav-button.active { color:var(--ink); font-weight:700; }
+    .nav-button.active:after { content:""; position:absolute; height:3px; bottom:-1px; inset-inline:0; background:var(--green); }
+    .demo-label { margin-left:auto; display:flex; align-items:center; gap:12px; font-size:12px; }
+    .demo-label strong { color:var(--green); border:1px solid var(--green); padding:4px 9px; font-weight:500; }
+    .page { max-width:1600px; margin:auto; padding:30px 42px 20px; }
+    .intro { display:grid; grid-template-columns:210px 1fr 316px; gap:28px; align-items:end; margin-bottom:26px; }
+    h1,h2,h3,p { margin:0; }
+    h1 { font:37px/1.2 "SimSun","Songti SC",serif; letter-spacing:1px; white-space:nowrap; }
+    .intro-text { color:var(--muted); max-width:420px; padding-bottom:2px; line-height:1.8; }
+    .intro-actions { display:flex; gap:12px; }
+    .search-wrap { flex:1; position:relative; }
+    .search-wrap svg { position:absolute; left:13px; top:14px; width:17px; height:17px; pointer-events:none; }
+    .search-wrap input { width:100%; background:transparent; border:1px solid #8c978c; padding:10px 12px 10px 38px; min-width:0; }
+    .solid { background:var(--green); color:white; border:1px solid var(--green); padding:10px 17px; white-space:nowrap; }
+    .workspace { display:grid; grid-template-columns:170px minmax(0,1fr); gap:28px; align-items:start; }
+    .index { padding-top:2px; }
+    .index-heading { color:var(--muted); font-size:12px; margin-bottom:10px; }
+    .type-list { display:flex; flex-direction:column; margin-left:-10px; }
+    .type-button { display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border:0; background:none; text-align:left; min-height:45px; }
+    .type-button span:last-child { font-size:12px; color:var(--muted); }
+    .type-button.selected { background:var(--tint); color:var(--green); font-weight:700; }
+    .type-button.selected span:last-child { color:var(--green); }
+    .index-rule { margin:23px 0 18px; border:0; border-top:1px solid var(--line); }
+    .status-label { display:block; font-size:12px; color:var(--muted); margin-bottom:9px; }
+    .status-select { width:100%; border:1px solid #8c978c; padding:8px; background:transparent; }
+    .index-note { margin-top:14px; color:var(--muted); line-height:1.8; }
+    .index-note strong { display:block; font-weight:500; color:var(--ink); margin-bottom:4px; }
+    .source-link { border:0; border-bottom:1px solid var(--ink); background:none; padding:6px 0; margin-top:17px; }
+    .collection-bar { display:flex; justify-content:space-between; gap:10px; align-items:center; padding-bottom:13px; min-height:34px; color:var(--muted); font-size:12px; }
+    .collection-bar strong { font-weight:500; color:var(--ink); }
+    .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:25px 18px; }
+    .asset { display:block; width:100%; padding:0 0 12px; text-align:left; background:none; border:0; border-bottom:1px solid var(--line); transition:transform .16s ease; }
+    .asset:hover { transform:translateY(-3px); }
+    .asset.selected { border-bottom:3px solid var(--green); padding-bottom:10px; }
+    .asset.selected .preview { box-shadow:inset 0 0 0 2px var(--green); }
+    .preview { height:220px; overflow:hidden; padding:17px 14px; background:#eeefe7; position:relative; }
+    .asset-title { display:flex; gap:5px; align-items:baseline; justify-content:space-between; margin-top:12px; font-size:15px; font-weight:700; }
+    .asset-title .file { font-size:12px; font-weight:500; color:var(--muted); }
+    .asset-meta { display:flex; align-items:center; gap:6px; margin-top:7px; font-size:12px; color:var(--muted); }
+    .asset-meta .state { color:var(--green); }
+    .asset-meta .state.alert { color:var(--warn); }
+    .asset-meta .state.withdrawn { color:#5d5e59; }
+    .asset-bottom { margin-top:4px; font-size:12px; color:var(--muted); }
+    .preview table { width:100%; border-collapse:collapse; font:14px/1.4 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums; }
+    .preview th,.preview td { padding:5px 3px; text-align:left; border-bottom:1px solid #c6cfc2; }
+    .preview th { color:var(--green); font-weight:500; }
+    .preview td:last-child { text-align:right; }
+    .csv-caption { color:var(--green); font-size:12px; margin-bottom:5px; }
+    .texture { padding:0; background:#d2dcc8; }
+    .texture svg { width:100%; height:100%; display:block; }
+    .texture-caption { position:absolute; bottom:11px; left:13px; padding:3px 6px; background:var(--paper); font-size:12px; }
+    .text-preview { background:#eeede4; padding:18px; }
+    .text-preview h3 { font:23px/1.35 "SimSun","Songti SC",serif; margin-bottom:12px; }
+    .text-preview p { font-size:14px; line-height:1.85; color:#4a5249; }
+    .memo { background:#e9ece5; }
+    .memo h3 { font-size:20px; }
+    .memo .strike { text-decoration:line-through; color:#596153; }
+    .document-line { height:1px; background:#bfc7b8; margin:10px 0; }
+    .image-preview { background:#e1e3d8; padding:0; }
+    .image-preview svg { width:100%; height:100%; }
+    .quarantine-stamp { position:absolute; bottom:12px; left:12px; padding:4px 8px; color:#734719; border:1px solid #8e683b; background:#f1ecd9; font-size:12px; }
+    .draft-table { background:#f0ecdc; }
+    .draft-table .csv-caption { color:#705022; }
+    .draft-table th { color:#705022; }
+    .gallery-note { color:var(--muted); margin-top:19px; padding-top:13px; border-top:1px solid var(--line); font-size:14px; line-height:1.75; }
+    .detail { display:none; position:fixed; right:28px; top:95px; width:min(580px,calc(100vw - 56px)); max-height:calc(100dvh - 125px); overflow:auto; z-index:10; border:1px solid var(--green); border-top:3px solid var(--green); background:#eef0e7; padding:24px; box-shadow:0 14px 50px #20292340; }
+    .detail.open { display:block; }
+    .detail-kicker { display:flex; justify-content:space-between; align-items:center; color:var(--green); font-size:12px; margin-bottom:20px; }
+    .detail h2 { font:26px/1.4 "SimSun","Songti SC",serif; margin-bottom:9px; }
+    .detail-summary { color:var(--muted); line-height:1.8; min-height:76px; }
+    .detail-tabs { display:flex; border-bottom:1px solid #adb8a8; margin:15px 0; gap:20px; }
+    .detail-tabs button { padding:7px 0; background:none; border:0; color:var(--muted); min-height:44px; position:relative; }
+    .detail-tabs button[aria-selected="true"] { color:var(--green); font-weight:700; }
+    .detail-tabs button[aria-selected="true"]:after { content:""; height:2px; background:var(--green); position:absolute; bottom:-1px; inset-inline:0; }
+    .panel { min-height:240px; }
+    .state-box { padding:11px 12px; background:#e0e6d8; border:1px solid #b9c4ad; line-height:1.75; margin-bottom:15px; }
+    .state-box.warning { border-color:#c6b98e; background:#eee8d4; color:#684b21; }
+    .state-box strong { display:block; font-weight:700; }
+    .facts { display:grid; grid-template-columns:62px 1fr; gap:9px 10px; margin:0; }
+    .facts dt { color:var(--muted); }
+    .facts dd { margin:0; overflow-wrap:anywhere; }
+    .read-excerpt { border-top:1px solid #c5cdbd; padding-top:12px; margin-top:15px; line-height:1.85; color:#414d40; }
+    .read-excerpt small { font-size:12px; display:block; color:var(--muted); margin-bottom:4px; }
+    .version-row { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid #c8cfbf; }
+    .version-number { font:24px/1.4 Georgia,serif; color:var(--green); min-width:33px; }
+    .version-row strong { display:block; font-weight:500; }
+    .version-row small { display:block; margin-top:4px; font-size:12px; color:var(--muted); }
+    .check-row { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid #c8cfbf; padding:11px 0; }
+    .check-row strong { font-weight:500; color:var(--green); }
+    .check-row .failed { color:#805222; }
+    .quality-note { font-size:12px; color:var(--muted); margin-top:12px; line-height:1.8; }
+    .detail-actions { margin-top:16px; display:flex; gap:8px; }
+    .detail-actions button { flex:1; padding:9px 6px; min-height:46px; }
+    .outline { border:1px solid var(--green); background:transparent; color:var(--green); }
+    .detail-actions button:disabled { color:#535d4d; border:1px solid #b6beb0; background:#e3e6dc; }
+    .action-note { font-size:12px; color:var(--muted); line-height:1.7; margin-top:9px; }
+    .detail-close { display:block; border:1px solid #aab5a3; background:none; padding:3px 12px; }
+    .page-footer { display:flex; justify-content:space-between; margin-top:26px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+    .empty { grid-column:1/-1; padding:90px 20px; text-align:center; border:1px solid var(--line); color:var(--muted); }
+    dialog { width:min(620px,calc(100% - 32px)); padding:27px; border:1px solid var(--ink); background:var(--paper); color:var(--ink); max-height:calc(100dvh - 40px); overflow:auto; }
+    dialog::backdrop { background:#20292370; }
+    .dialog-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+    .dialog-head h2 { font:28px/1.3 "SimSun","Songti SC",serif; }
+    .dialog-close { border:1px solid #8c978c; background:none; padding:5px 13px; min-width:60px; }
+    .dialog-copy { color:var(--muted); line-height:1.85; }
+    .form-label { display:block; margin:20px 0 7px; }
+    .field { width:100%; border:1px solid #8c978c; background:transparent; padding:10px; }
+    textarea.field { min-height:110px; resize:vertical; font:14px/1.7 Consolas,"Microsoft YaHei",monospace; }
+    .dialog-actions { display:flex; justify-content:flex-end; gap:12px; margin-top:22px; }
+    .dialog-actions button { padding:9px 14px; }
+    .source-entry { margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+    .source-entry h3 { font-size:17px; margin-bottom:8px; }
+    .source-entry p { color:var(--muted); line-height:1.85; }
+    .toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%); background:var(--green); color:white; padding:15px 23px; width:max-content; max-width:calc(100% - 32px); z-index:20; box-shadow:0 4px 18px #20292320; }
+    .toast[hidden] { display:none; }
+    @media (max-width:1200px) {
+      .page { padding-inline:25px; } .top { padding-inline:25px; gap:30px; }
+      .workspace { grid-template-columns:145px minmax(0,1fr); gap:20px; }
+      .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } .intro { grid-template-columns:175px 1fr 295px; gap:20px; }
+      .preview { height:154px; }
+    }
+    @media (max-width:800px) {
+      body { font-size:16px; } .top { padding:16px 20px 0; flex-wrap:wrap; gap:10px 20px; }
+      .wordmark { font-size:21px; } .demo-label { font-size:16px; } .demo-label span { display:none; }
+      .top nav { width:100%; gap:27px; min-height:47px; } .nav-button { font-size:16px; }
+      .page { padding:25px 20px; } .intro { grid-template-columns:1fr; gap:15px; margin-bottom:20px; }
+      h1 { font-size:36px; } .intro-text { font-size:16px; } .intro-actions { width:100%; }
+      .workspace { display:block; } .index { padding:0; } .index-heading,.index-rule,.index-note,.source-link { display:none; }
+      .type-list { flex-direction:row; overflow-x:auto; gap:4px; margin:0 0 12px; }
+      .type-button { gap:9px; flex-shrink:0; padding:8px 12px; font-size:16px; }
+      .type-button span:last-child { font-size:16px; } .status-label { display:inline; font-size:16px; }
+      .status-select { width:calc(100% - 82px); margin-left:10px; margin-bottom:16px; font-size:16px; }
+      .collection-bar,.asset-meta,.asset-bottom,.gallery-note,.page-footer,.file { font-size:16px !important; }
+      .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:23px 14px; }
+      .preview { height:180px; } .asset-title { font-size:17px; flex-wrap:wrap; justify-content:flex-start; gap:6px; }
+      .preview p,.preview table,.csv-caption,.texture-caption,.quarantine-stamp { font-size:16px; }
+      .asset-meta { flex-wrap:wrap; gap:3px 7px; } .asset-bottom { margin-top:8px; }
+      .detail { display:none; position:fixed; inset:0; width:100%; max-height:100dvh; z-index:10; overflow:auto; padding:23px; min-height:0; }
+      .detail.open { display:block; } .detail-close { display:block; font-size:16px; }
+      .detail-kicker,.detail small,.detail .quality-note,.action-note { font-size:16px; }
+      .detail h2 { font-size:29px; } .detail-summary { min-height:0; } .detail-tabs { margin-top:23px; }
+      .detail .panel { min-height:280px; } .detail-actions { margin-top:24px; } .page-footer { display:block; }
+      .page-footer span { display:block; margin-top:5px; } textarea.field { font-size:16px; }
+    }
+    @media (max-width:450px) {
+      .gallery { grid-template-columns:1fr; } .preview { height:202px; padding:18px 22px; }
+      .texture,.image-preview { padding:0; } .asset-title { justify-content:space-between; margin-top:14px; }
+      .preview table th,.preview table td { padding:8px 4px; } .text-preview p { font-size:16px; }
+      .text-preview h3 { font-size:28px; } .intro-actions .solid { padding-inline:13px; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wordmark">KEI-Curator</div>
+    <nav aria-label="主导航">
+      <button class="nav-button active" id="library-nav" aria-current="page">资产资料库</button>
+      <button class="nav-button" id="sources-open">来源管理</button>
+    </nav>
+    <div class="demo-label"><strong>设计样例</strong><span>固定样例时间：2026-11-09</span></div>
+  </header>
+  <main class="page">
+    <section class="intro" aria-label="资料库工具">
+      <h1>内容资料库</h1>
+      <p class="intro-text">先读内容，再决定使用哪一版。<br>在原件、来源与可交付版本之间找到依据。</p>
+      <div class="intro-actions">
+        <label class="search-wrap">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12.5 12.5 5 5"/></svg>
+          <input data-testid="search" id="search" type="search" placeholder="搜索资料" aria-label="搜索名称、类型或状态">
+        </label>
+        <button class="solid" id="import-open" data-testid="import-open">导入</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <aside class="index" aria-label="资料分类">
+        <p class="index-heading">按内容浏览</p>
+        <div class="type-list" role="group" aria-label="文件类型筛选">
+          <button class="type-button selected" data-type="all" aria-pressed="true"><span>全部资料</span><span>6</span></button>
+          <button class="type-button" data-type="CSV" aria-pressed="false"><span>数据表</span><span>2</span></button>
+          <button class="type-button" data-type="TXT" aria-pressed="false"><span>文本文档</span><span>2</span></button>
+          <button class="type-button" data-type="image" aria-pressed="false"><span>图像素材</span><span>2</span></button>
+        </div>
+        <hr class="index-rule">
+        <label for="status" class="status-label">版本状态</label>
+        <select class="status-select" id="status">
+          <option value="all">所有状态</option><option value="deliverable">可交付（3）</option>
+          <option value="pending">待发布（2）</option><option value="quarantined">已隔离（1）</option><option value="withdrawn">已撤回（1）</option>
+        </select>
+        <p class="index-note"><strong>关于“可交付”</strong>最新版本隔离的资料，仍可能保留可获取的旧发布版。筛选分组可以重叠。</p>
+        <button class="source-link" id="source-help">查看来源与许可说明</button>
+      </aside>
+      <section aria-label="内容预览">
+        <div class="collection-bar"><strong id="result-count" aria-live="polite">共 6 份资料</strong><span>按登记顺序</span></div>
+        <div class="gallery" id="gallery"></div>
+        <p class="gallery-note">预览均为本地合成文本、CSV 与自制图形。登记时间固定为 2026-11-09，页面没有连接真实数据服务。</p>
+      </section>
+      <aside class="detail" id="detail" aria-label="资产阅读与检查">
+        <div class="detail-kicker"><span>阅读与检查</span><span id="detail-id">a4 / JPEG</span><button class="detail-close" id="detail-close">关闭</button></div>
+        <h2 id="detail-title" data-testid="detail-title"></h2>
+        <p class="detail-summary" id="detail-summary"></p>
+        <div class="detail-tabs" role="tablist" aria-label="资产详情标签">
+          <button role="tab" id="tab-content" aria-controls="detail-panel" aria-selected="true" tabindex="0" data-tab="content">内容</button>
+          <button role="tab" id="tab-versions" data-testid="tab-versions" aria-controls="detail-panel" aria-selected="false" tabindex="-1" data-tab="versions">版本</button>
+          <button role="tab" id="tab-quality" data-testid="tab-quality" aria-controls="detail-panel" aria-selected="false" tabindex="-1" data-tab="quality">质量</button>
+        </div>
+        <div class="panel" id="detail-panel" role="tabpanel" aria-labelledby="tab-content"></div>
+        <div class="detail-actions">
+          <button class="solid" id="download" data-testid="download"></button>
+          <button class="outline" id="publish" data-testid="publish">演示发布</button>
+        </div>
+        <p class="action-note" id="action-note"></p>
+      </aside>
+    </div>
+    <footer class="page-footer"><span>样例登记日：2026-11-09</span><span>本页操作仅演示，不上传、不下载文件、不写入发布状态。</span></footer>
+  </main>
+  <dialog id="import-dialog" data-testid="import-dialog" aria-labelledby="import-title">
+    <form id="import-form">
+      <div class="dialog-head"><h2 id="import-title">导入一份资料</h2><button type="button" class="dialog-close" data-testid="import-close" id="import-close">关闭</button></div>
+      <p class="dialog-copy">这是离线流程演示。填写名称后预览合成 CSV，不会读取电脑文件，也不会上传或保存内容。</p>
+      <label class="form-label" for="import-name">资料名称</label><input class="field" id="import-name" required maxlength="60" value="设备运行记录（新样例）">
+      <label class="form-label" for="import-source">来源</label><select class="field" id="import-source"><option value="local">本地合成样本（已批准）</option><option value="unknown">待确认来源（未批准）</option></select>
+      <label class="form-label" for="import-preview">合成内容预览</label><textarea class="field" id="import-preview" readonly>record_id,temperature_c,status
+sample-001,24.6,normal
+sample-002,25.1,normal</textarea>
+      <div class="dialog-actions"><button type="button" class="outline" id="import-cancel">取消</button><button class="solid" type="submit">演示基础检查</button></div>
+    </form>
+  </dialog>
+  <dialog id="sources-dialog" aria-labelledby="sources-title">
+    <div class="dialog-head"><h2 id="sources-title">来源与许可</h2><button class="dialog-close" id="sources-close">关闭</button></div>
+    <p class="dialog-copy">来源批准、许可核对与版本发布分别判断。基础完整性通过，不能代替许可确认。</p>
+    <section class="source-entry"><h3>本地合成样本</h3><p>a1 至 a5 共 5 份设计样例。来源已批准，样例许可为 CC0。a4 的最新 v2 已隔离，仍可演示获取旧发布版 v1；a5 已撤回，当前无可交付版本。</p></section>
+    <section class="source-entry"><h3>待确认来源</h3><p>a6「采样区间说明」的许可未知，来源未批准。即使基础完整性通过，也不能发布。需先确认来源并补充许可依据。</p></section>
+    <p class="gallery-note">这里展示来源管理的判断依据；不连接外部来源，不保存审批。</p>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script>
+    const assets = [
+      { id:'a1', name:'设备运行记录', type:'CSV', version:'v3', status:'已发布', key:'published', delivery:'v3', approved:true,
+        summary:'逐行查看记录字段，获取固定发布版。内容为合成数据，不代表真实设备运行情况。', excerpt:'record_id, temperature_c, status\nsample-001, 24.6, normal', quality:true,
+        preview:'<div class="preview"><p class="csv-caption">record_id / temperature_c</p><table aria-label="合成 CSV 预览"><thead><tr><th>记录</th><th>温度 °C</th></tr></thead><tbody><tr><td>sample-001</td><td>24.6</td></tr><tr><td>sample-002</td><td>25.1</td></tr><tr><td>sample-003</td><td>24.8</td></tr></tbody></table></div>' },
+      { id:'a2', name:'表面纹理参考', type:'PNG', version:'v2', status:'已发布', key:'published', delivery:'v2', approved:true,
+        summary:'一张自制表面纹理图，供观察图形内容与版本关系。并非采集到的行业图像。', excerpt:'自制 SVG 示意图，模拟 PNG 预览。曲线与条纹构成表面纹理，不含实际测量结果。', quality:true,
+        preview:'<div class="preview texture"><svg viewBox="0 0 270 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="自制森林绿条纹表面纹理"><defs><pattern id="weave" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0v18M6 0v18M12 0v18" stroke="#4c7051" stroke-width="2"/><path d="M0 7h18" stroke="#8ba477" stroke-width="3"/></pattern></defs><rect width="270" height="180" fill="#c1d0af"/><rect width="270" height="180" fill="url(#weave)"/><path d="M-20 150Q60 5 150 110T300 30" fill="none" stroke="#dbe3cc" stroke-width="22" opacity=".75"/><path d="M-20 150Q60 5 150 110T300 30" fill="none" stroke="#496c47" stroke-width="2"/></svg><span class="texture-caption">自制纹理图形</span></div>' },
+      { id:'a3', name:'产品规格说明', type:'TXT', version:'v1', status:'待发布', key:'pending', delivery:null, approved:true,
+        summary:'从原文确认资料用途。来源与许可已确认，基础完整性通过，等待首次发布。', excerpt:'本说明描述合成样例的字段约定。记录使用 UTF-8 编码；日期采用 ISO 8601 格式。适用范围仅为界面设计演示。', quality:true,
+        preview:'<div class="preview text-preview"><h3>字段与格式<br>使用说明</h3><p>本说明描述合成样例的字段约定。记录使用 UTF-8 编码，日期采用 ISO 8601 格式。</p></div>' },
+      { id:'a4', name:'图像格式回归样本', type:'JPEG', version:'v2', status:'已隔离', key:'quarantined', delivery:'v1', approved:true,
+        summary:'最新 v2 已隔离；旧发布版 v1 仍可获取。先核对版本，再决定使用的内容。', excerpt:'用于演示图像格式检查的合成色阶。v2 基础完整性失败，已隔离；v1 为仍可交付的旧发布版。', quality:false,
+        preview:'<div class="preview image-preview"><svg viewBox="0 0 270 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="自制图像格式回归色阶"><rect width="270" height="180" fill="#dedfd1"/><path d="M0 0h45v180H0z" fill="#293a31"/><path d="M45 0h45v180H45z" fill="#5c7060"/><path d="M90 0h45v180H90z" fill="#8b9c82"/><path d="M135 0h45v180h-45z" fill="#b2bea0"/><path d="M180 0h45v180h-45z" fill="#d5d7bc"/><path d="M225 0h45v180h-45z" fill="#eef0dd"/><path d="M0 67h270v31H0z" fill="#e6e6d8" opacity=".65"/><path d="M155 67h70v31h-70z" fill="#6f4c2d"/><path d="M0 0l270 180M270 0 0 180" stroke="#f7f7f0" opacity=".35"/></svg><span class="quarantine-stamp">最新 v2 隔离 / 可取 v1</span></div>' },
+      { id:'a5', name:'统计口径备忘', type:'TXT', version:'v1', status:'已撤回', key:'withdrawn', delivery:null, approved:true,
+        summary:'这份备忘已撤回，保留条目供追溯。当前没有可获取的发布版本。', excerpt:'统计范围仅覆盖当前设计样例。空值不记为零；重复记录需单独标识。本版本已撤回，不再用于交付。', quality:true,
+        preview:'<div class="preview text-preview memo"><h3>统计口径备忘</h3><div class="document-line"></div><p>空值不记为零。<br>重复记录需单独标识。<br><span class="strike">此版本可用于交付。</span></p></div>' },
+      { id:'a6', name:'采样区间说明', type:'CSV', version:'v1', status:'待发布', key:'pending', delivery:null, approved:false,
+        summary:'基础完整性通过；来源仍待确认、许可未知，因此当前不能发布。', excerpt:'interval_start, interval_end, note\n08:00, 09:00, synthetic\n09:00, 10:00, synthetic', quality:true,
+        preview:'<div class="preview draft-table"><p class="csv-caption">采样区间 / 许可待核对</p><table aria-label="合成采样区间 CSV"><thead><tr><th>开始</th><th>结束</th></tr></thead><tbody><tr><td>08:00</td><td>09:00</td></tr><tr><td>09:00</td><td>10:00</td></tr><tr><td>10:00</td><td>11:00</td></tr></tbody></table></div>' }
+    ];
+    let selected = 'a4', activeTab = 'content', activeType = 'all', lastAssetButton = null, toastTimer;
+    const $ = selector => document.querySelector(selector);
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function renderGallery() {
+      const query = $('#search').value.trim().toLowerCase(), status = $('#status').value;
+      const visible = assets.filter(a => (activeType === 'all' || a.type === activeType || activeType === 'image' && ['PNG','JPEG'].includes(a.type)) &&
+        (status === 'all' || status === 'deliverable' && a.delivery || status === a.key) &&
+        `${a.id} ${a.name} ${a.type} ${a.status} ${a.approved?'CC0 已批准':'许可未知 未批准'}`.toLowerCase().includes(query));
+      $('#result-count').textContent = `${query || activeType !== 'all' || status !== 'all' ? '找到' : '共'} ${visible.length} 份资料`;
+      $('#gallery').innerHTML = visible.length ? visible.map(a => `<button class="asset ${a.id === selected ? 'selected' : ''}" data-testid="asset-${a.id}" data-asset="${a.id}" aria-pressed="${a.id === selected}" aria-label="查看${a.name}，${a.version}${a.status}${a.delivery?'，可交付'+a.delivery:''}">${a.preview}<span class="asset-title">${a.name}<span class="file">${a.type}</span></span><span class="asset-meta"><span>${a.version}</span><span class="state ${['quarantined','pending'].includes(a.key)?'alert':a.key==='withdrawn'?'withdrawn':''}">${a.status}</span></span><span class="asset-bottom">${a.delivery?'可交付 '+a.delivery:a.approved?'暂无可交付版本':'来源未批准，发布受限'}</span></button>`).join('') : '<p class="empty">没有匹配的资料。试试其他名称、类型或状态。</p>';
+    }
+    function renderDetail() {
+      const a = assets.find(item => item.id === selected);
+      $('#detail-title').textContent = a.name;
+      $('#detail-summary').textContent = a.summary;
+      $('#detail-id').textContent = `${a.id} / ${a.type}`;
+      document.querySelectorAll('[data-tab]').forEach(button => { button.setAttribute('aria-selected', String(button.dataset.tab === activeTab)); button.tabIndex = button.dataset.tab === activeTab ? 0 : -1; });
+      $('#detail-panel').setAttribute('aria-labelledby', `tab-${activeTab}`);
+      const state = a.id === 'a4' ? '<div class="state-box warning"><strong>最新 v2 已隔离</strong>v1 仍为可交付的旧发布版。</div>' : `<div class="state-box ${a.key==='pending' || a.key==='withdrawn'?'warning':''}"><strong>${a.version} ${a.status}</strong>${a.delivery?'可获取固定发布版 '+a.delivery:a.approved?'当前没有可交付版本。':'来源未批准，许可未知。'}</div>`;
+      if (activeTab === 'content') $('#detail-panel').innerHTML = state + `<dl class="facts"><dt>来源</dt><dd>${a.approved?'本地合成样本':'待确认来源'}</dd><dt>许可</dt><dd>${a.approved?'CC0（来源已批准）':'许可未知，来源未批准'}</dd><dt>登记</dt><dd>2026-11-09</dd></dl><div class="read-excerpt"><small>合成样例片段</small>${escapeHtml(a.excerpt).replace(/\n/g,'<br>')}</div>`;
+      if (activeTab === 'versions') $('#detail-panel').innerHTML = `<div class="version-row"><span class="version-number">${a.version}</span><div><strong>${a.status}（最新版本）</strong><small>样例登记：2026-11-09</small><small>${a.quality?'基础完整性通过':'基础完整性失败；禁止发布'}</small></div></div>` + (a.id === 'a4' ? '<div class="version-row"><span class="version-number">v1</span><div><strong>旧发布版仍可交付</strong><small>样例登记：2026-11-09</small><small>下方获取操作固定指向 v1。</small></div></div>' : `<p class="quality-note">${a.delivery?'获取操作固定指向 '+a.delivery+'，不会随最新版本改变。':'当前没有发布版可供获取。'}</p>`);
+      if (activeTab === 'quality') $('#detail-panel').innerHTML = `<div class="state-box ${a.quality?'':'warning'}"><strong>${a.version} 基础完整性${a.quality?'通过':'失败'}</strong>${a.quality?'样例内容具备预期的基础结构。':'图像格式回归检查失败，最新版本已隔离。'}</div><div class="check-row"><span>格式与可读取性</span><strong class="${a.quality?'':'failed'}">${a.quality?'通过':'失败'}</strong></div><div class="check-row"><span>必要内容完整性</span><strong>通过</strong></div><p class="quality-note">仅演示基础完整性结果，不代表语义质量评分。${!a.approved?'许可未知仍阻止发布。':a.id==='a4'?'旧发布版 v1 不受 v2 隔离影响。':''}</p>`;
+      $('#download').disabled = !a.delivery;
+      $('#download').textContent = a.delivery ? `演示获取 ${a.delivery}` : '暂无发布版';
+      $('#publish').disabled = !(a.id === 'a3');
+      $('#action-note').textContent = a.id === 'a4' ? 'v2 禁止发布；获取操作仅演示旧发布版 v1。' : !a.approved ? '来源未批准、许可未知，发布操作不可用。' : a.key === 'withdrawn' ? '已撤回的版本不提供获取。' : a.key === 'published' ? '已发布。获取操作仅展示固定版本，不下载文件。' : '演示发布仅检查门禁，不改变任何样例状态。';
+    }
+    function toast(message) {
+      clearTimeout(toastTimer); $('#toast').textContent = message; $('#toast').hidden = false;
+      toastTimer = setTimeout(() => $('#toast').hidden = true, 6500);
+    }
+    function closeDetail() { $('#detail').classList.remove('open'); document.body.style.overflow = ''; if (lastAssetButton) lastAssetButton.focus(); }
+    $('#gallery').addEventListener('click', event => {
+      const button = event.target.closest('[data-asset]'); if (!button) return;
+      selected = button.dataset.asset; activeTab = 'content'; renderGallery(); renderDetail();
+      lastAssetButton = document.querySelector(`[data-asset="${selected}"]`);
+      $('#detail').classList.add('open'); document.body.style.overflow = 'hidden'; $('#detail-close').focus();
+    });
+    $('#search').addEventListener('input', renderGallery); $('#status').addEventListener('change', renderGallery);
+    document.querySelectorAll('[data-type]').forEach(button => button.addEventListener('click', () => {
+      activeType = button.dataset.type;
+      document.querySelectorAll('[data-type]').forEach(item => { item.classList.toggle('selected', item === button); item.setAttribute('aria-pressed', String(item === button)); }); renderGallery();
+    }));
+    document.querySelectorAll('[data-tab]').forEach(button => {
+      button.addEventListener('click', () => { activeTab = button.dataset.tab; renderDetail(); });
+      button.addEventListener('keydown', event => {
+        const tabs = [...document.querySelectorAll('[data-tab]')], index = tabs.indexOf(button);
+        if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        event.preventDefault(); const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next].click(); tabs[next].focus();
+      });
+    });
+    $('#detail-close').addEventListener('click', closeDetail);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && $('#detail').classList.contains('open')) closeDetail(); });
+    $('#detail').addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || !$('#detail').classList.contains('open')) return;
+      const items = [...$('#detail').querySelectorAll('button:not(:disabled)')].filter(item => item.tabIndex >= 0), first = items[0], last = items.at(-1);
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+    $('#download').addEventListener('click', () => { const a = assets.find(item => item.id === selected); if (a.delivery) toast(`离线演示：已选定「${a.name}」固定发布版 ${a.delivery}，未下载文件。`); });
+    $('#publish').addEventListener('click', () => { if (selected === 'a3') toast('离线演示：v1 基础完整性、来源与许可门禁通过，可发布；未写入状态。'); });
+    $('#import-open').addEventListener('click', () => $('#import-dialog').showModal());
+    ['#import-close','#import-cancel'].forEach(selector => $(selector).addEventListener('click', () => $('#import-dialog').close()));
+    $('#import-form').addEventListener('submit', event => {
+      event.preventDefault(); const approved = $('#import-source').value === 'local'; $('#import-dialog').close();
+      toast(approved ? '离线演示：合成 CSV 基础完整性通过；尚未导入、保存或发布。' : '离线演示：基础完整性通过；许可未知、来源未批准，不能发布。');
+    });
+    ['#sources-open','#source-help'].forEach(selector => $(selector).addEventListener('click', () => $('#sources-dialog').showModal()));
+    $('#sources-close').addEventListener('click', () => $('#sources-dialog').close());
+    $('#library-nav').addEventListener('click', () => { $('#search').value = ''; $('#status').value = 'all'; document.querySelector('[data-type="all"]').click(); });
+    renderGallery(); renderDetail();
+  </script>
+</body>
+</html>

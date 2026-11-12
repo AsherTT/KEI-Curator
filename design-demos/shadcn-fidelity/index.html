@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>shadcn 官方区块与 KEI 适配对照</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #171717; background: #fafafa; font-family: system-ui, "Microsoft YaHei", sans-serif; }
+    header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; padding: 10px 16px; border-bottom: 1px solid #ddd; }
+    strong { font-size: 13px; }
+    nav { display: flex; gap: 6px; }
+    button { cursor: pointer; padding: 7px 14px; border: 1px solid #d4d4d4; border-radius: 6px; background: #fff; color: #171717; font: inherit; font-size: 12px; }
+    button[aria-pressed=true] { color: #fff; background: #171717; border-color: #171717; }
+    button:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
+    p { margin: 0; font-size: 12px; line-height: 1.6; color: #525252; flex: 1 1 430px; }
+    iframe { display: block; border: 0; width: 100%; height: calc(100svh - 62px); min-height: 620px; background: #fff; }
+    @media(max-width: 700px) { iframe { height: calc(100svh - 130px); min-height: 580px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>同一个 dashboard-01 区块</strong>
+    <nav aria-label="对照版本">
+      <button type="button" data-view="official" aria-pressed="true">官方原样</button>
+      <button type="button" data-view="kei" aria-pressed="false">KEI 适配</button>
+    </nav>
+    <p id="description" aria-live="polite">本机安装运行的官方完整区块。Acme、营收、访客及表格均为官方示例，不是 KEI 数据。</p>
+  </header>
+  <iframe title="官方 Dashboard 原样预览" src="../shadcn-official/dist/?view=official"></iframe>
+  <script>
+    const frame = document.querySelector('iframe');
+    const note = document.getElementById('description');
+    document.querySelectorAll('button[data-view]').forEach(button => button.addEventListener('click', () => {
+      const view = button.dataset.view;
+      document.querySelectorAll('button[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      frame.src = '../shadcn-official/dist/?view=' + view;
+      frame.title = view === 'official' ? '官方 Dashboard 原样预览' : 'KEI 内容适配预览';
+      note.textContent = view === 'official'
+        ? '本机安装运行的官方完整区块。Acme、营收、访客及表格均为官方示例，不是 KEI 数据。'
+        : '保留官方结构、比例与控件，替换 KEI 名称、模块和合成样例。导航与业务未接入；图表仅演示组件。';
+    }));
+  </script>
+</body>
+</html>

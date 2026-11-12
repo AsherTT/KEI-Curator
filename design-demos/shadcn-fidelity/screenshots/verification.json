@@ -1,0 +1,109 @@
+{
+  "checkedAt": "2026-11-11T18:24:17.562Z",
+  "role": "GPT preview self-check, not independent business acceptance",
+  "results": [
+    {
+      "width": 1440,
+      "pageErrors": [],
+      "apiRequests": [],
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440,
+        "cards": [
+          {
+            "x": 312,
+            "y": 80,
+            "w": 262,
+            "h": 204
+          },
+          {
+            "x": 590,
+            "y": 80,
+            "w": 262,
+            "h": 204
+          },
+          {
+            "x": 868,
+            "y": 80,
+            "w": 262,
+            "h": 204
+          },
+          {
+            "x": 1146,
+            "y": 80,
+            "w": 262,
+            "h": 204
+          },
+          {
+            "x": 312,
+            "y": 308,
+            "w": 1096,
+            "h": 392
+          }
+        ]
+      },
+      "checks": [
+        "official block loads",
+        "official row drawer",
+        "time control or mobile sidebar",
+        "KEI view switch",
+        "KEI row drawer",
+        "row selection",
+        "column menu",
+        "no document overflow",
+        "five major block rectangles match official"
+      ]
+    },
+    {
+      "width": 390,
+      "pageErrors": [],
+      "apiRequests": [],
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390,
+        "cards": [
+          {
+            "x": 16,
+            "y": -810,
+            "w": 358,
+            "h": 184
+          },
+          {
+            "x": 16,
+            "y": -610,
+            "w": 358,
+            "h": 184
+          },
+          {
+            "x": 16,
+            "y": -410,
+            "w": 358,
+            "h": 184
+          },
+          {
+            "x": 16,
+            "y": -210,
+            "w": 358,
+            "h": 184
+          },
+          {
+            "x": 16,
+            "y": -10,
+            "w": 358,
+            "h": 384
+          }
+        ]
+      },
+      "checks": [
+        "official block loads",
+        "official row drawer",
+        "time control or mobile sidebar",
+        "KEI view switch",
+        "KEI row drawer",
+        "row selection",
+        "column menu",
+        "no document overflow"
+      ]
+    }
+  ]
+}

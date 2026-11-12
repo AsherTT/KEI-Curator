@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "flows": [
+    "three types",
+    "planned navigation",
+    "empty/filter recovery",
+    "blocking publication",
+    "new correction preserves p1",
+    "cancel/confirm publication",
+    "annotation toggle",
+    "keyboard tabs",
+    "375px menu/dialog",
+    "no overflow",
+    "44px buttons",
+    "no external requests"
+  ],
+  "errors": [],
+  "requests": [
+    "http://127.0.0.1:8892/",
+    "http://127.0.0.1:8892/"
+  ],
+  "mobileTargets": [
+    {
+      "label": "平台导航 ⌄",
+      "w": 95,
+      "h": 44
+    },
+    {
+      "label": "全部",
+      "w": 44,
+      "h": 44
+    },
+    {
+      "label": "文档",
+      "w": 44,
+      "h": 44
+    },
+    {
+      "label": "表格",
+      "w": 44,
+      "h": 44
+    },
+    {
+      "label": "图片",
+      "w": 44,
+      "h": 44
+    },
+    {
+      "label": "文档待核对城市观测简报4 页 PDF · v3-p1 加工结果1 项待核对文档样例",
+      "w": 240,
+      "h": 145.84375
+    },
+    {
+      "label": "表格待核对地区能耗月表2 个工作表 · v5-p1 加工结果1 项待核对表格样例",
+      "w": 240,
+      "h": 145.84375
+    },
+    {
+      "label": "图片标注待核对城市道路标注集3 张合成图片 · v2-p1 加工结果1 项待核对标注样例",
+      "w": 240,
+      "h": 145.84375
+    },
+    {
+      "label": "查看可交付版本",
+      "w": 84,
+      "h": 44
+    },
+    {
+      "label": "处理结果",
+      "w": 56,
+      "h": 52
+    },
+    {
+      "label": "质量问题 1",
+      "w": 77.3125,
+      "h": 52
+    },
+    {
+      "label": "版本血缘",
+      "w": 56,
+      "h": 52
+    },
+    {
+      "label": "定位到原件：第 3 页，第 2 段",
+      "w": 180.09375,
+      "h": 44
+    },
+    {
+      "label": "发布本次结果（演示）",
+      "w": 305,
+      "h": 45.09375
+    }
+  ],
+  "probe_note": "Initial inspection selector matched both SVG annotation groups; assertion corrected to inspect both groups, no product change."
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "kind": "desktop",
+    "viewport": [
+      1440,
+      900
+    ],
+    "overflow": false,
+    "shortTargets": [],
+    "errors": [],
+    "requests": [
+      "file:///E:/Codex%E5%AD%98%E5%82%A8/KEICurator/design-demos/layout-round-3/dir-b.html"
+    ],
+    "interactive": "PDF revision/p1 preservation/publish cancel and confirm; XLSX unit; annotation toggle; search empty and reset; mobile menu"
+  },
+  {
+    "kind": "mobile",
+    "viewport": [
+      375,
+      812
+    ],
+    "overflow": false,
+    "shortTargets": [],
+    "errors": [],
+    "requests": [
+      "file:///E:/Codex%E5%AD%98%E5%82%A8/KEICurator/design-demos/layout-round-3/dir-b.html"
+    ],
+    "interactive": "PDF revision/p1 preservation/publish cancel and confirm; XLSX unit; annotation toggle; search empty and reset; mobile menu"
+  }
+]

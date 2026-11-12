@@ -1,0 +1,108 @@
+{
+  "checkedAt": "2026-11-12T05:54:41.684Z",
+  "role": "GPT proposal self-check, not product or independent acceptance",
+  "results": [
+    {
+      "width": 1440,
+      "phase": 0,
+      "geometry": {
+        "width": 1440,
+        "docWidth": 1440,
+        "canvasWidth": 812,
+        "canvasHeight": 540,
+        "mounted": "true",
+        "ready": "true"
+      }
+    },
+    {
+      "width": 1440,
+      "phase": 1,
+      "geometry": {
+        "width": 1440,
+        "docWidth": 1440,
+        "canvasWidth": 812,
+        "canvasHeight": 540,
+        "mounted": "true",
+        "ready": "true"
+      }
+    },
+    {
+      "width": 1440,
+      "phase": 2,
+      "geometry": {
+        "width": 1440,
+        "docWidth": 1440,
+        "canvasWidth": 812,
+        "canvasHeight": 540,
+        "mounted": "true",
+        "ready": "true"
+      }
+    },
+    {
+      "width": 1440,
+      "errors": [],
+      "badResponses": [],
+      "noBusinessRequests": true,
+      "checks": [
+        "three frames render",
+        "local model module and font load",
+        "no page overflow",
+        "phase buttons",
+        "pause control"
+      ]
+    },
+    {
+      "width": 390,
+      "phase": 0,
+      "geometry": {
+        "width": 390,
+        "docWidth": 390,
+        "canvasWidth": 350,
+        "canvasHeight": 360,
+        "mounted": "true",
+        "ready": "true"
+      }
+    },
+    {
+      "width": 390,
+      "phase": 1,
+      "geometry": {
+        "width": 390,
+        "docWidth": 390,
+        "canvasWidth": 350,
+        "canvasHeight": 360,
+        "mounted": "true",
+        "ready": "true"
+      }
+    },
+    {
+      "width": 390,
+      "phase": 2,
+      "geometry": {
+        "width": 390,
+        "docWidth": 390,
+        "canvasWidth": 350,
+        "canvasHeight": 360,
+        "mounted": "true",
+        "ready": "true"
+      }
+    },
+    {
+      "width": 390,
+      "errors": [],
+      "badResponses": [],
+      "noBusinessRequests": true,
+      "checks": [
+        "three frames render",
+        "local model module and font load",
+        "no page overflow",
+        "phase buttons",
+        "pause control"
+      ]
+    }
+  ],
+  "scrollReversible": true,
+  "reducedMotion": true,
+  "webglUnavailableFallback": true,
+  "fallbackText": "核对后汇合为数据包\n\n文档、表格、图片 → 分层核对 → 保留来源与版本的数据包。本设备暂不显示 3D 效果，文字内容可继续浏览。"
+}

@@ -1,0 +1,160 @@
+{
+  "checks": [
+    "desktop pdf initial no horizontal overflow",
+    "desktop pdf initial all visible controls at least 44px",
+    "PDF p1 wrong period visible",
+    "PDF original correct period visible",
+    "p1 publishing is blocked",
+    "blocked publish offers no bypass",
+    "Escape closes publish dialog",
+    "slash opens record search",
+    "search empty state",
+    "clear search restores records",
+    "planned Curator explanation",
+    "desktop platform dialog no horizontal overflow",
+    "desktop platform dialog all visible controls at least 44px",
+    "Escape returns focus to opener",
+    "wrong evidence cannot generate revision",
+    "wrong evidence keeps only p1",
+    "PDF generates p2",
+    "p2 correct value visible",
+    "p1 remains unchanged",
+    "retained p1 remains blocked",
+    "cancel keeps old delivery",
+    "confirm publishes new delivery",
+    "history preserves old delivery lineage",
+    "history retains p1",
+    "history shows d2",
+    "next switches to table",
+    "table source unit is visible",
+    "desktop table proof no horizontal overflow",
+    "desktop table proof all visible controls at least 44px",
+    "table p2 adds units to all three cells",
+    "next switches to images",
+    "image out-of-bounds problem shown",
+    "image boxes toggle off",
+    "image boxes hidden",
+    "image 002 selectable",
+    "desktop image p1 no horizontal overflow",
+    "desktop image p1 all visible controls at least 44px",
+    "image p1 cannot bypass hard error",
+    "image p2 legal bounds",
+    "image p1 retained after p2",
+    "mobile image p2 no horizontal overflow",
+    "mobile image p2 all visible controls at least 44px",
+    "mobile table p2 no horizontal overflow",
+    "mobile table p2 all visible controls at least 44px",
+    "mobile record dialog no horizontal overflow",
+    "mobile record dialog all visible controls at least 44px",
+    "mobile pdf p2 no horizontal overflow",
+    "mobile pdf p2 all visible controls at least 44px",
+    "mobile pdf initial no horizontal overflow",
+    "mobile pdf initial all visible controls at least 44px",
+    "mobile platform dialog no horizontal overflow",
+    "mobile platform dialog all visible controls at least 44px",
+    "no page or console errors"
+  ],
+  "metrics": [
+    {
+      "label": "desktop pdf initial",
+      "viewport": [
+        1440,
+        900
+      ],
+      "width": 1440,
+      "height": 910,
+      "smallTargets": []
+    },
+    {
+      "label": "desktop platform dialog",
+      "viewport": [
+        1440,
+        900
+      ],
+      "width": 1440,
+      "height": 910,
+      "smallTargets": []
+    },
+    {
+      "label": "desktop table proof",
+      "viewport": [
+        1440,
+        900
+      ],
+      "width": 1440,
+      "height": 957,
+      "smallTargets": []
+    },
+    {
+      "label": "desktop image p1",
+      "viewport": [
+        1440,
+        900
+      ],
+      "width": 1440,
+      "height": 998,
+      "smallTargets": []
+    },
+    {
+      "label": "mobile image p2",
+      "viewport": [
+        375,
+        812
+      ],
+      "width": 375,
+      "height": 1668,
+      "smallTargets": []
+    },
+    {
+      "label": "mobile table p2",
+      "viewport": [
+        375,
+        812
+      ],
+      "width": 375,
+      "height": 1660,
+      "smallTargets": []
+    },
+    {
+      "label": "mobile record dialog",
+      "viewport": [
+        375,
+        812
+      ],
+      "width": 375,
+      "height": 1660,
+      "smallTargets": []
+    },
+    {
+      "label": "mobile pdf p2",
+      "viewport": [
+        375,
+        812
+      ],
+      "width": 375,
+      "height": 1812,
+      "smallTargets": []
+    },
+    {
+      "label": "mobile pdf initial",
+      "viewport": [
+        375,
+        812
+      ],
+      "width": 375,
+      "height": 1812,
+      "smallTargets": []
+    },
+    {
+      "label": "mobile platform dialog",
+      "viewport": [
+        375,
+        812
+      ],
+      "width": 375,
+      "height": 1812,
+      "smallTargets": []
+    }
+  ],
+  "errors": []
+}

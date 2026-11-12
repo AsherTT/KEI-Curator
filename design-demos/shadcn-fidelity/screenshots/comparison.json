@@ -1,0 +1,185 @@
+{
+  "checkedAt": "2026-11-11T17:41:53.151Z",
+  "results": [
+    {
+      "name": "reference",
+      "url": "https://ui.shadcn.com/view/new-york-v4/dashboard-01",
+      "status": 200,
+      "errors": [],
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440,
+        "font": "Geist, \"Geist Fallback\"",
+        "cards": [
+          {
+            "x": 312,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "Total Revenue"
+          },
+          {
+            "x": 590,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "New Customers"
+          },
+          {
+            "x": 868,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "Active Accounts"
+          },
+          {
+            "x": 1146,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "Growth Rate"
+          },
+          {
+            "x": 312,
+            "y": 308,
+            "w": 1096,
+            "h": 392,
+            "title": "Total Visitors"
+          }
+        ],
+        "chartPaths": 2,
+        "tableHeaders": [
+          "",
+          "",
+          "Header",
+          "Section Type",
+          "Status",
+          "Target",
+          "Limit",
+          "Reviewer",
+          ""
+        ]
+      }
+    },
+    {
+      "name": "official-local",
+      "url": "http://127.0.0.1:8893/shadcn-official/dist/",
+      "status": 200,
+      "errors": [],
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440,
+        "font": "\"Geist Variable\", \"Microsoft YaHei\", sans-serif",
+        "cards": [
+          {
+            "x": 312,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "Total Revenue"
+          },
+          {
+            "x": 590,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "New Customers"
+          },
+          {
+            "x": 868,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "Active Accounts"
+          },
+          {
+            "x": 1146,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "Growth Rate"
+          },
+          {
+            "x": 312,
+            "y": 308,
+            "w": 1096,
+            "h": 392,
+            "title": "Total Visitors"
+          }
+        ],
+        "chartPaths": 2,
+        "tableHeaders": [
+          "",
+          "",
+          "Header",
+          "Section Type",
+          "Status",
+          "Target",
+          "Limit",
+          "Reviewer",
+          ""
+        ]
+      }
+    },
+    {
+      "name": "kei-local",
+      "url": "http://127.0.0.1:8893/shadcn-official/dist/?view=kei",
+      "status": 200,
+      "errors": [],
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440,
+        "font": "\"Geist Variable\", \"Microsoft YaHei\", sans-serif",
+        "cards": [
+          {
+            "x": 312,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "资产总数"
+          },
+          {
+            "x": 590,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "可用版本"
+          },
+          {
+            "x": 868,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "待人工核对"
+          },
+          {
+            "x": 1146,
+            "y": 80,
+            "w": 262,
+            "h": 204,
+            "title": "已隔离"
+          },
+          {
+            "x": 312,
+            "y": 308,
+            "w": 1096,
+            "h": 392,
+            "title": "数据活动 · 组件演示"
+          }
+        ],
+        "chartPaths": 2,
+        "tableHeaders": [
+          "",
+          "",
+          "资产名称",
+          "类型",
+          "状态",
+          "可用版本",
+          "当前版本",
+          "来源依据",
+          ""
+        ]
+      }
+    }
+  ]
+}

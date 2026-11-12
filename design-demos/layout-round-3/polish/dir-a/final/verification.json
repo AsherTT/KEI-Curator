@@ -1,0 +1,255 @@
+[
+  {
+    "name": "desktop",
+    "passed": true,
+    "flows": [
+      "search/filter/empty",
+      "source and result",
+      "blocked publish",
+      "p1 preserved/new p2",
+      "cancel/confirm publish",
+      "per-record state",
+      "xlsx units",
+      "annotation toggle",
+      "history keyboard",
+      "dialog Escape",
+      "planning navigation",
+      "44px controls",
+      "no overflow or remote requests"
+    ],
+    "errors": [],
+    "requests": [],
+    "scenes": [
+      {
+        "suffix": "list",
+        "facts": {
+          "small": [],
+          "lowContrast": [],
+          "eyebrows": [],
+          "dots": 0,
+          "emDashLabels": 0,
+          "arrows": 0,
+          "numbered": [],
+          "accentWord": [],
+          "cardKit": 0,
+          "hairlines": 6,
+          "radiusZero": 3,
+          "radiusTotal": 4,
+          "monoSmall": 0,
+          "broken": [],
+          "fonts": {
+            "Bahnschrift": 37,
+            "Microsoft YaHei UI": 293
+          },
+          "display": "Microsoft YaHei UI",
+          "body": "Microsoft YaHei UI",
+          "headlineSerif": false,
+          "textColors": {
+            "32,50,63": 1436,
+            "23,77,199": 365,
+            "77,100,114": 72,
+            "82,103,117": 2100,
+            "92,111,123": 120,
+            "84,106,121": 180,
+            "64,91,112": 338
+          },
+          "bg": [
+            246,
+            248,
+            250,
+            1
+          ],
+          "bodySmall": [],
+          "relImgs": [],
+          "textTotal": 330,
+          "bodyPx": 14,
+          "path": "E:/Codex存储/KEICurator/design-demos/layout-round-3/dir-a.html"
+        },
+        "overflow": {
+          "width": 1440,
+          "scroll": 1440
+        }
+      },
+      {
+        "suffix": "review",
+        "facts": {
+          "small": [],
+          "lowContrast": [],
+          "eyebrows": [],
+          "dots": 0,
+          "emDashLabels": 0,
+          "arrows": 0,
+          "numbered": [],
+          "accentWord": [],
+          "cardKit": 0,
+          "hairlines": 7,
+          "radiusZero": 4,
+          "radiusTotal": 6,
+          "monoSmall": 0,
+          "broken": [],
+          "fonts": {
+            "Bahnschrift": 11,
+            "Microsoft YaHei UI": 384
+          },
+          "display": "Microsoft YaHei UI",
+          "body": "Microsoft YaHei UI",
+          "headlineSerif": false,
+          "textColors": {
+            "32,50,63": 1325,
+            "23,77,199": 403,
+            "77,100,114": 72,
+            "82,103,117": 2228,
+            "142,71,45": 39,
+            "66,97,84": 104,
+            "89,110,125": 180,
+            "40,59,72": 744,
+            "81,71,44": 126,
+            "135,60,40": 126,
+            "87,105,119": 140,
+            "83,101,118": 140
+          },
+          "bg": [
+            246,
+            248,
+            250,
+            1
+          ],
+          "bodySmall": [],
+          "relImgs": [],
+          "textTotal": 395,
+          "bodyPx": 14,
+          "path": "E:/Codex存储/KEICurator/design-demos/layout-round-3/dir-a.html"
+        },
+        "overflow": {
+          "width": 1440,
+          "scroll": 1440
+        }
+      }
+    ]
+  },
+  {
+    "name": "mobile",
+    "passed": true,
+    "flows": [
+      "search/filter/empty",
+      "source and result",
+      "blocked publish",
+      "p1 preserved/new p2",
+      "cancel/confirm publish",
+      "per-record state",
+      "xlsx units",
+      "annotation toggle",
+      "history keyboard",
+      "dialog Escape",
+      "planning navigation",
+      "44px controls",
+      "no overflow or remote requests"
+    ],
+    "errors": [],
+    "requests": [],
+    "scenes": [
+      {
+        "suffix": "list",
+        "facts": {
+          "small": [],
+          "lowContrast": [],
+          "eyebrows": [],
+          "dots": 0,
+          "emDashLabels": 0,
+          "arrows": 0,
+          "numbered": [],
+          "accentWord": [],
+          "cardKit": 0,
+          "hairlines": 5,
+          "radiusZero": 3,
+          "radiusTotal": 4,
+          "monoSmall": 0,
+          "broken": [],
+          "fonts": {
+            "Bahnschrift": 37,
+            "Microsoft YaHei UI": 248
+          },
+          "display": "Microsoft YaHei UI",
+          "body": "Microsoft YaHei UI",
+          "headlineSerif": false,
+          "textColors": {
+            "32,50,63": 1097,
+            "23,77,199": 341,
+            "82,103,117": 2106,
+            "92,111,123": 120,
+            "64,91,112": 338
+          },
+          "bg": [
+            246,
+            248,
+            250,
+            1
+          ],
+          "bodySmall": [],
+          "relImgs": [],
+          "textTotal": 285,
+          "bodyPx": 16,
+          "path": "E:/Codex存储/KEICurator/design-demos/layout-round-3/dir-a.html"
+        },
+        "overflow": {
+          "width": 375,
+          "scroll": 375
+        }
+      },
+      {
+        "suffix": "review",
+        "facts": {
+          "small": [],
+          "lowContrast": [],
+          "eyebrows": [],
+          "dots": 0,
+          "emDashLabels": 0,
+          "arrows": 0,
+          "numbered": [],
+          "accentWord": [],
+          "cardKit": 0,
+          "hairlines": 9,
+          "radiusZero": 5,
+          "radiusTotal": 7,
+          "monoSmall": 0,
+          "broken": [],
+          "fonts": {
+            "Bahnschrift": 11,
+            "Microsoft YaHei UI": 360
+          },
+          "display": "Microsoft YaHei UI",
+          "body": "Microsoft YaHei UI",
+          "headlineSerif": false,
+          "textColors": {
+            "32,50,63": 1130,
+            "23,77,199": 387,
+            "82,103,117": 2350,
+            "142,71,45": 36,
+            "66,97,84": 96,
+            "89,110,125": 180,
+            "40,59,72": 834,
+            "81,71,44": 144,
+            "135,60,40": 144,
+            "87,105,119": 140,
+            "83,101,118": 160
+          },
+          "bg": [
+            246,
+            248,
+            250,
+            1
+          ],
+          "bodySmall": [],
+          "relImgs": [],
+          "textTotal": 371,
+          "bodyPx": 14,
+          "path": "E:/Codex存储/KEICurator/design-demos/layout-round-3/dir-a.html"
+        },
+        "overflow": {
+          "width": 375,
+          "scroll": 375
+        }
+      }
+    ]
+  }
+]

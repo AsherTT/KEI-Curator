@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-11-11T17:14:23.409Z",
+  "role": "GPT developer preview self-check, not independent stage acceptance",
+  "results": [
+    {
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "checks": [
+        "initial table",
+        "review tab",
+        "kind filter",
+        "search empty and recovery",
+        "asset details and tabs",
+        "escape and focus restoration",
+        "import form and select",
+        "sources navigation",
+        "skip link preserves route and focuses content",
+        "single main landmark",
+        "planned module",
+        "mobile navigation"
+      ],
+      "focusAfterSheet": "查看行业研究摘录",
+      "pageErrors": [],
+      "apiRequests": []
+    },
+    {
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "checks": [
+        "initial table",
+        "review tab",
+        "kind filter",
+        "search empty and recovery",
+        "asset details and tabs",
+        "escape and focus restoration",
+        "import form and select",
+        "sources navigation",
+        "skip link preserves route and focuses content",
+        "single main landmark",
+        "planned module",
+        "mobile navigation"
+      ],
+      "focusAfterSheet": "查看行业研究摘录",
+      "pageErrors": [],
+      "apiRequests": []
+    }
+  ]
+}

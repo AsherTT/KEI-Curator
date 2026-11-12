@@ -1,0 +1,177 @@
+{
+  "recordedDate": "2026-11-12",
+  "cliVersion": "4.23.0",
+  "registry": "https://ui.shadcn.com/r/styles/new-york-v4/dashboard-01.json",
+  "reference": "https://ui.shadcn.com/view/new-york-v4/dashboard-01",
+  "skillCommit": "dd41d19e2f80ff6891951f7ced74c2c9a650b065",
+  "style": "new-york-v4",
+  "base": "radix",
+  "note": "SHA-256 of generated files recorded immediately after installation. Paths relative to src/. This records local preservation, not upstream release authentication.",
+  "generatedFiles": [
+    {
+      "path": "app/dashboard/data.json",
+      "sha256": "a8dcfbe6d014ab33adb4be2ccc221313d0bbf5d1d69a06bc08527b66148e849a",
+      "bytes": 12795
+    },
+    {
+      "path": "components/app-sidebar.tsx",
+      "sha256": "20e4d9792cf882e52f53f41ae27233e1d0eba3bc922c3aea010ef8ddda56203d",
+      "bytes": 3476
+    },
+    {
+      "path": "components/chart-area-interactive.tsx",
+      "sha256": "5dc947b297d59c8c3aceed2c8cd908de8cb0fcb4c7572e63873e7b314e304678",
+      "bytes": 10634
+    },
+    {
+      "path": "components/data-table.tsx",
+      "sha256": "82118d422bd316bb27e1b5e7cd74be3078c2fa118e6b16a533fdfb242e186515",
+      "bytes": 26933
+    },
+    {
+      "path": "components/nav-documents.tsx",
+      "sha256": "1e2c50ef1bd2faf8abd8e95f75725e4101fe9a16bf7f37af84e92b21d533d356",
+      "bytes": 2491
+    },
+    {
+      "path": "components/nav-main.tsx",
+      "sha256": "9d946581c4cdfd4d2f5b801a446196a7159a5c30f7ede2d055c0b09bbec72d11",
+      "bytes": 1665
+    },
+    {
+      "path": "components/nav-secondary.tsx",
+      "sha256": "65e5872e92d489f2aa41eeace7e24fe91aeab2fefacf618ab71d6b26ed86691f",
+      "bytes": 916
+    },
+    {
+      "path": "components/nav-user.tsx",
+      "sha256": "4f885b6abf0bc938576546463df5d07bc3902e5bc97462baaf11d2b26fefac62",
+      "bytes": 3338
+    },
+    {
+      "path": "components/section-cards.tsx",
+      "sha256": "7b0ebe0ce2770efc5b4d8a60687672de663b18bb138a0edd29f11e899969709a",
+      "bytes": 3733
+    },
+    {
+      "path": "components/site-header.tsx",
+      "sha256": "0f8fcba03df5ab71874390902cb6366a13c77c538a29ade755a013433be3b871",
+      "bytes": 1188
+    },
+    {
+      "path": "components/ui/avatar.tsx",
+      "sha256": "0c5c48b8a1dff4fdc5ff9b6cb79cc9cd138682b7d86868068f571befe9675e88",
+      "bytes": 2906
+    },
+    {
+      "path": "components/ui/badge.tsx",
+      "sha256": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650",
+      "bytes": 1766
+    },
+    {
+      "path": "components/ui/breadcrumb.tsx",
+      "sha256": "c75fcd3d9e8470188bc0dd4b27a2b26fff3ad42b9c9c534a953dc090ae2cba33",
+      "bytes": 2340
+    },
+    {
+      "path": "components/ui/button.tsx",
+      "sha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
+      "bytes": 2382
+    },
+    {
+      "path": "components/ui/card.tsx",
+      "sha256": "ef8305b12c3112dab42a4708b41b1ebcc042fa5ab4c20f039da8d45b09ed5059",
+      "bytes": 1977
+    },
+    {
+      "path": "components/ui/chart.tsx",
+      "sha256": "4be7adf2d5a49284111fc2e747b6fa24338135842c557ecc538bae9b6927b496",
+      "bytes": 10530
+    },
+    {
+      "path": "components/ui/checkbox.tsx",
+      "sha256": "d3da4d7c35a3e3ebc80724fca69407e892127851d3c89d707ae1cc0d4d13dfb6",
+      "bytes": 1190
+    },
+    {
+      "path": "components/ui/drawer.tsx",
+      "sha256": "5e35acda7b6f9c4c114d9c0583ba80b27aacb69c4e79b7afe74b7db29eeca6c7",
+      "bytes": 4231
+    },
+    {
+      "path": "components/ui/dropdown-menu.tsx",
+      "sha256": "d954efb735f13734751207ad22cb0cddd7f6ec53c59d16675d103dae08cb61fb",
+      "bytes": 8408
+    },
+    {
+      "path": "components/ui/input.tsx",
+      "sha256": "0c9457181f6ddc80969bcf854e92c362903a55b6e889fbef3fd85343ecc4af5b",
+      "bytes": 952
+    },
+    {
+      "path": "components/ui/label.tsx",
+      "sha256": "344bde38b8531615dbf8e14af3895517c24d8ef6ce56ddeda7e2e6fe4b5d0c00",
+      "bytes": 596
+    },
+    {
+      "path": "components/ui/select.tsx",
+      "sha256": "9293fd75923693411cd443049fba313135014c4ad6997cfcde1e37693fc85b04",
+      "bytes": 6329
+    },
+    {
+      "path": "components/ui/separator.tsx",
+      "sha256": "7d943e8c309f8d530f25433ffc9167f771e635f2eeb1c3b55fa16955068c1657",
+      "bytes": 670
+    },
+    {
+      "path": "components/ui/sheet.tsx",
+      "sha256": "ea473d38a26a9b0b879e5a13139899ad45e9782e896b3fa205c7763a6c506876",
+      "bytes": 4178
+    },
+    {
+      "path": "components/ui/sidebar.tsx",
+      "sha256": "9d503f3a07ba1101e527bb697216e747a37bc2a7ab1eaf92683bf8d1773ca7d2",
+      "bytes": 21632
+    },
+    {
+      "path": "components/ui/skeleton.tsx",
+      "sha256": "f51ce0fcd31e5c31437382e80ea0af94b4fc3d64221d27091d36824546780a43",
+      "bytes": 267
+    },
+    {
+      "path": "components/ui/sonner.tsx",
+      "sha256": "a3868f2a8aafd8e2dc96b7ae145009939e9d8723cbb5a4b61d7b7d9bed9df478",
+      "bytes": 1020
+    },
+    {
+      "path": "components/ui/table.tsx",
+      "sha256": "b3298fc8c50e434bd307bd39b80b96053e8780f422996e8a6fb76d42ced473d8",
+      "bytes": 2454
+    },
+    {
+      "path": "components/ui/tabs.tsx",
+      "sha256": "e1df6e2f95ece373ca909c1d54b8ba8cf4c47dd425c1784bbb9a01c38dd0936b",
+      "bytes": 3772
+    },
+    {
+      "path": "components/ui/toggle-group.tsx",
+      "sha256": "659d8d40849a9b23e86682e5cbb3dfef6cbd5a8536a5f50eecef8d60a5f66b63",
+      "bytes": 2299
+    },
+    {
+      "path": "components/ui/toggle.tsx",
+      "sha256": "28ae7d72730890a3ba6c668fd511c63a358ad26534c2c25d5922748d47e1fa99",
+      "bytes": 1555
+    },
+    {
+      "path": "components/ui/tooltip.tsx",
+      "sha256": "908d99c8aaea79508c94b48c3278a08856f32d1d4ce531860fde038fdacb7c9d",
+      "bytes": 1806
+    },
+    {
+      "path": "hooks/use-mobile.ts",
+      "sha256": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b",
+      "bytes": 565
+    }
+  ]
+}

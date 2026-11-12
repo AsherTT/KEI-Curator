@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "desktop",
+    "keyboardEnter": true,
+    "dialogEscape": true,
+    "tableCorrection": "兆瓦时",
+    "imageCorrectedRight": 637
+  },
+  {
+    "kind": "mobile",
+    "keyboardEnter": true,
+    "dialogEscape": true,
+    "tableCorrection": "兆瓦时",
+    "imageCorrectedRight": 637
+  }
+]

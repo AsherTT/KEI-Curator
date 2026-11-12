@@ -1,0 +1,35 @@
+{
+  "role": "GPT developer self-check; not independent stage acceptance",
+  "url": "http://127.0.0.1:8893/tool-showcase-20261111/",
+  "checks": [
+    {
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "loadedImages": true,
+      "imageCount": 8,
+      "visibleCards": 6,
+      "effects": 3,
+      "pages": 3,
+      "zoomOpen": true,
+      "zoomClosed": true,
+      "focusReturned": true,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "status": 200,
+      "overflow": false,
+      "loadedImages": true,
+      "imageCount": 8,
+      "visibleCards": 6,
+      "effects": 3,
+      "pages": 3,
+      "zoomOpen": true,
+      "zoomClosed": true,
+      "focusReturned": true,
+      "errors": []
+    }
+  ],
+  "passed": true
+}

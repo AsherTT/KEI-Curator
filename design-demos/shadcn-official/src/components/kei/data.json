@@ -1,0 +1,8 @@
+[
+  { "id": 1, "header": "行业研究摘录", "type": "文本", "status": "已发布", "target": "v2", "limit": "v2", "reviewer": "演示来源A" },
+  { "id": 2, "header": "公开指标样表", "type": "表格", "status": "已发布", "target": "v1", "limit": "v1", "reviewer": "演示来源B" },
+  { "id": 3, "header": "图像样本集", "type": "图片", "status": "待核对", "target": "—", "limit": "v1", "reviewer": "演示来源C" },
+  { "id": 4, "header": "产品资料节选", "type": "文本", "status": "待核对", "target": "v2", "limit": "v3", "reviewer": "演示来源A" },
+  { "id": 5, "header": "字段一致性样表", "type": "表格", "status": "已隔离", "target": "v1", "limit": "v2", "reviewer": "演示来源B" },
+  { "id": 6, "header": "图像参考样本", "type": "图片", "status": "已发布", "target": "v1", "limit": "v1", "reviewer": "演示来源C" }
+]

@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Geist Variable', 'Microsoft YaHei', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: .625rem;
+  --background: lab(100% 0 0);
+  --foreground: lab(0% 0 0);
+  --card: lab(100% 0 0);
+  --card-foreground: lab(0% 0 0);
+  --popover: lab(100% 0 0);
+  --popover-foreground: lab(0% 0 0);
+  --primary: lab(0% 0 0);
+  --primary-foreground: lab(98.26% 0 0);
+  --secondary: lab(96.52% -.0000298023 .0000119209);
+  --secondary-foreground: lab(7.78201% -.0000149012 0);
+  --muted: lab(96.52% -.0000298023 .0000119209);
+  --muted-foreground: lab(48.496% 0 0);
+  --accent: lab(96.52% -.0000298023 .0000119209);
+  --accent-foreground: lab(7.78201% -.0000149012 0);
+  --destructive: lab(48.4493% 77.4328 61.5452);
+  --border: lab(90.952% 0 -.0000119209);
+  --input: lab(90.952% 0 -.0000119209);
+  --ring: lab(66.128% -.0000298023 .0000119209);
+  --chart-1: lab(77.5052% -6.4629 -36.42);
+  --chart-2: lab(54.1736% 13.3369 -74.6839);
+  --chart-3: lab(44.0605% 29.0279 -86.0352);
+  --chart-4: lab(36.9089% 35.0961 -85.6872);
+  --chart-5: lab(30.2514% 27.7853 -70.2699);
+  --sidebar: lab(98.26% 0 0);
+  --sidebar-foreground: lab(0% 0 0);
+  --sidebar-primary: lab(7.78201% -.0000149012 0);
+  --sidebar-primary-foreground: lab(98.26% 0 0);
+  --sidebar-accent: lab(96.52% -.0000298023 .0000119209);
+  --sidebar-accent-foreground: lab(7.78201% -.0000149012 0);
+  --sidebar-border: lab(90.952% 0 -.0000119209);
+  --sidebar-ring: lab(66.128% -.0000298023 .0000119209);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground font-sans; }
+}
+
+.dark {
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}

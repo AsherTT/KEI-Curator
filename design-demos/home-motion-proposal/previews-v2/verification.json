@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-11-12T08:20:53.454Z",
+  "role": "GPT isolated proposal self-check, not GLM/Deepseek business acceptance",
+  "results": [
+    {
+      "width": 1440,
+      "readings": [
+        0.18,
+        0.55,
+        0.92,
+        0.18
+      ],
+      "scrollInfo": {
+        "width": 1440,
+        "doc": 1440,
+        "triggerCount": 4
+      },
+      "errors": [],
+      "bad": [],
+      "api": [],
+      "checks": [
+        "gradient follows scroll in both directions",
+        "four flow steps",
+        "source form and license expansion",
+        "seven modules",
+        "asset filter",
+        "quality errors and old version",
+        "Curator preset",
+        "retry example",
+        "keyboard tabs",
+        "real Portal modal opens and closes",
+        "pause and resume",
+        "no document overflow"
+      ]
+    },
+    {
+      "width": 768,
+      "readings": [
+        0.18,
+        0.55,
+        0.92,
+        0.18
+      ],
+      "scrollInfo": {
+        "width": 768,
+        "doc": 768,
+        "triggerCount": 4
+      },
+      "errors": [],
+      "bad": [],
+      "api": [],
+      "checks": [
+        "gradient follows scroll in both directions",
+        "four flow steps",
+        "source form and license expansion",
+        "seven modules",
+        "asset filter",
+        "quality errors and old version",
+        "Curator preset",
+        "retry example",
+        "keyboard tabs",
+        "real Portal modal opens and closes",
+        "pause and resume",
+        "no document overflow"
+      ]
+    },
+    {
+      "width": 390,
+      "readings": [
+        0.18,
+        0.55,
+        0.92,
+        0.18
+      ],
+      "scrollInfo": {
+        "width": 390,
+        "doc": 390,
+        "triggerCount": 3
+      },
+      "errors": [],
+      "bad": [],
+      "api": [],
+      "checks": [
+        "gradient follows scroll in both directions",
+        "four flow steps",
+        "source form and license expansion",
+        "seven modules",
+        "asset filter",
+        "quality errors and old version",
+        "Curator preset",
+        "retry example",
+        "keyboard tabs",
+        "real Portal modal opens and closes",
+        "pause and resume",
+        "no document overflow"
+      ]
+    }
+  ],
+  "reducedMotion": true
+}

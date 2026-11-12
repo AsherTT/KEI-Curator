@@ -1,0 +1,46 @@
+[
+  {
+    "file": "dir-3",
+    "kind": "desktop",
+    "viewport": [
+      1440,
+      900
+    ],
+    "page": 1,
+    "scroll": 0,
+    "shot": "E:/Codex存储/KEICurator/design-demos/round-2/polish/dir-3/round-3/desktop-1.png"
+  },
+  {
+    "file": "dir-3",
+    "kind": "mobile",
+    "viewport": [
+      375,
+      812
+    ],
+    "page": 1,
+    "scroll": 0,
+    "shot": "E:/Codex存储/KEICurator/design-demos/round-2/polish/dir-3/round-3/mobile-1.png"
+  },
+  {
+    "file": "dir-3",
+    "kind": "mobile",
+    "viewport": [
+      375,
+      812
+    ],
+    "page": 2,
+    "scroll": 812,
+    "shot": "E:/Codex存储/KEICurator/design-demos/round-2/polish/dir-3/round-3/mobile-2.png"
+  },
+  {
+    "file": "dir-3",
+    "kind": "mobile",
+    "viewport": [
+      375,
+      812
+    ],
+    "page": 3,
+    "scroll": 1051,
+    "shot": "E:/Codex存储/KEICurator/design-demos/round-2/polish/dir-3/round-3/mobile-3.png"
+  }
+]
