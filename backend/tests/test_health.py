@@ -4,7 +4,9 @@ from kei.bootstrap import create_app
 
 
 def test_health_returns_process_status() -> None:
-    with TestClient(create_app()) as client:
+    with TestClient(
+        create_app(), base_url="http://127.0.0.1", client=("127.0.0.1", 50000)
+    ) as client:
         response = client.get("/api/v1/health")
 
     assert response.status_code == 200
@@ -12,7 +14,9 @@ def test_health_returns_process_status() -> None:
 
 
 def test_openapi_describes_health_response_and_operation() -> None:
-    with TestClient(create_app()) as client:
+    with TestClient(
+        create_app(), base_url="http://127.0.0.1", client=("127.0.0.1", 50000)
+    ) as client:
         schema_response = client.get("/openapi.json")
         health_response = client.get("/api/v1/health")
 

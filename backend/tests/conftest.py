@@ -119,5 +119,7 @@ def client(database: Engine, tmp_path: Path) -> Iterator[TestClient]:
         database_url=database.url.render_as_string(hide_password=False),
         storage_root=tmp_path / "objects",
     )
-    with TestClient(create_app(settings)) as connection:
+    with TestClient(
+        create_app(settings), base_url="http://127.0.0.1", client=("127.0.0.1", 50000)
+    ) as connection:
         yield connection

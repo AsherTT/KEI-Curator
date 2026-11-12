@@ -1,6 +1,12 @@
-# M1 本地数据资产后端
+# 本地数据资产后端
 
-当前支持登记来源与资产、导入原件、基础质量检查、固定版本、显式发布、撤回和下载。PostgreSQL 保存目录与事件，文件保存在 E 盘独立对象目录。浏览器入口使用 FastAPI 自带的交互文档。
+当前支持登记来源与资产、导入原件、基础质量检查、固定版本、显式发布、撤回和下载。PostgreSQL保存目录与事件，文件保存在E盘独立对象目录。M2已接入[React前端](../frontend/README.md)，也保留FastAPI交互文档。
+
+M2新增`GET /api/v1/catalog/assets`：按名称字面子串（忽略大小写）、资料类型和最新状态筛选，返回分页总数、来源、最新版本和当前可交付版本；坏新版不覆盖旧可用版。目录摘要不代替下载入口的实时许可与原件完整性校验。已有M1接口及门禁保留。
+
+用户已确认当前仅本机使用。入口采用回环peer、受信Host及同源浏览器检查；脚本关闭Uvicorn代理头解析，本机CLI无Origin仍可调用。不提供账号身份、其它用户隔离或公网认证；未来Docker/K8s接入前须单独补齐，见[访问决策](../docs/decisions/0002-local-access-and-deployment.md)。
+
+本机响应保护以FastAPI调试模式关闭为前提，当前factory默认`debug=False`。不要在承载数据的服务上改为`app.debug=True`：框架的调试错误响应会绕过通用500处理并输出内部traceback。诊断时将服务日志写到E盘文件或持续消费输出；启动子进程后把日志留在无人读取的PIPE会阻塞服务，不能据此判定HTTP正文丢失。
 
 ## 运行前提
 
@@ -102,9 +108,9 @@ E:\Codex存储\runtimes\pg18\pgsql\
 
 新导入使用质量规则 `m1-basic-4`；按 PNG 数据块边界拒绝 `acTL`/`fcTL`/`fdAT`，不信任解码器降级后的帧数信息。首个 IEND 必须完整且位于文件末尾。JPEG 按段长度及扫描标记找到首个外层 EOI，拒绝其后的任何数据，包括多图、第二 EOI 和填充；合法段内的 Exif 缩略图、普通/渐进式 JPEG 与重启标记仍允许。通过容器边界和类型门禁后，才由 Pillow 验证及完整解码。既有版本保留原规则编号和检查报告，同一幂等键重试仍返回原版本，不自动重新判定旧质量报告。
 
-Deepseek G1 测试中误发布的两份合成 APNG 样本已由 GPT 核对哈希并通过现有撤回接口停止交付，保留原件和历史质量报告。历史处理见 [G1复核](../docs/collaboration/records/M1/CODEX_DEEPSEEK_AUDIT.md)。M1现已独立验收并经GPT复核通过，运行文件保持candidate-05不变；已知P3限制见[最终复核](../docs/collaboration/records/M1/CODEX_RETEST_05_AUDIT.md)。
+Deepseek G1测试中误发布的两份合成APNG样本已由GPT核对哈希并通过现有撤回接口停止交付，保留原件和历史质量报告。历史处理见[G1复核](../docs/development/stages/m1/codex-deepseek-audit.md)。M1独立验收基线为candidate-05；当前未提交工作区包含M2目录摘要等增量，须单独验收。已知P3限制见[最终复核](../docs/development/stages/m1/codex-retest-05-audit.md)。
 
-candidate-04 复测中新发现的合成 MPO 误发布样本同样已核对并撤回。本轮 JPEG 修复、证据纠正和新复测对象见 [候选04报告复核](../docs/collaboration/records/M1/CODEX_RETEST_04_AUDIT.md)；旧报告与旧质量 JSON 保留。
+candidate-04 复测中新发现的合成 MPO 误发布样本同样已核对并撤回。本轮 JPEG 修复、证据纠正和新复测对象见 [候选04报告复核](../docs/development/stages/m1/codex-retest-04-audit.md)；旧报告与旧质量 JSON 保留。
 
 导入请求体为原始文件二进制，`Content-Type: application/octet-stream`，须提供 `Idempotency-Key` 请求头，以及 `filename` 查询参数；不是 multipart 表单。文件名只用于展示，不能填写磁盘路径。同一资产中，同键同请求重试复用原版本；同键但内容/元数据不同返回冲突。
 
@@ -116,4 +122,4 @@ candidate-04 复测中新发现的合成 MPO 误发布样本同样已核对并�
 
 **当前没有身份认证，只允许可信本机使用。** 不要暴露到局域网或公网。本阶段不包含用户系统、多租户、真实外部采集、周期更新、Roboflow 订阅、PDF/OCR、XLSX、ZIP、标注集、RAG 或 Agent；基础格式检查也不等于高质量行业数据已验收。
 
-M1 范围和验收条件见 [M1 Spec](../docs/collaboration/records/M1/SPEC.md)，当前进度见 [协作状态](../docs/collaboration/CURRENT_STATE.md)。开发者自检与独立验收分开记录；大阶段完成后可交 GLM 或 Deepseek 全量测试和审查，再由 GPT 复核。
+M1 范围和验收条件见 [M1 Spec](../docs/development/stages/m1/spec.md)，当前进度见 [协作状态](../docs/collaboration/current-state.md)。开发者自检与独立验收分开记录；大阶段完成后可交 GLM 或 Deepseek 全量测试和审查，再由 GPT 复核。

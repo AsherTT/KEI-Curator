@@ -65,7 +65,7 @@ try {
             Invoke-Uv -Arguments @(
                 'run', '--locked', '--no-sync', 'uvicorn',
                 'kei.bootstrap:create_app', '--factory',
-                '--host', '127.0.0.1', '--port', $Port.ToString()
+                '--host', '127.0.0.1', '--port', $Port.ToString(), '--no-proxy-headers'
             )
         }
     }

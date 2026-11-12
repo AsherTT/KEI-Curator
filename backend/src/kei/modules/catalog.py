@@ -6,15 +6,18 @@ from pathlib import Path
 from typing import cast
 from uuid import UUID
 
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy import case, func, select
+from sqlalchemy.orm import Session, aliased, sessionmaker
 
 from kei.adapters.blobs import BlobStore
 from kei.adapters.database import Asset, AssetVersion, PublicationEvent, Source
 from kei.contracts.catalog import (
     AssetInput,
     AssetKind,
+    AssetPage,
     AssetRead,
+    AssetSummary,
+    CatalogStatus,
     ImportMetadata,
     QualityReport,
     SourceApproval,
@@ -97,6 +100,115 @@ class Catalog:
             )
             return [AssetRead.model_validate(row) for row in rows]
 
+    def asset_catalog(
+        self,
+        q: str | None,
+        kind: AssetKind | None,
+        status: CatalogStatus | None,
+        limit: int,
+        offset: int,
+    ) -> AssetPage:
+        latest = aliased(AssetVersion)
+        deliverable = aliased(AssetVersion)
+        latest_id = (
+            select(AssetVersion.id)
+            .where(AssetVersion.asset_id == Asset.id)
+            .order_by(AssetVersion.number.desc())
+            .limit(1)
+            .correlate(Asset)
+            .scalar_subquery()
+        )
+        latest_action = (
+            select(PublicationEvent.action)
+            .where(PublicationEvent.version_id == latest.id)
+            .order_by(PublicationEvent.id.desc())
+            .limit(1)
+            .correlate(latest)
+            .scalar_subquery()
+        )
+        version_action = (
+            select(PublicationEvent.action)
+            .where(PublicationEvent.version_id == AssetVersion.id)
+            .order_by(PublicationEvent.id.desc())
+            .limit(1)
+            .correlate(AssetVersion)
+            .scalar_subquery()
+        )
+        deliverable_id = (
+            select(AssetVersion.id)
+            .where(
+                AssetVersion.asset_id == Asset.id,
+                version_action == "published",
+            )
+            .order_by(AssetVersion.number.desc())
+            .limit(1)
+            .correlate(Asset)
+            .scalar_subquery()
+        )
+        latest_status = case(
+            (latest.id.is_(None), "empty"),
+            (latest_action.is_not(None), latest_action),
+            (latest.quality_status == "passed", "ready"),
+            else_="quarantined",
+        )
+        query = (
+            select(Asset, Source, latest, latest_action, deliverable)
+            .join(Source, Asset.source_id == Source.id)
+            .outerjoin(latest, latest.id == latest_id)
+            .outerjoin(deliverable, deliverable.id == deliverable_id)
+        )
+        count = (
+            select(func.count())
+            .select_from(Asset)
+            .join(Source, Asset.source_id == Source.id)
+            .outerjoin(latest, latest.id == latest_id)
+        )
+        # Escape the LIKE pattern so a user's % and _ remain literal characters.
+        if q is not None:
+            name = Asset.name.icontains(q, autoescape=True)
+            query = query.where(name)
+            count = count.where(name)
+        if kind is not None:
+            query = query.where(Asset.kind == kind)
+            count = count.where(Asset.kind == kind)
+        if status is not None:
+            query = query.where(latest_status == status)
+            count = count.where(latest_status == status)
+        with self.sessions() as session:
+            total = session.scalar(count) or 0
+            rows = session.execute(
+                query.order_by(Asset.created_at, Asset.id).limit(limit).offset(offset)
+            )
+            items = []
+            for row in rows:
+                asset, source, last, action, available = cast(
+                    tuple[
+                        Asset,
+                        Source,
+                        AssetVersion | None,
+                        str | None,
+                        AssetVersion | None,
+                    ],
+                    row,
+                )
+                items.append(
+                    AssetSummary(
+                        asset=AssetRead.model_validate(asset),
+                        source=SourceRead.model_validate(source),
+                        latest_version=(
+                            self._version_read(last, source, action)
+                            if last is not None
+                            else None
+                        ),
+                        deliverable_version=(
+                            self._version_read(available, source, "published")
+                            if available is not None and self._source_allowed(source)
+                            else None
+                        ),
+                    )
+                )
+            return AssetPage(items=items, total=total, limit=limit, offset=offset)
+
     def get_asset(self, asset_id: UUID) -> AssetRead:
         with self.sessions() as session:
             return AssetRead.model_validate(self._asset(session, asset_id))
@@ -140,10 +252,14 @@ class Catalog:
         if source is None:
             raise CatalogError(409, "版本的来源记录缺失。")
         event = self._last_event(session, version.id)
-        status = (
-            event.action
-            if event
-            else ("ready" if version.quality_status == "passed" else "quarantined")
+        return self._version_read(version, source, event.action if event else None)
+
+    @classmethod
+    def _version_read(
+        cls, version: AssetVersion, source: Source, action: str | None
+    ) -> VersionRead:
+        status = action or (
+            "ready" if version.quality_status == "passed" else "quarantined"
         )
         return VersionRead(
             id=version.id,
@@ -158,7 +274,7 @@ class Catalog:
             acquired_at=version.acquired_at,
             quality=QualityReport.model_validate(version.quality_report),
             status=cast(VersionStatus, status),
-            download_allowed=status == "published" and self._source_allowed(source),
+            download_allowed=status == "published" and cls._source_allowed(source),
         )
 
     def import_version(

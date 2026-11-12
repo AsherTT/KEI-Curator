@@ -10,7 +10,7 @@ from conftest import animated_png_bytes, migration_config, mpo_bytes
 from fastapi.testclient import TestClient
 from PIL import Image
 from pydantic import SecretStr
-from sqlalchemy import Engine, func, inspect, select
+from sqlalchemy import Engine, event, func, inspect, select
 from sqlalchemy.orm import Session
 
 from kei.adapters.database import PublicationEvent
@@ -233,7 +233,9 @@ def test_stream_limit_rejects_before_storage(
         storage_root=tmp_path / "limited",
         max_upload_bytes=64,
     )
-    with TestClient(create_app(settings)) as limited:
+    with TestClient(
+        create_app(settings), base_url="http://127.0.0.1", client=("127.0.0.1", 50000)
+    ) as limited:
         response = limited.post(
             f"/api/v1/assets/{asset}/versions",
             params={"filename": "big.txt"},
@@ -295,7 +297,9 @@ def test_database_unavailable_is_not_healthy_data_service(tmp_path: Path) -> Non
         database_url="postgresql+psycopg://unavailable@127.0.0.1:1/missing",
         storage_root=tmp_path / "none",
     )
-    with TestClient(create_app(settings)) as client:
+    with TestClient(
+        create_app(settings), base_url="http://127.0.0.1", client=("127.0.0.1", 50000)
+    ) as client:
         assert client.get("/api/v1/health").status_code == 200
         response = client.get("/api/v1/sources")
     assert response.status_code == 503
@@ -311,7 +315,9 @@ def test_storage_failure_does_not_register_a_version(
     settings = Settings(
         database_url=database_url.get_secret_value(), storage_root=blocked
     )
-    with TestClient(create_app(settings)) as broken:
+    with TestClient(
+        create_app(settings), base_url="http://127.0.0.1", client=("127.0.0.1", 50000)
+    ) as broken:
         assert upload(broken, asset, b"content").status_code == 503
     assert client.get(f"/api/v1/assets/{asset}/versions").json() == []
     assert client.get(f"/api/v1/assets/{asset}/published").status_code == 404
@@ -326,3 +332,206 @@ def test_migration_roundtrip_matches_models(
     command.upgrade(config, "head")
     assert "asset_versions" in inspect(database).get_table_names()
     command.check(config)
+
+
+def test_asset_catalog_search_and_pagination(client: TestClient) -> None:
+    source, _ = prepare(client)
+    names = [
+        ("ALPHA 100%_", "text"),
+        ("alpha 第二项", "table"),
+        ("其他图片", "image"),
+        ("literal underscore_", "text"),
+    ]
+    ids = []
+    for name, kind in names:
+        created = client.post(
+            "/api/v1/assets",
+            json={"source_id": source, "name": name, "kind": kind},
+        )
+        assert created.status_code == 201, created.text
+        ids.append(created.json()["id"])
+    result = client.get("/api/v1/catalog/assets", params={"q": "AlPhA"})
+    assert result.status_code == 200, result.text
+    assert result.json()["total"] == 2
+    assert {row["asset"]["id"] for row in result.json()["items"]} == set(ids[:2])
+    for query, expected in [("%", ids[:1]), ("_", [ids[0], ids[3]])]:
+        page = client.get("/api/v1/catalog/assets", params={"q": query}).json()
+        assert page["total"] == len(expected)
+        assert {row["asset"]["id"] for row in page["items"]} == set(expected)
+    page = client.get(
+        "/api/v1/catalog/assets", params={"q": "alpha", "kind": "table"}
+    ).json()
+    assert page["total"] == 1
+    assert page["items"][0]["asset"]["id"] == ids[1]
+    assert (
+        client.get("/api/v1/catalog/assets", params={"q": "测试来源"}).json()["total"]
+        == 0
+    )
+    first = client.get(
+        "/api/v1/catalog/assets", params={"q": "alpha", "limit": 1}
+    ).json()
+    second = client.get(
+        "/api/v1/catalog/assets", params={"q": "alpha", "limit": 1, "offset": 1}
+    ).json()
+    assert first["total"] == second["total"] == 2
+    assert first["limit"] == second["limit"] == 1
+    assert first["offset"] == 0
+    assert second["offset"] == 1
+    assert first["items"][0]["asset"]["id"] != second["items"][0]["asset"]["id"]
+    beyond = client.get(
+        "/api/v1/catalog/assets", params={"q": "alpha", "offset": 2}
+    ).json()
+    assert beyond["items"] == []
+    assert beyond["total"] == 2
+
+
+@pytest.mark.parametrize("latest_state", ["quarantined", "withdrawn"])
+def test_asset_catalog_retains_older_deliverable_version(
+    client: TestClient, latest_state: str
+) -> None:
+    source, asset = prepare(client)
+    old = upload(client, asset, b"old").json()
+    assert client.post(f"/api/v1/versions/{old['id']}/publish").status_code == 200
+    newest = upload(
+        client,
+        asset,
+        b"\xff" if latest_state == "quarantined" else b"new",
+        key="new",
+    ).json()
+    if latest_state == "withdrawn":
+        assert (
+            client.post(f"/api/v1/versions/{newest['id']}/publish").status_code == 200
+        )
+        assert (
+            client.post(
+                f"/api/v1/versions/{newest['id']}/withdraw", json={"reason": "来源修订"}
+            ).status_code
+            == 200
+        )
+    response = client.get("/api/v1/catalog/assets", params={"status": latest_state})
+    assert response.status_code == 200, response.text
+    page = response.json()
+    assert page["total"] == 1
+    item = page["items"][0]
+    assert item["source"]["id"] == source
+    assert item["latest_version"]["id"] == newest["id"]
+    assert item["latest_version"]["status"] == latest_state
+    assert not item["latest_version"]["download_allowed"]
+    assert item["deliverable_version"]["id"] == old["id"]
+    assert item["deliverable_version"]["download_allowed"]
+    assert (
+        client.get("/api/v1/catalog/assets", params={"status": "published"}).json()[
+            "total"
+        ]
+        == 0
+    )
+    assert (
+        client.post(
+            f"/api/v1/versions/{old['id']}/withdraw", json={"reason": "全部撤回"}
+        ).status_code
+        == 200
+    )
+    assert (
+        client.get("/api/v1/catalog/assets").json()["items"][0]["deliverable_version"]
+        is None
+    )
+
+
+def test_asset_catalog_filters_latest_state_and_live_source_gate(
+    client: TestClient,
+) -> None:
+    expected: dict[str, set[str]] = {}
+    revoked_version = None
+    for state in ["empty", "ready", "quarantined", "published", "withdrawn", "revoked"]:
+        source, asset = prepare(client)
+        status = "published" if state == "revoked" else state
+        expected.setdefault(status, set()).add(asset)
+        if state == "empty":
+            continue
+        version = upload(
+            client, asset, b"\xff" if state == "quarantined" else b"data"
+        ).json()
+        if state in ("published", "withdrawn", "revoked"):
+            assert (
+                client.post(f"/api/v1/versions/{version['id']}/publish").status_code
+                == 200
+            )
+        if state == "withdrawn":
+            assert (
+                client.post(
+                    f"/api/v1/versions/{version['id']}/withdraw",
+                    json={"reason": "来源修订"},
+                ).status_code
+                == 200
+            )
+        if state == "revoked":
+            assert (
+                client.patch(
+                    f"/api/v1/sources/{source}/approval",
+                    json={"approved_for_use": False},
+                ).status_code
+                == 200
+            )
+            revoked_version = version["id"]
+    page = client.get("/api/v1/catalog/assets").json()
+    assert page["total"] == 6
+    assert len(page["items"]) == 6
+    for status, ids in expected.items():
+        filtered = client.get(
+            "/api/v1/catalog/assets", params={"status": status}
+        ).json()
+        assert filtered["total"] == len(ids)
+        assert {row["asset"]["id"] for row in filtered["items"]} == ids
+        for row in filtered["items"]:
+            if status == "empty":
+                assert row["latest_version"] is None
+            else:
+                assert row["latest_version"]["status"] == status
+            if not row["source"]["approved_for_use"]:
+                assert row["latest_version"]["id"] == revoked_version
+                assert not row["latest_version"]["download_allowed"]
+                assert row["deliverable_version"] is None
+
+
+def test_asset_catalog_does_not_query_each_asset_separately(
+    client: TestClient,
+) -> None:
+    for index in range(5):
+        _, asset = prepare(client)
+        for number in range(3):
+            version = upload(client, asset, b"data", key=f"{index}-{number}").json()
+            assert (
+                client.post(f"/api/v1/versions/{version['id']}/publish").status_code
+                == 200
+            )
+    catalog: Catalog = client.app.state.catalog
+    engine = catalog.sessions.kw["bind"]
+    selects: list[str] = []
+
+    def record_query(connection, cursor, statement, parameters, context, executemany):
+        if statement.lstrip().upper().startswith("SELECT"):
+            selects.append(statement)
+
+    event.listen(engine, "before_cursor_execute", record_query)
+    try:
+        response = client.get("/api/v1/catalog/assets")
+    finally:
+        event.remove(engine, "before_cursor_execute", record_query)
+    assert response.status_code == 200, response.text
+    assert response.json()["total"] == 5
+    assert len(selects) <= 3
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"q": "x" * 201},
+        {"kind": "video"},
+        {"status": "missing"},
+        {"limit": 0},
+        {"limit": 101},
+        {"offset": -1},
+    ],
+)
+def test_asset_catalog_validates_filters(client: TestClient, params: dict) -> None:
+    assert client.get("/api/v1/catalog/assets", params=params).status_code == 422

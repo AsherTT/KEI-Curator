@@ -4,7 +4,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from sqlalchemy import create_engine
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import sessionmaker
@@ -12,6 +12,7 @@ from sqlalchemy.orm import sessionmaker
 from kei.adapters.blobs import BlobIntegrityError, BlobStore
 from kei.api.catalog import router as catalog_router
 from kei.api.health import router as health_router
+from kei.api.local_access import LOCAL_RESPONSE_HEADERS, LocalAccessMiddleware
 from kei.modules.catalog import Catalog, CatalogError
 from kei.settings import Settings
 
@@ -38,6 +39,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         description="本地数据资产登记、导入、基础检查及版本发布。暂不支持公网部署和多租户。",
         lifespan=lifespan,
     )
+    app.add_middleware(LocalAccessMiddleware)
     app.state.catalog = Catalog(
         sessionmaker(engine, expire_on_commit=False),
         BlobStore(settings.storage_root),
@@ -55,6 +57,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.exception_handler(OperationalError)
     async def database_error(request: Request, error: OperationalError) -> JSONResponse:
         return JSONResponse(status_code=503, content={"detail": "数据库暂不可用。"})
+
+    @app.exception_handler(Exception)
+    async def unexpected_error(request: Request, error: Exception) -> PlainTextResponse:
+        return PlainTextResponse(
+            "Internal Server Error", status_code=500, headers=LOCAL_RESPONSE_HEADERS
+        )
 
     app.include_router(health_router, prefix="/api/v1")
     app.include_router(catalog_router, prefix="/api/v1")

@@ -7,7 +7,10 @@ from starlette.concurrency import run_in_threadpool
 
 from kei.contracts.catalog import (
     AssetInput,
+    AssetKind,
+    AssetPage,
     AssetRead,
+    CatalogStatus,
     ImportMetadata,
     SourceApproval,
     SourceInput,
@@ -58,6 +61,18 @@ def list_assets(
     catalog: CatalogDep, limit: PageLimit = 50, offset: PageOffset = 0
 ) -> list[AssetRead]:
     return catalog.list_assets(limit, offset)
+
+
+@router.get("/catalog/assets", response_model=AssetPage)
+def asset_catalog(
+    catalog: CatalogDep,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+    kind: AssetKind | None = None,
+    status: CatalogStatus | None = None,
+    limit: PageLimit = 24,
+    offset: PageOffset = 0,
+) -> AssetPage:
+    return catalog.asset_catalog(q, kind, status, limit, offset)
 
 
 @router.get("/assets/{asset_id}", response_model=AssetRead)

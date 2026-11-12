@@ -15,6 +15,7 @@ from pydantic import (
 
 AssetKind = Literal["text", "table", "image"]
 VersionStatus = Literal["ready", "quarantined", "published", "withdrawn"]
+CatalogStatus = VersionStatus | Literal["empty"]
 
 
 class InputModel(BaseModel):
@@ -105,6 +106,20 @@ class VersionRead(BaseModel):
     quality: QualityReport
     status: VersionStatus
     download_allowed: bool
+
+
+class AssetSummary(BaseModel):
+    asset: AssetRead
+    source: SourceRead
+    latest_version: VersionRead | None
+    deliverable_version: VersionRead | None
+
+
+class AssetPage(BaseModel):
+    items: list[AssetSummary]
+    total: int
+    limit: int
+    offset: int
 
 
 class Withdrawal(InputModel):
