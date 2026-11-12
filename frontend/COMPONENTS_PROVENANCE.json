@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-12",
+  "cliVersion": "4.23.0",
+  "style": "new-york-v4",
+  "base": "radix",
+  "componentRegistry": "https://ui.shadcn.com/r/styles/new-york-v4/{name}.json",
+  "approvedBlock": "https://ui.shadcn.com/view/new-york-v4/dashboard-01",
+  "process": "CLI info + search dashboard-01 + docs + add 26 UI dependencies; dashboard-01 dry-run compared with approved reference. Business layouts adapted in features/portal, no demonstration data used as real data.",
+  "generatedFiles": [
+    {
+      "path": "components/ui/alert.tsx",
+      "sha256": "d03dcae5cdb63c381c1144ca9a0c49ba0e46466967d7deb94662034042acb034",
+      "bytes": 1604,
+      "identicalToApprovedReference": null
+    },
+    {
+      "path": "components/ui/badge.tsx",
+      "sha256": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650",
+      "bytes": 1766,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/button.tsx",
+      "sha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
+      "bytes": 2382,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/card.tsx",
+      "sha256": "ef8305b12c3112dab42a4708b41b1ebcc042fa5ab4c20f039da8d45b09ed5059",
+      "bytes": 1977,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/chart.tsx",
+      "sha256": "35e2fa755465ef8eb8ff8b483d493204d452152e7a8863474b1a69f5d44484db",
+      "bytes": 10544,
+      "identicalToApprovedReference": false,
+      "matchesApprovedIgnoringClientDirective": true,
+      "retired": "2026-11-12: 未被当前产品引用，复核后移除；此条保留CLI安装时来源摘要。"
+    },
+    {
+      "path": "components/ui/checkbox.tsx",
+      "sha256": "d3da4d7c35a3e3ebc80724fca69407e892127851d3c89d707ae1cc0d4d13dfb6",
+      "bytes": 1190,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/dialog.tsx",
+      "sha256": "0d2e82ed5e7040abda714a0471aff54535e05bad6249da049cc0c3bf3ae024e5",
+      "bytes": 4294,
+      "identicalToApprovedReference": null
+    },
+    {
+      "path": "components/ui/empty.tsx",
+      "sha256": "54f529ccf72c18c4b5abd5586a7cf1f2a4c8d207aac366029d66ed095cb2965d",
+      "bytes": 2386,
+      "identicalToApprovedReference": null
+    },
+    {
+      "path": "components/ui/field.tsx",
+      "sha256": "1b6a3690282be83c0f0b1424ef89fbc93ce124117ade3d2758e2ce972ee96c59",
+      "bytes": 6150,
+      "identicalToApprovedReference": null
+    },
+    {
+      "path": "components/ui/input-group.tsx",
+      "sha256": "64ac3cc99fd037a38801516d6f0862c38d94a224413c0566621c99b87f8a523c",
+      "bytes": 5042,
+      "identicalToApprovedReference": null,
+      "retired": "2026-11-12: 未被当前产品引用，复核后移除；此条保留CLI安装时来源摘要。"
+    },
+    {
+      "path": "components/ui/input.tsx",
+      "sha256": "0c9457181f6ddc80969bcf854e92c362903a55b6e889fbef3fd85343ecc4af5b",
+      "bytes": 952,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/label.tsx",
+      "sha256": "b823de7355666bd6a6a2cf88a6630e436d021b38fdbef5b749fac0921b86f44d",
+      "bytes": 582,
+      "identicalToApprovedReference": false,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/native-select.tsx",
+      "sha256": "4bdbce5575dce610fed747df4547a3d494713f4df8d28e09b3ccee62e4d72f93",
+      "bytes": 1985,
+      "identicalToApprovedReference": null
+    },
+    {
+      "path": "components/ui/progress.tsx",
+      "sha256": "cf5de49b1c6d9ba6753d1d2f62820c543935cf426b8af8b49b277cfda6cc2c5b",
+      "bytes": 711,
+      "identicalToApprovedReference": null,
+      "retired": "2026-11-12: 未被当前产品引用，复核后移除；此条保留CLI安装时来源摘要。"
+    },
+    {
+      "path": "components/ui/select.tsx",
+      "sha256": "962830436bd0b7ee50e556f0747e277d6a86869ed27d167516346b15f26309d8",
+      "bytes": 6343,
+      "identicalToApprovedReference": false,
+      "matchesApprovedIgnoringClientDirective": true,
+      "retired": "2026-11-12: 未被当前产品引用，复核后移除；此条保留CLI安装时来源摘要。"
+    },
+    {
+      "path": "components/ui/separator.tsx",
+      "sha256": "7d943e8c309f8d530f25433ffc9167f771e635f2eeb1c3b55fa16955068c1657",
+      "bytes": 670,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/sheet.tsx",
+      "sha256": "ea473d38a26a9b0b879e5a13139899ad45e9782e896b3fa205c7763a6c506876",
+      "bytes": 4178,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/sidebar.tsx",
+      "sha256": "546f6900af7d9102bdcb6157c0e52c289cdede0e9d624c506fda66d3d8039be0",
+      "bytes": 21618,
+      "identicalToApprovedReference": false,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/skeleton.tsx",
+      "sha256": "f51ce0fcd31e5c31437382e80ea0af94b4fc3d64221d27091d36824546780a43",
+      "bytes": 267,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/table.tsx",
+      "sha256": "b3298fc8c50e434bd307bd39b80b96053e8780f422996e8a6fb76d42ced473d8",
+      "bytes": 2454,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/tabs.tsx",
+      "sha256": "e1df6e2f95ece373ca909c1d54b8ba8cf4c47dd425c1784bbb9a01c38dd0936b",
+      "bytes": 3772,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/textarea.tsx",
+      "sha256": "5cafcfeeee29534f449387a16b585f5923d2faab1a0cdc50a874416b175f59ce",
+      "bytes": 749,
+      "identicalToApprovedReference": null
+    },
+    {
+      "path": "components/ui/toggle-group.tsx",
+      "sha256": "659d8d40849a9b23e86682e5cbb3dfef6cbd5a8536a5f50eecef8d60a5f66b63",
+      "bytes": 2299,
+      "identicalToApprovedReference": true,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/toggle.tsx",
+      "sha256": "bd9ca65fc62651311cb90bec2c6b22a58321ec6975bb25260362bfc0197e3a13",
+      "bytes": 1541,
+      "identicalToApprovedReference": false,
+      "matchesApprovedIgnoringClientDirective": true
+    },
+    {
+      "path": "components/ui/tooltip.tsx",
+      "sha256": "611e4305879b2773eafe76bf3c5caa69d8e47367fd97887a71634a27828f4433",
+      "bytes": 1820,
+      "identicalToApprovedReference": false,
+      "matchesApprovedIgnoringClientDirective": true
+    }
+  ],
+  "note": "安装时摘要保留供核查；retired条目已从正式源码移除，不计入活跃组件一致性。candidate-01保留原文件。",
+  "activeGeneratedFileCount": 21
+}

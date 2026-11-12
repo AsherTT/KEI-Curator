@@ -1,0 +1,56 @@
+import { lazy, Suspense, useEffect } from 'react'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+
+const HomePage = lazy(() => import('./features/home/HomePage'))
+const PortalLayout = lazy(() => import('./features/portal/PortalLayout').then(module => ({ default: module.PortalLayout })))
+const OverviewPage = lazy(() => import('./features/portal/OverviewPage').then(module => ({ default: module.OverviewPage })))
+const AssetLibraryPage = lazy(() => import('./features/portal/AssetLibraryPage').then(module => ({ default: module.AssetLibraryPage })))
+const SourcesPage = lazy(() => import('./features/portal/SourcesPage').then(module => ({ default: module.SourcesPage })))
+const QualityPage = lazy(() => import('./features/portal/QualityPage').then(module => ({ default: module.QualityPage })))
+const PlannedModulePage = lazy(() => import('./features/portal/PlannedModulePage').then(module => ({ default: module.PlannedModulePage })))
+
+function RoutePosition() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0)
+  }, [pathname, hash])
+  return null
+}
+
+function LoadingPage() {
+  return <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 p-8" role="status" aria-label="正在加载页面">
+    <Skeleton className="h-8 w-36" />
+    <Skeleton className="h-56 w-full" />
+    <span className="sr-only">正在加载页面</span>
+  </div>
+}
+
+function MissingPage() {
+  return <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-4 px-6">
+    <p className="text-muted-foreground">404</p>
+    <h1 className="text-2xl font-semibold">这个页面不存在</h1>
+    <p className="text-muted-foreground">可以回到首页，或进入工作台继续管理资料。</p>
+    <div className="flex gap-3"><Button asChild><Link to="/portal">进入工作台</Link></Button><Button variant="outline" asChild><Link to="/">回到首页</Link></Button></div>
+  </main>
+}
+
+export function App() {
+  return <BrowserRouter>
+    <RoutePosition />
+    <Suspense fallback={<LoadingPage />}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/portal" element={<PortalLayout />}>
+          <Route index element={<OverviewPage />} />
+          <Route path="assets" element={<AssetLibraryPage />} />
+          <Route path="sources" element={<SourcesPage />} />
+          <Route path="quality" element={<QualityPage />} />
+          {['acquisition', 'knowledge', 'curator', 'operations'].map(path => <Route key={path} path={path} element={<PlannedModulePage />} />)}
+        </Route>
+        <Route path="*" element={<MissingPage />} />
+      </Routes>
+    </Suspense>
+  </BrowserRouter>
+}
