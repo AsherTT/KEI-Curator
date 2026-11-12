@@ -11,6 +11,7 @@ node_modules/
 .venv/
 __pycache__/
 *.py[cod]
+*.tsbuildinfo
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -32,3 +33,6 @@ test-results/
 /logs/
 /.scratch/
 /.tmp/
+
+# Design tool state and offline mock output
+/.impeccable/

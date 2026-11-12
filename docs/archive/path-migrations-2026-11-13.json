@@ -1,0 +1,282 @@
+{
+  "date": "2026-11-13",
+  "note": "仅路径与导航迁移。历史报告中的原始执行路径、候选、哈希和结论按当时事实保留；冻结证据未改写。",
+  "moves": [
+    {
+      "old": "docs/KEI_DATA_PLATFORM_PLAN_V0.2.md",
+      "new": "docs/archive/plans/kei-data-platform-plan-v0-2.md"
+    },
+    {
+      "old": "docs/KEI_TECH_SELECTION_REVIEW_V0.3.md",
+      "new": "docs/archive/plans/kei-tech-selection-review-v0-3.md"
+    },
+    {
+      "old": "docs/architecture/KEI_PLATFORM_DESIGN.md",
+      "new": "docs/architecture/platform-design.md"
+    },
+    {
+      "old": "docs/collaboration/COMMIT_CONVENTION.md",
+      "new": "docs/collaboration/commit-convention.md"
+    },
+    {
+      "old": "docs/collaboration/CURRENT_STATE.md",
+      "new": "docs/collaboration/current-state.md"
+    },
+    {
+      "old": "docs/collaboration/DESIGN_SKILLS_INSTALL_CHECK.md",
+      "new": "docs/archive/skill-installations/design-skills-install-check.md"
+    },
+    {
+      "old": "docs/collaboration/HUASHU_INSTALL_CHECK.md",
+      "new": "docs/archive/skill-installations/huashu-install-check.md"
+    },
+    {
+      "old": "docs/collaboration/ROLES_AND_WORKFLOW.md",
+      "new": "docs/collaboration/roles-and-workflow.md"
+    },
+    {
+      "old": "docs/collaboration/SKILLS.md",
+      "new": "docs/collaboration/skill-sources.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/CODEX_DEEPSEEK_AUDIT.md",
+      "new": "docs/development/stages/m1/codex-deepseek-audit.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/CODEX_REPORT_AUDIT.md",
+      "new": "docs/development/stages/m1/codex-report-audit.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/CODEX_RETEST_04_AUDIT.md",
+      "new": "docs/development/stages/m1/codex-retest-04-audit.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/CODEX_RETEST_05_AUDIT.md",
+      "new": "docs/development/stages/m1/codex-retest-05-audit.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/DEEPSEEK_INCREMENTAL_CODE_REVIEW.md",
+      "new": "docs/development/stages/m1/deepseek-incremental-code-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/DEEPSEEK_INCREMENTAL_TEST_REPORT.md",
+      "new": "docs/development/stages/m1/deepseek-incremental-test-report.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/DEEPSEEK_RETEST_04_CODE_REVIEW.md",
+      "new": "docs/development/stages/m1/deepseek-retest-04-code-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/DEEPSEEK_RETEST_04_TEST_REPORT.md",
+      "new": "docs/development/stages/m1/deepseek-retest-04-test-report.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/DEEPSEEK_RETEST_05_CODE_REVIEW.md",
+      "new": "docs/development/stages/m1/deepseek-retest-05-code-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/DEEPSEEK_RETEST_05_TEST_REPORT.md",
+      "new": "docs/development/stages/m1/deepseek-retest-05-test-report.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/GLM_CODE_REVIEW.md",
+      "new": "docs/development/stages/m1/glm-code-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/GLM_TEST_REPORT.md",
+      "new": "docs/development/stages/m1/glm-test-report.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/HANDOFF.md",
+      "new": "docs/development/stages/m1/handoff.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/PLANNING_UPDATE.md",
+      "new": "docs/development/stages/m1/planning-update.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/SELF_CHECK.md",
+      "new": "docs/development/stages/m1/self-check.md"
+    },
+    {
+      "old": "docs/collaboration/records/M1/SPEC.md",
+      "new": "docs/development/stages/m1/spec.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/CODEX_DEEPSEEK_AUDIT.md",
+      "new": "docs/development/stages/m2/codex-deepseek-audit.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/CODEX_FINAL_AUDIT.md",
+      "new": "docs/development/stages/m2/codex-final-audit.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/CODEX_INCREMENTAL_02_AUDIT.md",
+      "new": "docs/development/stages/m2/codex-incremental-02-audit.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/DEEPSEEK_CODE_REVIEW.md",
+      "new": "docs/development/stages/m2/deepseek-code-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/DEEPSEEK_INCREMENTAL_03_CODE_REVIEW.md",
+      "new": "docs/development/stages/m2/deepseek-incremental-03-code-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/DEEPSEEK_INCREMENTAL_03_TEST_REPORT.md",
+      "new": "docs/development/stages/m2/deepseek-incremental-03-test-report.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/DEEPSEEK_INCREMENTAL_CODE_REVIEW.md",
+      "new": "docs/development/stages/m2/deepseek-incremental-code-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/DEEPSEEK_INCREMENTAL_TEST_REPORT.md",
+      "new": "docs/development/stages/m2/deepseek-incremental-test-report.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/DEEPSEEK_TEST_REPORT.md",
+      "new": "docs/development/stages/m2/deepseek-test-report.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/HANDOFF.md",
+      "new": "docs/development/stages/m2/handoff.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/INCREMENTAL_HANDOFF_02.md",
+      "new": "docs/development/stages/m2/incremental-handoff-02.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/INCREMENTAL_HANDOFF_03.md",
+      "new": "docs/development/stages/m2/incremental-handoff-03.md"
+    },
+    {
+      "old": "docs/collaboration/records/M2/SPEC.md",
+      "new": "docs/development/stages/m2/spec.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3-UI/CODEX_FINAL_AUDIT.md",
+      "new": "docs/development/stages/m3-ui/codex-final-audit.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3-UI/CODEX_REVIEW.md",
+      "new": "docs/development/stages/m3-ui/codex-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3-UI/DEEPSEEK_CODE_REVIEW.md",
+      "new": "docs/development/stages/m3-ui/deepseek-code-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3-UI/DEEPSEEK_INCREMENTAL_02_CODE_REVIEW.md",
+      "new": "docs/development/stages/m3-ui/deepseek-incremental-02-code-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3-UI/DEEPSEEK_INCREMENTAL_02_TEST_REPORT.md",
+      "new": "docs/development/stages/m3-ui/deepseek-incremental-02-test-report.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3-UI/DEEPSEEK_TEST_REPORT.md",
+      "new": "docs/development/stages/m3-ui/deepseek-test-report.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3-UI/HANDOFF.md",
+      "new": "docs/development/stages/m3-ui/handoff.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3-UI/INCREMENTAL_HANDOFF_02.md",
+      "new": "docs/development/stages/m3-ui/incremental-handoff-02.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3-UI/SELF_CHECK.md",
+      "new": "docs/development/stages/m3-ui/self-check.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3-UI/SPEC.md",
+      "new": "docs/development/stages/m3-ui/spec.md"
+    },
+    {
+      "old": "docs/collaboration/records/M3/SPEC.md",
+      "new": "docs/development/stages/m3/spec.md"
+    },
+    {
+      "old": "docs/collaboration/records/P0.1/CODEX_REPORT_AUDIT.md",
+      "new": "docs/development/stages/p0-1/codex-report-audit.md"
+    },
+    {
+      "old": "docs/collaboration/records/P0.1/GLM_CODE_REVIEW.md",
+      "new": "docs/development/stages/p0-1/glm-code-review.md"
+    },
+    {
+      "old": "docs/collaboration/records/P0.1/HANDOFF.md",
+      "new": "docs/development/stages/p0-1/handoff.md"
+    },
+    {
+      "old": "docs/collaboration/records/P0.1/SELF_CHECK.md",
+      "new": "docs/development/stages/p0-1/self-check.md"
+    },
+    {
+      "old": "docs/collaboration/records/P0.1/SPEC.md",
+      "new": "docs/development/stages/p0-1/spec.md"
+    },
+    {
+      "old": "docs/collaboration/templates/CODE_REVIEW.md",
+      "new": "docs/collaboration/templates/code-review.md"
+    },
+    {
+      "old": "docs/collaboration/templates/HANDOFF.md",
+      "new": "docs/collaboration/templates/handoff.md"
+    },
+    {
+      "old": "docs/collaboration/templates/TEST_REPORT.md",
+      "new": "docs/collaboration/templates/test-report.md"
+    },
+    {
+      "old": "docs/design/FRONTEND_BRIEF.md",
+      "new": "docs/design/frontend-brief.md"
+    },
+    {
+      "old": "docs/design/REDESIGN_DIRECTIONS.md",
+      "new": "docs/archive/design/redesign-directions.md"
+    },
+    {
+      "old": "docs/design/implementation-polish.md",
+      "new": "docs/archive/design/implementation-polish.md"
+    },
+    {
+      "old": "docs/development/FEATURE_MAP.md",
+      "new": "docs/development/feature-map.md"
+    },
+    {
+      "old": "docs/development/PROGRESS.md",
+      "new": "docs/development/progress.md"
+    },
+    {
+      "old": "docs/development/ROADMAP.md",
+      "new": "docs/development/roadmap.md"
+    },
+    {
+      "old": "docs/research/github-architecture-recheck-2026-11-08.json",
+      "new": "docs/research/evidence/2026-11-08/github-architecture-recheck.json"
+    },
+    {
+      "old": "docs/research/github-data-access-2026-11-08.json",
+      "new": "docs/research/evidence/2026-11-08/github-data-access.json"
+    },
+    {
+      "old": "docs/research/github-foundation-review-2026-11-08.json",
+      "new": "docs/research/evidence/2026-11-08/github-foundation-review.json"
+    },
+    {
+      "old": "docs/research/github-projects-2026-11-08.json",
+      "new": "docs/research/evidence/2026-11-08/github-projects.json"
+    },
+    {
+      "old": "docs/research/github-release-activity-2026-11-08.json",
+      "new": "docs/research/evidence/2026-11-08/github-release-activity.json"
+    },
+    {
+      "old": "docs/research/m2-frontend-foundation.md",
+      "new": "docs/research/m2-frontend-foundation-2026-11-10.md"
+    }
+  ]
+}
