@@ -1,0 +1,110 @@
+{
+  "role": "GPT 原型开发自检，非 GLM / Deepseek 独立验收",
+  "scope": "最终drawer resize cleanup小修：实测移动打开→桌面resize清理→移动重新打开→Esc关闭回焦；重新生成最终截图。其它交互与组合继承前轮证据。",
+  "checks": [
+    {
+      "name": "only script content differs from responsive-pass source",
+      "pass": true,
+      "evidence": {
+        "before": "ac9961b657f9e93926cf341cec1cdfa0929dad50ebed485050679d0f2380986b",
+        "after": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d"
+      }
+    },
+    {
+      "name": "open mobile drawer resized to desktop clears modal state",
+      "pass": true,
+      "evidence": {
+        "opened": {
+          "width": 390,
+          "mobileOpen": true,
+          "bodyDrawerOpen": true,
+          "role": "dialog",
+          "modal": "true",
+          "expanded": "true",
+          "focus": "",
+          "focusVisible": true,
+          "sidebarVisible": true
+        },
+        "desktop": {
+          "width": 1440,
+          "mobileOpen": false,
+          "bodyDrawerOpen": false,
+          "role": null,
+          "modal": null,
+          "expanded": "true",
+          "focus": "",
+          "focusVisible": true,
+          "sidebarVisible": true
+        }
+      }
+    },
+    {
+      "name": "after resize mobile drawer can reopen and Escape restores focus",
+      "pass": true,
+      "evidence": {
+        "reopened": {
+          "width": 390,
+          "mobileOpen": true,
+          "bodyDrawerOpen": true,
+          "role": "dialog",
+          "modal": "true",
+          "expanded": "true",
+          "focus": "",
+          "focusVisible": true,
+          "sidebarVisible": true
+        },
+        "escaped": {
+          "width": 390,
+          "mobileOpen": false,
+          "bodyDrawerOpen": false,
+          "role": null,
+          "modal": null,
+          "expanded": "false",
+          "focus": "sidebar-toggle",
+          "focusVisible": true,
+          "sidebarVisible": false
+        }
+      }
+    },
+    {
+      "name": "no JS errors",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "no external requests",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "source stable during final drawer check",
+      "pass": true,
+      "evidence": {
+        "start": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d",
+        "end": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d"
+      }
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshots": [
+    "previews/qa-final-blue-desktop-home.png",
+    "previews/qa-final-blue-desktop-portal.png",
+    "previews/qa-final-blue-desktop-portal-full.png",
+    "previews/qa-final-blue-tablet-home.png",
+    "previews/qa-final-jade-desktop-home.png",
+    "previews/qa-final-jade-desktop-portal.png",
+    "previews/qa-final-jade-tablet-home.png",
+    "previews/qa-final-graphite-desktop-home.png",
+    "previews/qa-final-graphite-desktop-portal.png",
+    "previews/qa-final-graphite-tablet-home.png",
+    "previews/qa-final-blue-mobile-home.png",
+    "previews/qa-final-blue-mobile-portal.png"
+  ],
+  "startedAt": "2026-11-13T22:35:35.640Z",
+  "sourceSha256Start": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d",
+  "baselineSourceSha256": "ac9961b657f9e93926cf341cec1cdfa0929dad50ebed485050679d0f2380986b",
+  "sourceSha256End": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d",
+  "pass": true,
+  "finishedAt": "2026-11-13T22:35:43.481Z"
+}

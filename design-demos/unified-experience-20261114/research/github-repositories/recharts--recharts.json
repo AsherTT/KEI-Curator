@@ -1,0 +1,15 @@
+{
+  "repository": "recharts/recharts",
+  "stars": 27710,
+  "pushed_at": "2026-11-13T13:56:39Z",
+  "updated_at": "2026-11-13T13:36:21Z",
+  "archived": false,
+  "disabled": false,
+  "license": "MIT",
+  "branch": "main",
+  "url": "https://github.com/recharts/recharts",
+  "default_commit_sha": "a34ae5e1d727526fd0e514181fb83cf560fe5efe",
+  "default_commit_date": "2026-11-13T05:00:07Z",
+  "default_commit_url": "https://github.com/recharts/recharts/commit/a34ae5e1d727526fd0e514181fb83cf560fe5efe",
+  "default_commit_message": "test(vr): use vanilla Recharts styles in LineChartApiExamples"
+}

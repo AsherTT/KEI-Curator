@@ -1,0 +1,6 @@
+/* Keep quiet text legible on silver and translucent surfaces. */
+.home-view .ph-space-caption,.home-view .ph-hero-foot,.home-view .ph-section-heading>p,.home-view .ph-section-heading>div>p:not(.ph-section-tag),.home-view .ph-story-intro>p:last-child,.home-view .ph-stage-bottom,.home-view .ph-preview-chart-head span,.home-view .ph-preview-top,.home-view .ph-closing>p,.home-view .ph-hero-copy{color:#596570}
+.home-view .ph-source-sheet{padding:14px}.home-view .ph-missing-image{padding:12px}.home-view .ph-annotation-file{padding:12px 8px}
+.home-view .ph-preview-chart>svg{flex:1 1 0;min-width:0;width:0}
+@media(min-width:561px) and (max-width:1100px){.home-view .ph-slice-document{left:24px}.home-view .ph-slice-detection{right:24px}.home-view .ph-hero-space:before{left:0;right:0}}
+@media(max-width:560px){.home-view .ph-preview-chart>svg{width:100%;flex:auto}}

@@ -1,0 +1,433 @@
+{
+  "scope": "C revision design package; manifest excludes itself",
+  "files": [
+    {
+      "path": "comparison.html",
+      "bytes": 3475,
+      "sha256": "c0d6db566168c671c3833c10bf01bc038f650b56ef9dafa3136ed266bec22fa0"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1286708,
+      "sha256": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d"
+    },
+    {
+      "path": "polish-log.md",
+      "bytes": 2811,
+      "sha256": "350e149728b1c0c04f1657ba0a4b85d821feb921c3e99bca6612a198789c95d4"
+    },
+    {
+      "path": "previews/board-pair.png",
+      "bytes": 322204,
+      "sha256": "e1d48dda26bd0de2f2a94a55158f3d12dc33307a145d6fccd950f71fb8c96f62"
+    },
+    {
+      "path": "previews/board-portal.png",
+      "bytes": 234554,
+      "sha256": "2ac4efe71d44621b181708ec9e2443065f44b6f7e87b5561e30c18023c9a1ad9"
+    },
+    {
+      "path": "previews/final-blue-home.png",
+      "bytes": 541948,
+      "sha256": "54c778bf04b7cc766e44be47d73743d358c18df1e15ea79714ca3a50707842af"
+    },
+    {
+      "path": "previews/final-blue-portal.png",
+      "bytes": 212343,
+      "sha256": "1d509b4f5d8fd452f624bc16e353d8d37deaf08c6524496931b699b81901a3c7"
+    },
+    {
+      "path": "previews/final-graphite-home.png",
+      "bytes": 541493,
+      "sha256": "ce3fcf35fe7e65f0d2c36a996340e6390e2160dc6075f7793d8b312b10fd085c"
+    },
+    {
+      "path": "previews/final-graphite-portal.png",
+      "bytes": 211092,
+      "sha256": "66279df8b762f045b5ab4a36f2172be0774d92e234b3528d38abc9f3433b81b7"
+    },
+    {
+      "path": "previews/final-jade-home.png",
+      "bytes": 552435,
+      "sha256": "4d3b2b47288497b6aca88a0b298dd2e4e9678ce158ac53220a0d8ea3ab62a9ae"
+    },
+    {
+      "path": "previews/final-jade-portal.png",
+      "bytes": 216498,
+      "sha256": "27bc9e2181a49ecaf978369f442acdc98992c83dac287ff5849d4649ea3fac35"
+    },
+    {
+      "path": "previews/final-mobile-home.png",
+      "bytes": 156464,
+      "sha256": "9454e997b80b957ae8b8cdde1b4482af82377244f3e5ed9581c82e07ad9dbfe4"
+    },
+    {
+      "path": "previews/final-mobile-portal.png",
+      "bytes": 49642,
+      "sha256": "78ae6c85a403416f2438ddb7ed34a10c216c9d78cd4047e954671f8e92e8111c"
+    },
+    {
+      "path": "previews/look-home-1.png",
+      "bytes": 541615,
+      "sha256": "02261b566d6c664b79ff226dbafcf0e1356343338f5d6044334007c829d38924"
+    },
+    {
+      "path": "previews/look-portal-1.png",
+      "bytes": 212374,
+      "sha256": "36ae8c0aeccb13a6978f55c2cfc55eb48b8415f0572d1fa54cda2dbdf71882e2"
+    },
+    {
+      "path": "previews/previous-portal.png",
+      "bytes": 203965,
+      "sha256": "d4c5c8f5296aff2ff2ab734fb558c849fc0c43a211fbeaa2f1fb168db8ea6d51"
+    },
+    {
+      "path": "previews/qa-blue-desktop-home-full.png",
+      "bytes": 1036846,
+      "sha256": "425289adab7ed8415a3637b00b345d74ecb46bc6422f3cff7d9f8e715b977812"
+    },
+    {
+      "path": "previews/qa-blue-desktop-home.png",
+      "bytes": 541948,
+      "sha256": "54c778bf04b7cc766e44be47d73743d358c18df1e15ea79714ca3a50707842af"
+    },
+    {
+      "path": "previews/qa-blue-desktop-portal-full.png",
+      "bytes": 228339,
+      "sha256": "b6501f292fc44c13e08ed7f731ad343a36008c015e35edb702caaebdb3a302c6"
+    },
+    {
+      "path": "previews/qa-blue-desktop-portal.png",
+      "bytes": 212345,
+      "sha256": "9e4588b0a36f2c5c48e4b21cf818da2d25193eb7ba56262e3b19782b3476afe7"
+    },
+    {
+      "path": "previews/qa-blue-mobile-home.png",
+      "bytes": 156464,
+      "sha256": "9454e997b80b957ae8b8cdde1b4482af82377244f3e5ed9581c82e07ad9dbfe4"
+    },
+    {
+      "path": "previews/qa-blue-mobile-portal.png",
+      "bytes": 49664,
+      "sha256": "8b8743c33681118ae340e7ab6c15689129fae695e07e634b849cfba940ff079d"
+    },
+    {
+      "path": "previews/qa-blue-tablet-home-after-responsive-fix.png",
+      "bytes": 808982,
+      "sha256": "35fc657fce2a6b94adba60d56ac286ada2acbf64cb431c968d4d7b458d671c17"
+    },
+    {
+      "path": "previews/qa-blue-tablet-home-before-responsive-fix.png",
+      "bytes": 810857,
+      "sha256": "dfaa92eb5eca9cdfaac64e1eebe616e115789f0fbc4acf12c4dfec41f5faa66b"
+    },
+    {
+      "path": "previews/qa-final-blue-desktop-home.png",
+      "bytes": 541948,
+      "sha256": "54c778bf04b7cc766e44be47d73743d358c18df1e15ea79714ca3a50707842af"
+    },
+    {
+      "path": "previews/qa-final-blue-desktop-portal-full.png",
+      "bytes": 228339,
+      "sha256": "b6501f292fc44c13e08ed7f731ad343a36008c015e35edb702caaebdb3a302c6"
+    },
+    {
+      "path": "previews/qa-final-blue-desktop-portal.png",
+      "bytes": 212388,
+      "sha256": "60c7f79aeba9592b8f885521868fe94e0d2116c939fbea7f3edbb9dac1de8da2"
+    },
+    {
+      "path": "previews/qa-final-blue-mobile-home.png",
+      "bytes": 156464,
+      "sha256": "9454e997b80b957ae8b8cdde1b4482af82377244f3e5ed9581c82e07ad9dbfe4"
+    },
+    {
+      "path": "previews/qa-final-blue-mobile-portal.png",
+      "bytes": 49779,
+      "sha256": "b7ef045a9ae331c0204f895b09cb75e5ca0653241940fd64b6d00b306f1d185e"
+    },
+    {
+      "path": "previews/qa-final-blue-tablet-home.png",
+      "bytes": 805098,
+      "sha256": "6686988ee6d75325b3a60b3bb9caa64a149fd0978fdd2267cb487459fba17bb0"
+    },
+    {
+      "path": "previews/qa-final-graphite-desktop-home.png",
+      "bytes": 541493,
+      "sha256": "ce3fcf35fe7e65f0d2c36a996340e6390e2160dc6075f7793d8b312b10fd085c"
+    },
+    {
+      "path": "previews/qa-final-graphite-desktop-portal.png",
+      "bytes": 211044,
+      "sha256": "df233caedf0d48104d6ba6b0787ddb4f9b3e45f5533c0f3c964aa331408faee2"
+    },
+    {
+      "path": "previews/qa-final-graphite-tablet-home.png",
+      "bytes": 800252,
+      "sha256": "1de5e381cba2383f30eb7bc160c94edbee0badc4b8b7fe7828eb343c83eb7e00"
+    },
+    {
+      "path": "previews/qa-final-jade-desktop-home.png",
+      "bytes": 552435,
+      "sha256": "4d3b2b47288497b6aca88a0b298dd2e4e9678ce158ac53220a0d8ea3ab62a9ae"
+    },
+    {
+      "path": "previews/qa-final-jade-desktop-portal.png",
+      "bytes": 216621,
+      "sha256": "933981ce810e8f9986047bd0cdb9b9fe181da5f57b9867a53aa2d5136fdb9e04"
+    },
+    {
+      "path": "previews/qa-final-jade-tablet-home.png",
+      "bytes": 807054,
+      "sha256": "b89d6e1865756217d8a866d3495c4385d8077de69a12b621bb687f743e74e152"
+    },
+    {
+      "path": "previews/qa-graphite-desktop-home.png",
+      "bytes": 541497,
+      "sha256": "aa01436995ee28152e0d04689c8e80e1e1944f1e3dacdcc9272cf2ea80c37363"
+    },
+    {
+      "path": "previews/qa-graphite-desktop-portal.png",
+      "bytes": 211024,
+      "sha256": "27f16b2abe05f444d1680dd426b47bd39ef1f97c05601c164fee58affa1e1027"
+    },
+    {
+      "path": "previews/qa-home-reduced-full.png",
+      "bytes": 1485147,
+      "sha256": "e16f17ffc72f7d684c74112d6d5b5a92cb745f14e12118d11da06ea9604c3ecd"
+    },
+    {
+      "path": "previews/qa-home-scroll-stage-0.png",
+      "bytes": 372480,
+      "sha256": "ee84fa71181da5c143b2e7fc858738a83052c3da4394893b944e9cbe5e2fa050"
+    },
+    {
+      "path": "previews/qa-home-scroll-stage-1.png",
+      "bytes": 350041,
+      "sha256": "4b2f252f3efb85397c66787dcc1a14315584539549b0d2607933d2803d78d268"
+    },
+    {
+      "path": "previews/qa-home-scroll-stage-2.png",
+      "bytes": 338263,
+      "sha256": "8fe86adcbcba5fb8bedec782ee699696cee17528a8e31bef000f62a082c2ce6d"
+    },
+    {
+      "path": "previews/qa-jade-desktop-home.png",
+      "bytes": 552435,
+      "sha256": "4d3b2b47288497b6aca88a0b298dd2e4e9678ce158ac53220a0d8ea3ab62a9ae"
+    },
+    {
+      "path": "previews/qa-jade-desktop-portal.png",
+      "bytes": 216535,
+      "sha256": "44e1231bed05c2ea5c045ddb56f624288bfbb62e20b69dc827eeb3e11a4620f5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3275,
+      "sha256": "a5f7a9fa9cd212be7f95893d474b8155d5fdb0e9b4e477c6b8e527211e193348"
+    },
+    {
+      "path": "research/layout-research.md",
+      "bytes": 11659,
+      "sha256": "9e1442c369995d94dfc4c3e86c908459932cae35a8b541452782c5c75b60f562"
+    },
+    {
+      "path": "research/LICENSE",
+      "bytes": 11990,
+      "sha256": "634293835b43a6dd2094fa39182a3d9a6b9ca43b7fdb9ac354e8037af2a3093a"
+    },
+    {
+      "path": "research/NOTICE",
+      "bytes": 168,
+      "sha256": "d491d358344f842685c1b1585970999db65fe30ecf7ef3867af8814f4016c016"
+    },
+    {
+      "path": "research/vendor-manifest.json",
+      "bytes": 1187,
+      "sha256": "790e1373bf92c460f06dea6825c0b82e1010a632c20e8fca901ac6f2543771b9"
+    },
+    {
+      "path": "source/app.js",
+      "bytes": 3311,
+      "sha256": "635d0e469c79be753f06a5848de822f307564cd67f4b08014f807ecea65cefce"
+    },
+    {
+      "path": "source/core.html",
+      "bytes": 12890,
+      "sha256": "134a0d326f735b31b20ed363d1b74ca481f7f2f1d9fe6888bd3278820c8506bf"
+    },
+    {
+      "path": "source/core.js",
+      "bytes": 16802,
+      "sha256": "bd888678c1041402c843d9b072bf5fc20dfb26cd58a6758203f104bc1ff81173"
+    },
+    {
+      "path": "source/final.css",
+      "bytes": 872,
+      "sha256": "dffb1cfe8d6bb0e961bd46cde8d27f5cca9bc8aa8cb9edab8853808902778307"
+    },
+    {
+      "path": "source/home.css",
+      "bytes": 20440,
+      "sha256": "ba3ce9c51354608042ae34b8b5113ac511a95879c3510ff9994de06f08f1b313"
+    },
+    {
+      "path": "source/home.html",
+      "bytes": 19679,
+      "sha256": "3786a9a16840dfc6fd97d4d7fc6499339d167c250642b5d3ed8d6744cc289737"
+    },
+    {
+      "path": "source/home.js",
+      "bytes": 10282,
+      "sha256": "17dad48b9ef3942db32b4e5aa137c00136bf278e24e992fefe672aca0ba997bc"
+    },
+    {
+      "path": "source/palettes.css",
+      "bytes": 1832,
+      "sha256": "b56b53520d5e5e1f7d7563e232f74f55e14c9870f7dcf992cbdd46aa0265a11a"
+    },
+    {
+      "path": "source/portal.css",
+      "bytes": 19071,
+      "sha256": "f246f56a4a1931b48127c7e42824259b46c8ac57169496d6554d4cfee99ee7b4"
+    },
+    {
+      "path": "spec.md",
+      "bytes": 2378,
+      "sha256": "4313c559829002af591fd3b447a2f7bbce82525388c7e420c817c3df4eac0812"
+    },
+    {
+      "path": "verification/contrast-final.json",
+      "bytes": 1685,
+      "sha256": "2b4b5898529667b896a581ceae9eb2f25a5ab71e1f94a0633ba47a4d160c3cc8"
+    },
+    {
+      "path": "verification/contrast-round-1.json",
+      "bytes": 18761,
+      "sha256": "fafe4a71f258104422b4c3cb2b915bbed24254d0d6e97b0fc290f07e34e4fb63"
+    },
+    {
+      "path": "verification/contrast-round-2.json",
+      "bytes": 1685,
+      "sha256": "2b4b5898529667b896a581ceae9eb2f25a5ab71e1f94a0633ba47a4d160c3cc8"
+    },
+    {
+      "path": "verification/drawer-resize-before-fix.json",
+      "bytes": 560,
+      "sha256": "e23d2a6cddabd8ddaea2659cd299fe2e08dba6f3b713750cfb9ae51941067df5"
+    },
+    {
+      "path": "verification/drawer-source-delta.json",
+      "bytes": 566,
+      "sha256": "df2df57cca8b3a130c086fba036a5c23c378840d6ab7baa58a79c45d76c6c373"
+    },
+    {
+      "path": "verification/layout-detect-after.json",
+      "bytes": 4458,
+      "sha256": "02090bc2b80c6e03f17a5be11c5b155ffb67316ddcf91aec71036de8714b25c3"
+    },
+    {
+      "path": "verification/layout-detect-before.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "verification/layout-resolution.md",
+      "bytes": 1759,
+      "sha256": "b36d39a91b242bea3ab923e927732a339e99cc65e76bf2590131e131bcb69491"
+    },
+    {
+      "path": "verification/README.md",
+      "bytes": 1551,
+      "sha256": "38c32c8a3a617572614584556aca8e6d5d08c7aea7f6778c69ec68f55ce4a848"
+    },
+    {
+      "path": "verification/render-round-1-before-responsive-fix.json",
+      "bytes": 37383,
+      "sha256": "5b86e7b143b1f097c68d2892815cf7eac78ba4bea21b169a6f0623912aa4eec5"
+    },
+    {
+      "path": "verification/render-round-1.json",
+      "bytes": 37383,
+      "sha256": "5b86e7b143b1f097c68d2892815cf7eac78ba4bea21b169a6f0623912aa4eec5"
+    },
+    {
+      "path": "verification/render-round-2-before-pseudo-fix.json",
+      "bytes": 6118,
+      "sha256": "e094da326c547617d86c0e3f89ee24d3d8ed1ae9d74f2e803bb502f65ac7882e"
+    },
+    {
+      "path": "verification/render-round-2.json",
+      "bytes": 6118,
+      "sha256": "e094da326c547617d86c0e3f89ee24d3d8ed1ae9d74f2e803bb502f65ac7882e"
+    },
+    {
+      "path": "verification/render-round-3.json",
+      "bytes": 6114,
+      "sha256": "2c5ccfcf7514986ade324e40e9eb78a59f5da43aa0eb1d49a134f0c57c026025"
+    },
+    {
+      "path": "verification/render-round-4.json",
+      "bytes": 3540,
+      "sha256": "d2b0ce0d48523297d9138d1dc1477a16020ce0a09b18e8cde6111d8853f2044e"
+    },
+    {
+      "path": "verification/render-summary.json",
+      "bytes": 26010,
+      "sha256": "9207802a2f93183639bc3a5cdb751d6914a287b27eb7176d50eea02d40f3aebd"
+    },
+    {
+      "path": "verification/scripts/apple-v3-contrast.cjs",
+      "bytes": 2848,
+      "sha256": "b27a3bd0e71871128f3be85703de4d40866fe3015f68f019caf552950b98605d"
+    },
+    {
+      "path": "verification/scripts/apple-v3-deliver.cjs",
+      "bytes": 5361,
+      "sha256": "e71cbad9eac1e887e2ffadc08b2ef32ab53c36ec0f3a2c878e72da340e41e7ff"
+    },
+    {
+      "path": "verification/scripts/apple-v3-drawer-final.cjs",
+      "bytes": 5168,
+      "sha256": "9d6dd1d855c16ef178fabed986315ef4ba9113b35fac050c82a5319506392941"
+    },
+    {
+      "path": "verification/scripts/apple-v3-qa.cjs",
+      "bytes": 18298,
+      "sha256": "80e1c9c5bceecbb488bf8a9f34686be081506dceb72749b087262f153e1addae"
+    },
+    {
+      "path": "verification/scripts/apple-v3-responsive-recheck-final.cjs",
+      "bytes": 5439,
+      "sha256": "ce47a717610c7559e206e2be7ab4622e8fc99d20778963b3fce117b7d669bf24"
+    },
+    {
+      "path": "verification/scripts/apple-v3-responsive-recheck.cjs",
+      "bytes": 5437,
+      "sha256": "9e272b50211e1665b42efb5fa028409ab48cd93a8be3f4a95e2e76bee845afb4"
+    },
+    {
+      "path": "verification/summary.json",
+      "bytes": 2116,
+      "sha256": "b9df9e815c42dbcbd1cc8df9cfe0fc6d4ca1073350430c605c28c6c56558203b"
+    },
+    {
+      "path": "verification/tablet-overflow-after-fix.json",
+      "bytes": 6237,
+      "sha256": "1bd81bb9209d697e3af545860d7b8b4b6d97b1d210d38da002d6ca4a6c26cb15"
+    },
+    {
+      "path": "verification/tablet-overflow-before-fix.json",
+      "bytes": 24288,
+      "sha256": "c902ba31888dae82bc6dc384ab0c35fbbf2f2cfcf3613f94b9444e427d658016"
+    },
+    {
+      "path": "verification/tablet-pseudo-isolation.json",
+      "bytes": 220,
+      "sha256": "e2d4063a006d4e4f5a31ae60556ad9813e2dba55abcf662446292e3986026c5b"
+    }
+  ],
+  "local_markdown_links": "passed",
+  "previous_three_html": "unchanged",
+  "m35_candidate_manifest": "unchanged"
+}

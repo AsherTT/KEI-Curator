@@ -1,0 +1,15 @@
+{
+  "repository": "shadcn-ui/ui",
+  "stars": 128106,
+  "pushed_at": "2026-11-13T10:58:16Z",
+  "updated_at": "2026-11-13T18:09:11Z",
+  "archived": false,
+  "disabled": false,
+  "license": "MIT",
+  "branch": "main",
+  "url": "https://github.com/shadcn-ui/ui",
+  "default_commit_sha": "e62c9435fff729a175f38983dee73b2cb4f6a069",
+  "default_commit_date": "2026-11-13T10:57:41Z",
+  "default_commit_url": "https://github.com/shadcn-ui/ui/commit/e62c9435fff729a175f38983dee73b2cb4f6a069",
+  "default_commit_message": "chore(deps): bump the deps group (#12691)"
+}

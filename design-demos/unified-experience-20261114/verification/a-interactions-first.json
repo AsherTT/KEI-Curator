@@ -1,0 +1,18 @@
+{
+  "scope": "A 独立设计原型开发交互自检；不等于 GLM/DS 独立业务验收",
+  "target": "http://127.0.0.1:8896/dir-a.html",
+  "provenance": "从最终记录 previousRuns[0] 提取首轮失败信息；不是原始JSON逐字节副本",
+  "run": {
+    "startedAt": "2026-11-13T18:36:04.134Z",
+    "completedAt": "2026-11-13T18:36:04.905Z",
+    "status": "failed",
+    "checks": [
+      {
+        "name": "直接进入 #home 显示导航、示例标识且页面位于顶部",
+        "status": "failed",
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n112 !== 0\n\n    at E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:60:14\n    at async check (E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:43:23)\n    at async main (E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:51:5)"
+      }
+    ],
+    "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n112 !== 0\n\n    at E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:60:14\n    at async check (E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:43:23)\n    at async main (E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:51:5)"
+  }
+}

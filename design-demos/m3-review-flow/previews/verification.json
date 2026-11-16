@@ -1,0 +1,131 @@
+{
+  "role": "GPT 原型可用性自检，非独立验收",
+  "mode": "file://，无业务 API / DB",
+  "checks": [
+    {
+      "label": "初始加工记录3条",
+      "passed": true
+    },
+    {
+      "label": "桌面无页面横向溢出",
+      "passed": true
+    },
+    {
+      "label": "未核对前发布不可用",
+      "passed": true
+    },
+    {
+      "label": "表格来源定位可见",
+      "passed": true
+    },
+    {
+      "label": "当前Docling处理器与规则",
+      "passed": true
+    },
+    {
+      "label": "真实4产物名称对齐",
+      "passed": true
+    },
+    {
+      "label": "空核对范围被拒绝",
+      "passed": true
+    },
+    {
+      "label": "部分范围不拼接批准",
+      "passed": true
+    },
+    {
+      "label": "驳回仍阻断发布",
+      "passed": true
+    },
+    {
+      "label": "未发布时可追加完整新决定",
+      "passed": true
+    },
+    {
+      "label": "发布只绑定最新一次批准",
+      "passed": true
+    },
+    {
+      "label": "固定清单确认必填",
+      "passed": true
+    },
+    {
+      "label": "派生包可模拟获取而原件仍阻断",
+      "passed": true
+    },
+    {
+      "label": "发布后核对依据冻结",
+      "passed": true
+    },
+    {
+      "label": "撤回原因必填",
+      "passed": true
+    },
+    {
+      "label": "撤回永久关闭此发布获取",
+      "passed": true
+    },
+    {
+      "label": "撤回原因与原发布仍可读",
+      "passed": true
+    },
+    {
+      "label": "硬失败标注不可发布",
+      "passed": true
+    },
+    {
+      "label": "人工通过不能解除硬失败",
+      "passed": true
+    },
+    {
+      "label": "对话框Escape可关闭",
+      "passed": true
+    },
+    {
+      "label": "失败新处理无派生产物",
+      "passed": true
+    },
+    {
+      "label": "坏新版保留旧v2发布可取",
+      "passed": true
+    },
+    {
+      "label": "手机无页面横向溢出",
+      "passed": true
+    },
+    {
+      "label": "手机导航含原七模块位置",
+      "passed": true
+    },
+    {
+      "label": "详情页签键盘方向键切换",
+      "passed": true
+    },
+    {
+      "label": "重置回初始3条记录",
+      "passed": true
+    },
+    {
+      "label": "无页面脚本或控制台错误",
+      "passed": true
+    },
+    {
+      "label": "未请求任何HTTP或业务API",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "httpRequests": [],
+  "screenshots": [
+    "00-records.png",
+    "01-pdf-review.png",
+    "04-publish-manifest.png",
+    "05-withdrawn.png",
+    "02-hard-failure.png",
+    "03-old-release.png",
+    "06-mobile.png"
+  ],
+  "browser": "157.0.4341.42",
+  "status": "passed"
+}

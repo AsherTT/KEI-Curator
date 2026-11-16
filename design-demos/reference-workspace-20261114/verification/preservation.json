@@ -1,0 +1,16 @@
+{
+  "oldPrototypeRawSha256": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d",
+  "sidebarMarkupUnchanged": true,
+  "homeMarkupUnchanged": true,
+  "oldStylesAndScriptsInheritedUnmodified": true,
+  "productionFilesUnchangedAgainstFrozenManifest": 151,
+  "frozenManifestSha256": "b998e2328c0f69d99676497ab2201e3f724156532c29802e65d34842c1efa86f",
+  "sourceFiles": {
+    "index.html": "21fb9f2ae7625600d72ca926915ae66458756c933bcf613cf0349aa5d593ed2c",
+    "workspace.html": "7a6c921513a0fcc38f1daa01302e525bc9d122ba2b7e1bed864bae29c9a313fe",
+    "workspace.css": "8817e3300faa1bfab4d5ef546728270c4967d1593bfeef18afcdd0f440ecb969",
+    "workspace.js": "09cdcb9eef24aa05671e126c0f378f65c3e40ed6dc9d67f8026ec14a9452371f",
+    "quality.css": "c4249b49fbac01a07150488cea2d441b94f9b6ded7777a1f295d77cba53c7d7c",
+    "quality.js": "7cf9d195052df334b76a5ea3dbac4de7c52ad85e680089863a8432794468a1d3"
+  }
+}

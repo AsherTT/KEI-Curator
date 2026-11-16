@@ -1,0 +1,26 @@
+{
+  "role": "GPT/Codex independent-design-prototype developer self-check; not GLM/Deepseek or business acceptance",
+  "client_date": "2026-11-14",
+  "target": "http://127.0.0.1:8896/dir-b.html",
+  "source_sha256": "bf78f0ce00a56c87f0ff0dc6ac936f70e70c0ec4b901cc685165d422b574daa8",
+  "checks": [
+    {
+      "name": "首页进入 Portal、原型标识与返回首页",
+      "status": "failed",
+      "elapsed_ms": 140,
+      "error": "locator.click: Error: strict mode violation: locator('[data-page=\"home\"]').getByRole('link', { name: '进入 Portal', exact: true }) resolved to 2 elements:\n    1) <a href=\"#portal\" class=\"button primary\">进入 Portal</a> aka getByRole('link', { name: '进入 Portal' }).first()\n    2) <a href=\"#portal\">进入 Portal</a> aka getByRole('link', { name: '进入 Portal' }).nth(1)\n\nCall log:\n\u001b[2m  - waiting for locator('[data-page=\"home\"]').getByRole('link', { name: '进入 Portal', exact: true })\u001b[22m\n\n    at E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:90:102\n    at async check (E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:37:22)\n    at async E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:87:5"
+    }
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "business_api_requests": [],
+  "non_read_requests": [],
+  "console_errors": [],
+  "status": "failed",
+  "browser": "158.0.8127.18",
+  "error": "locator.click: Error: strict mode violation: locator('[data-page=\"home\"]').getByRole('link', { name: '进入 Portal', exact: true }) resolved to 2 elements:\n    1) <a href=\"#portal\" class=\"button primary\">进入 Portal</a> aka getByRole('link', { name: '进入 Portal' }).first()\n    2) <a href=\"#portal\">进入 Portal</a> aka getByRole('link', { name: '进入 Portal' }).nth(1)\n\nCall log:\n\u001b[2m  - waiting for locator('[data-page=\"home\"]').getByRole('link', { name: '进入 Portal', exact: true })\u001b[22m\n\n    at E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:90:102\n    at async check (E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:37:22)\n    at async E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:87:5",
+  "summary": {
+    "passed": 0,
+    "failed": 1
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "role": "GPT/Codex independent-design-prototype developer self-check; not GLM/Deepseek or business acceptance",
+  "client_date": "2026-11-14",
+  "target": "http://127.0.0.1:8896/dir-b.html",
+  "source_sha256": "bf78f0ce00a56c87f0ff0dc6ac936f70e70c0ec4b901cc685165d422b574daa8",
+  "checks": [
+    {
+      "name": "首页进入 Portal、原型标识与返回首页",
+      "status": "passed",
+      "elapsed_ms": 294,
+      "evidence": {
+        "home_returned": true,
+        "chart": {
+          "version": "6.1.0",
+          "width": 994,
+          "height": 248,
+          "x": [
+            "周一",
+            "周二",
+            "周三",
+            "周四",
+            "周五",
+            "周六",
+            "周日"
+          ],
+          "axis_font_sizes": [
+            12,
+            12
+          ],
+          "animation": true,
+          "series": [
+            {
+              "name": "加工完成",
+              "type": "line",
+              "data": [
+                6,
+                9,
+                8,
+                14,
+                11,
+                16,
+                12
+              ]
+            },
+            {
+              "name": "已发布",
+              "type": "line",
+              "data": [
+                4,
+                6,
+                5,
+                10,
+                8,
+                12,
+                9
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "资产搜索命中、空态、清除恢复与类型筛选",
+      "status": "failed",
+      "elapsed_ms": 30139,
+      "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('资料类型', { exact: true })\u001b[22m\n\n    at E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:116:54\n    at async check (E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:37:22)\n    at async E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:103:5"
+    }
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "business_api_requests": [],
+  "non_read_requests": [],
+  "console_errors": [],
+  "status": "failed",
+  "browser": "158.0.8127.18",
+  "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('资料类型', { exact: true })\u001b[22m\n\n    at E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:116:54\n    at async check (E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:37:22)\n    at async E:\\Codex存储\\KEICurator\\.tmp\\redesign-b-interactions.cjs:103:5",
+  "summary": {
+    "passed": 1,
+    "failed": 1
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "role": "GPT/Codex prototype mechanical finding assessment; not independent code review",
+  "source": "impeccable-detect.json",
+  "source_exit_code": 2,
+  "raw_findings": 19,
+  "result": "Findings assessed separately; do not claim detector passed.",
+  "decisions": [
+    {
+      "kind": "accepted",
+      "finding": "Four A low-contrast samples including the search placeholder",
+      "action": "Darkened only corresponding own CSS text colors, preserving layout and vendor. Root reran A 11 interaction groups and the final render/opaque contrast checks."
+    },
+    {
+      "kind": "accepted",
+      "finding": "C planned-link hover text on pale lavender",
+      "action": "Darkened text from #756284 to #604c73. Root reran C 14 interaction groups and final render/opaque contrast checks."
+    },
+    {
+      "kind": "not adopted",
+      "finding": "C primary button white hover text on #f8f5fc",
+      "reason": "The button retains its explicit dark purple linear-gradient background in .btn.primary:hover. The detector sampled the underlying background-color without the painted gradient. White-text contrast remains subject to the actual gradient, not that light color alone. Do not label all translucent or gradient cases verified."
+    },
+    {
+      "kind": "not adopted",
+      "finding": "A asset-table wrapper has no top/bottom inset",
+      "reason": "The table container intentionally ends at its boundary; its header and row text have their own insets. Actual rendered text is not flush to the edge."
+    },
+    {
+      "kind": "design choice",
+      "finding": "Repeated thin rim/elevation, glow, font and icon-tile advisories",
+      "reason": "The user explicitly requested Apple-like material and related controls. Rims on controls, restrained active flow nodes and depth around illustrative source slices are part of the proposed systems. Generic aesthetic warnings do not override this brief or determine the user's preference; the actual screenshots and cross-surface task clarity remain the comparison."
+    },
+    {
+      "kind": "known prototype limitation",
+      "finding": "C illustrative document title uses h3 after the page h1",
+      "reason": "The illustrated source card carries a document title; complete heading and screen-reader conformance was not asserted. A chosen production implementation must normalize its semantic hierarchy."
+    }
+  ],
+  "limitations": [
+    "A setup-context result incorrectly claimed no incumbent visual implementation; actual source and screenshots were used.",
+    "No hooks installed or repaired as a side effect; no skill upgraded.",
+    "Visual and contrast checks do not establish complete accessibility compliance."
+  ]
+}

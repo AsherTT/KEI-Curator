@@ -1,0 +1,30 @@
+[
+  {
+    "repository": "ibelick/ui-skills",
+    "html_url": "https://github.com/ibelick/ui-skills",
+    "stars": 11031,
+    "forks": 527,
+    "archived": false,
+    "disabled": false,
+    "pushed_at": "2026-11-12T11:38:57Z",
+    "default_branch": "main",
+    "license": "MIT",
+    "latest_sha": "ba966a3aaa4080ab1836d350f3131584e2d4243a",
+    "latest_commit_date": "2026-11-12T11:38:57Z",
+    "latest_message": "Update sponsor page audience figures. (#124)"
+  },
+  {
+    "repository": "Leonxlnx/taste-skill",
+    "html_url": "https://github.com/Leonxlnx/taste-skill",
+    "stars": 114878,
+    "forks": 7711,
+    "archived": false,
+    "disabled": false,
+    "pushed_at": "2026-11-08T21:51:50Z",
+    "default_branch": "main",
+    "license": "MIT",
+    "latest_sha": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
+    "latest_commit_date": "2026-11-07T12:33:21Z",
+    "latest_message": "Merge pull request #196 from Leonxlnx/v2.5.1"
+  }
+]

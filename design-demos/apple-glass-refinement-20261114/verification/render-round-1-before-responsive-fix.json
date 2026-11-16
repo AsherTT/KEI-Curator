@@ -1,0 +1,1682 @@
+{
+  "role": "GPT 原型开发自检，非 GLM / Deepseek 独立验收",
+  "startedAt": "2026-11-13T22:29:02.945Z",
+  "url": "http://127.0.0.1:8898/",
+  "matrix": [
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "home",
+      "view": "home",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "portal",
+      "view": "portal",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": {
+        "svg": true,
+        "canvasCount": 0,
+        "series": [
+          {
+            "name": "加工完成（份）",
+            "type": "line",
+            "data": [
+              6,
+              9,
+              8,
+              14,
+              11,
+              16,
+              12
+            ]
+          },
+          {
+            "name": "已发布（份）",
+            "type": "line",
+            "data": [
+              4,
+              6,
+              5,
+              10,
+              8,
+              12,
+              9
+            ]
+          }
+        ],
+        "colors": [
+          "#0c4e97",
+          "#657e99"
+        ],
+        "expectedColors": [
+          "#0c4e97",
+          "#657e99"
+        ],
+        "svgStrokes": [
+          "rgb(232, 236, 240)",
+          "none",
+          "rgb(12, 78, 151)",
+          "rgb(101, 126, 153)",
+          "rgb(255, 255, 255)"
+        ],
+        "svgHasBothPaletteStrokes": true
+      },
+      "pass": true
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "assets",
+      "view": "assets",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "quality",
+      "view": "quality",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "home",
+      "view": "home",
+      "width": 768,
+      "scrollWidth": 778,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "class": "ph-slice ph-slice-detection",
+          "right": 771
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "class": "",
+          "right": 815
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-area",
+          "right": 802
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-line",
+          "right": 802
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-second",
+          "right": 802
+        }
+      ],
+      "chart": null,
+      "pass": false
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "portal",
+      "view": "portal",
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": [],
+      "chart": {
+        "svg": true,
+        "canvasCount": 0,
+        "series": [
+          {
+            "name": "加工完成（份）",
+            "type": "line",
+            "data": [
+              6,
+              9,
+              8,
+              14,
+              11,
+              16,
+              12
+            ]
+          },
+          {
+            "name": "已发布（份）",
+            "type": "line",
+            "data": [
+              4,
+              6,
+              5,
+              10,
+              8,
+              12,
+              9
+            ]
+          }
+        ],
+        "colors": [
+          "#0c4e97",
+          "#657e99"
+        ],
+        "expectedColors": [
+          "#0c4e97",
+          "#657e99"
+        ],
+        "svgStrokes": [
+          "rgb(232, 236, 240)",
+          "none",
+          "rgb(12, 78, 151)",
+          "rgb(101, 126, 153)",
+          "rgb(255, 255, 255)"
+        ],
+        "svgHasBothPaletteStrokes": true
+      },
+      "pass": true
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "assets",
+      "view": "assets",
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "quality",
+      "view": "quality",
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "home",
+      "view": "home",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "class": "ph-slice ph-slice-detection",
+          "right": 425
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-slice-bar",
+          "right": 423
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-slice-body",
+          "right": 416
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-scene-picture",
+          "right": 407
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "class": "",
+          "right": 407
+        },
+        {
+          "tag": "use",
+          "id": "",
+          "class": "",
+          "right": 407
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-image-caption",
+          "right": 393
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "class": "",
+          "right": 441
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-area",
+          "right": 436
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-line",
+          "right": 436
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-second",
+          "right": 436
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "right": 492
+        }
+      ],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "portal",
+      "view": "portal",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [],
+      "chart": {
+        "svg": true,
+        "canvasCount": 0,
+        "series": [
+          {
+            "name": "加工完成（份）",
+            "type": "line",
+            "data": [
+              6,
+              9,
+              8,
+              14,
+              11,
+              16,
+              12
+            ]
+          },
+          {
+            "name": "已发布（份）",
+            "type": "line",
+            "data": [
+              4,
+              6,
+              5,
+              10,
+              8,
+              12,
+              9
+            ]
+          }
+        ],
+        "colors": [
+          "#0c4e97",
+          "#657e99"
+        ],
+        "expectedColors": [
+          "#0c4e97",
+          "#657e99"
+        ],
+        "svgStrokes": [
+          "rgb(232, 236, 240)",
+          "none",
+          "rgb(12, 78, 151)",
+          "rgb(101, 126, 153)",
+          "rgb(255, 255, 255)"
+        ],
+        "svgHasBothPaletteStrokes": true
+      },
+      "pass": true
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "assets",
+      "view": "assets",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "quality",
+      "view": "quality",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "home",
+      "view": "home",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "portal",
+      "view": "portal",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": {
+        "svg": true,
+        "canvasCount": 0,
+        "series": [
+          {
+            "name": "加工完成（份）",
+            "type": "line",
+            "data": [
+              6,
+              9,
+              8,
+              14,
+              11,
+              16,
+              12
+            ]
+          },
+          {
+            "name": "已发布（份）",
+            "type": "line",
+            "data": [
+              4,
+              6,
+              5,
+              10,
+              8,
+              12,
+              9
+            ]
+          }
+        ],
+        "colors": [
+          "#075e59",
+          "#5e887c"
+        ],
+        "expectedColors": [
+          "#075e59",
+          "#5e887c"
+        ],
+        "svgStrokes": [
+          "rgb(232, 236, 240)",
+          "none",
+          "rgb(7, 94, 89)",
+          "rgb(94, 136, 124)",
+          "rgb(255, 255, 255)"
+        ],
+        "svgHasBothPaletteStrokes": true
+      },
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "assets",
+      "view": "assets",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "quality",
+      "view": "quality",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "home",
+      "view": "home",
+      "width": 768,
+      "scrollWidth": 778,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "class": "ph-slice ph-slice-detection",
+          "right": 771
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "class": "",
+          "right": 815
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-area",
+          "right": 802
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-line",
+          "right": 802
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-second",
+          "right": 802
+        }
+      ],
+      "chart": null,
+      "pass": false
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "portal",
+      "view": "portal",
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": [],
+      "chart": {
+        "svg": true,
+        "canvasCount": 0,
+        "series": [
+          {
+            "name": "加工完成（份）",
+            "type": "line",
+            "data": [
+              6,
+              9,
+              8,
+              14,
+              11,
+              16,
+              12
+            ]
+          },
+          {
+            "name": "已发布（份）",
+            "type": "line",
+            "data": [
+              4,
+              6,
+              5,
+              10,
+              8,
+              12,
+              9
+            ]
+          }
+        ],
+        "colors": [
+          "#075e59",
+          "#5e887c"
+        ],
+        "expectedColors": [
+          "#075e59",
+          "#5e887c"
+        ],
+        "svgStrokes": [
+          "rgb(232, 236, 240)",
+          "none",
+          "rgb(7, 94, 89)",
+          "rgb(94, 136, 124)",
+          "rgb(255, 255, 255)"
+        ],
+        "svgHasBothPaletteStrokes": true
+      },
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "assets",
+      "view": "assets",
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "quality",
+      "view": "quality",
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "home",
+      "view": "home",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "class": "ph-slice ph-slice-detection",
+          "right": 425
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-slice-bar",
+          "right": 423
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-slice-body",
+          "right": 416
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-scene-picture",
+          "right": 407
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "class": "",
+          "right": 407
+        },
+        {
+          "tag": "use",
+          "id": "",
+          "class": "",
+          "right": 407
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-image-caption",
+          "right": 393
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "class": "",
+          "right": 441
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-area",
+          "right": 436
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-line",
+          "right": 436
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-second",
+          "right": 436
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "right": 492
+        }
+      ],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "portal",
+      "view": "portal",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [],
+      "chart": {
+        "svg": true,
+        "canvasCount": 0,
+        "series": [
+          {
+            "name": "加工完成（份）",
+            "type": "line",
+            "data": [
+              6,
+              9,
+              8,
+              14,
+              11,
+              16,
+              12
+            ]
+          },
+          {
+            "name": "已发布（份）",
+            "type": "line",
+            "data": [
+              4,
+              6,
+              5,
+              10,
+              8,
+              12,
+              9
+            ]
+          }
+        ],
+        "colors": [
+          "#075e59",
+          "#5e887c"
+        ],
+        "expectedColors": [
+          "#075e59",
+          "#5e887c"
+        ],
+        "svgStrokes": [
+          "rgb(232, 236, 240)",
+          "none",
+          "rgb(7, 94, 89)",
+          "rgb(94, 136, 124)",
+          "rgb(255, 255, 255)"
+        ],
+        "svgHasBothPaletteStrokes": true
+      },
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "assets",
+      "view": "assets",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "quality",
+      "view": "quality",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "home",
+      "view": "home",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "portal",
+      "view": "portal",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": {
+        "svg": true,
+        "canvasCount": 0,
+        "series": [
+          {
+            "name": "加工完成（份）",
+            "type": "line",
+            "data": [
+              6,
+              9,
+              8,
+              14,
+              11,
+              16,
+              12
+            ]
+          },
+          {
+            "name": "已发布（份）",
+            "type": "line",
+            "data": [
+              4,
+              6,
+              5,
+              10,
+              8,
+              12,
+              9
+            ]
+          }
+        ],
+        "colors": [
+          "#2b384a",
+          "#748292"
+        ],
+        "expectedColors": [
+          "#2b384a",
+          "#748292"
+        ],
+        "svgStrokes": [
+          "rgb(232, 236, 240)",
+          "none",
+          "rgb(43, 56, 74)",
+          "rgb(116, 130, 146)",
+          "rgb(255, 255, 255)"
+        ],
+        "svgHasBothPaletteStrokes": true
+      },
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "assets",
+      "view": "assets",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "quality",
+      "view": "quality",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "home",
+      "view": "home",
+      "width": 768,
+      "scrollWidth": 778,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "class": "ph-slice ph-slice-detection",
+          "right": 771
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "class": "",
+          "right": 815
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-area",
+          "right": 802
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-line",
+          "right": 802
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-second",
+          "right": 802
+        }
+      ],
+      "chart": null,
+      "pass": false
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "portal",
+      "view": "portal",
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": [],
+      "chart": {
+        "svg": true,
+        "canvasCount": 0,
+        "series": [
+          {
+            "name": "加工完成（份）",
+            "type": "line",
+            "data": [
+              6,
+              9,
+              8,
+              14,
+              11,
+              16,
+              12
+            ]
+          },
+          {
+            "name": "已发布（份）",
+            "type": "line",
+            "data": [
+              4,
+              6,
+              5,
+              10,
+              8,
+              12,
+              9
+            ]
+          }
+        ],
+        "colors": [
+          "#2b384a",
+          "#748292"
+        ],
+        "expectedColors": [
+          "#2b384a",
+          "#748292"
+        ],
+        "svgStrokes": [
+          "rgb(232, 236, 240)",
+          "none",
+          "rgb(43, 56, 74)",
+          "rgb(116, 130, 146)",
+          "rgb(255, 255, 255)"
+        ],
+        "svgHasBothPaletteStrokes": true
+      },
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "assets",
+      "view": "assets",
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "quality",
+      "view": "quality",
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "home",
+      "view": "home",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "class": "ph-slice ph-slice-detection",
+          "right": 425
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-slice-bar",
+          "right": 423
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-slice-body",
+          "right": 416
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-scene-picture",
+          "right": 407
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "class": "",
+          "right": 407
+        },
+        {
+          "tag": "use",
+          "id": "",
+          "class": "",
+          "right": 407
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "ph-image-caption",
+          "right": 393
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "class": "",
+          "right": 441
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-area",
+          "right": 436
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-line",
+          "right": 436
+        },
+        {
+          "tag": "path",
+          "id": "",
+          "class": "ph-chart-second",
+          "right": 436
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "class": "",
+          "right": 492
+        }
+      ],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "portal",
+      "view": "portal",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [],
+      "chart": {
+        "svg": true,
+        "canvasCount": 0,
+        "series": [
+          {
+            "name": "加工完成（份）",
+            "type": "line",
+            "data": [
+              6,
+              9,
+              8,
+              14,
+              11,
+              16,
+              12
+            ]
+          },
+          {
+            "name": "已发布（份）",
+            "type": "line",
+            "data": [
+              4,
+              6,
+              5,
+              10,
+              8,
+              12,
+              9
+            ]
+          }
+        ],
+        "colors": [
+          "#2b384a",
+          "#748292"
+        ],
+        "expectedColors": [
+          "#2b384a",
+          "#748292"
+        ],
+        "svgStrokes": [
+          "rgb(232, 236, 240)",
+          "none",
+          "rgb(43, 56, 74)",
+          "rgb(116, 130, 146)",
+          "rgb(255, 255, 255)"
+        ],
+        "svgHasBothPaletteStrokes": true
+      },
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "assets",
+      "view": "assets",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "quality",
+      "view": "quality",
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": [],
+      "chart": null,
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "navigation",
+      "pass": true,
+      "evidence": "首页→工作台→资产库→质量→首页"
+    },
+    {
+      "name": "asset search empty",
+      "pass": true,
+      "evidence": {
+        "rows": 0,
+        "empty": true
+      }
+    },
+    {
+      "name": "asset search matching",
+      "pass": true,
+      "evidence": {
+        "rows": 1
+      }
+    },
+    {
+      "name": "asset type filter",
+      "pass": true,
+      "evidence": {
+        "rows": 2,
+        "text": [
+          "ZIP场景检测集.zipCOCO · 缺失 1 张图片图片 / 标注最新加工硬失败v1 · 旧发布保留原创演示资料CC0-1.011 月 14 日02:00 · 示例",
+          "JPG场景照片.jpg图片 · 完整性未通过图片 / 标注原件隔离无可用版本原创演示资料CC0-1.011 月 14 日02:00 · 示例"
+        ]
+      }
+    },
+    {
+      "name": "detail Escape restores focus",
+      "pass": true,
+      "evidence": {
+        "open": true,
+        "focus": true
+      }
+    },
+    {
+      "name": "COCO hard failure disables review",
+      "pass": true,
+      "evidence": "硬失败 · 不可覆盖\n场景检测集.zip\n\n输入原件 → 加工尝试 02 → 结构化产物 → 固定清单\n\n输入范围\nCOCO 图片与标注\n产物与血缘\n图片清单 + 标注\nannotations.json\n\nimages[2].file_name = scene-003.jpg\n检查结果：文件不存在\n\n旧发布：v1，完整性检查已通过，可继续保留。\n缺失图片引用\n\nscene-003.jpg 不存在。必须修复输入并重新加工，本次不能发布。\n\n硬失败，不能人工放行\n\n这里只展示核对过程；不执行真实发布。"
+    },
+    {
+      "name": "review required fields reject empty",
+      "pass": true,
+      "evidence": {
+        "required": true,
+        "valid": false,
+        "missing": true
+      }
+    },
+    {
+      "name": "review rejects whitespace",
+      "pass": true,
+      "evidence": {
+        "valid": false,
+        "message": "请填写实际内容，不能只填空格"
+      }
+    },
+    {
+      "name": "review saves valid evidence",
+      "pass": true,
+      "evidence": {
+        "evidence": "已记录演示核对\n行业观察2026Q3.pdf\n\n输入原件 → 加工尝试 02 → 结构化产物 → 固定清单\n\n输入范围\n第 1–2 页\n产物与血缘\n正文 + 页表格\n行业观察 · 2026 年第三季度\n\n1. 资料范围\n本报告汇总公开信息，示例正文可追溯至第 1–2 页。\n\n2. 核对提示\n第 2 页表 1 的表头与原件对照后记录依据。\n需要人工确认的范围\n\n第 2 页表 1：检查表头及单元格对应关系。\n\n演示核对已记录\n\n这里只展示核对过程；不执行真实发布。",
+        "toast": "演示核对已记录；刷新页面后重置。"
+      }
+    },
+    {
+      "name": "Portal single toolbar and first-screen table density",
+      "pass": true,
+      "evidence": {
+        "oldTableHeadTop": 958,
+        "globalTopbarVisible": false,
+        "workspaceHeaderCount": 1,
+        "tableHead": {
+          "top": 635.484375,
+          "bottom": 675.171875,
+          "height": 39.6875
+        },
+        "fullRows": 5,
+        "stats": [
+          {
+            "top": 123,
+            "bottom": 219,
+            "height": 96,
+            "minHeight": "96px"
+          },
+          {
+            "top": 123,
+            "bottom": 219,
+            "height": 96,
+            "minHeight": "96px"
+          },
+          {
+            "top": 123,
+            "bottom": 219,
+            "height": 96,
+            "minHeight": "96px"
+          },
+          {
+            "top": 123,
+            "bottom": 219,
+            "height": 96,
+            "minHeight": "96px"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Portal settings palette and effects",
+      "pass": true,
+      "evidence": {
+        "palettes": 3,
+        "effects": 2
+      }
+    },
+    {
+      "name": "workspace search opens assets and focuses search",
+      "pass": true,
+      "evidence": {
+        "view": "assets",
+        "active": "asset-search"
+      }
+    },
+    {
+      "name": "mobile drawer focus trap and Escape return",
+      "pass": true,
+      "evidence": {
+        "open": {
+          "visible": true,
+          "expanded": "true",
+          "modal": "true",
+          "focusInside": true
+        },
+        "wraps": true,
+        "wrapsBack": true,
+        "closed": {
+          "hidden": true,
+          "focus": "sidebar-toggle",
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "name": "appearance mobile motion and transparency",
+      "pass": true,
+      "evidence": {
+        "noMotion": true,
+        "noTransparency": true,
+        "controls": [
+          {
+            "effect": "motion",
+            "pressed": "true"
+          },
+          {
+            "effect": "transparency",
+            "pressed": "true"
+          }
+        ],
+        "homeNatural": true
+      }
+    },
+    {
+      "name": "home scroll forward 0→1→2 and backward 2→1→0",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "start": 1944.1875,
+          "travel": 1925,
+          "seqHeight": 2550,
+          "stageHeight": 625
+        },
+        "states": [
+          {
+            "expected": 0,
+            "scrollY": 2233,
+            "step": "0",
+            "stageTop": 92,
+            "visibleScenes": [
+              "0"
+            ]
+          },
+          {
+            "expected": 1,
+            "scrollY": 2875,
+            "step": "1",
+            "stageTop": 92,
+            "visibleScenes": [
+              "1"
+            ]
+          },
+          {
+            "expected": 2,
+            "scrollY": 3516,
+            "step": "2",
+            "stageTop": 92,
+            "visibleScenes": [
+              "2"
+            ]
+          },
+          {
+            "expected": 1,
+            "scrollY": 2875,
+            "step": "1",
+            "stageTop": 92,
+            "visibleScenes": [
+              "1"
+            ]
+          },
+          {
+            "expected": 0,
+            "scrollY": 2233,
+            "step": "0",
+            "stageTop": 92,
+            "visibleScenes": [
+              "0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "prefers-reduced-motion renders all three scenes in natural flow",
+      "pass": true,
+      "evidence": {
+        "natural": true,
+        "reduced": true,
+        "stagePosition": "relative",
+        "scenes": [
+          {
+            "scene": "0",
+            "hidden": false,
+            "display": "grid",
+            "position": "static",
+            "top": -115.421875,
+            "height": 490
+          },
+          {
+            "scene": "1",
+            "hidden": false,
+            "display": "grid",
+            "position": "static",
+            "top": 374.578125,
+            "height": 490
+          },
+          {
+            "scene": "2",
+            "hidden": false,
+            "display": "grid",
+            "position": "static",
+            "top": 864.578125,
+            "height": 509.171875
+          }
+        ]
+      }
+    },
+    {
+      "name": "matrix 36 combinations",
+      "pass": false,
+      "evidence": {
+        "total": 36,
+        "failures": [
+          {
+            "palette": "blue",
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "route": "home",
+            "view": "home",
+            "width": 768,
+            "scrollWidth": 778,
+            "overflow": [
+              {
+                "tag": "BUTTON",
+                "id": "",
+                "class": "ph-slice ph-slice-detection",
+                "right": 771
+              },
+              {
+                "tag": "svg",
+                "id": "",
+                "class": "",
+                "right": 815
+              },
+              {
+                "tag": "path",
+                "id": "",
+                "class": "ph-chart-area",
+                "right": 802
+              },
+              {
+                "tag": "path",
+                "id": "",
+                "class": "ph-chart-line",
+                "right": 802
+              },
+              {
+                "tag": "path",
+                "id": "",
+                "class": "ph-chart-second",
+                "right": 802
+              }
+            ],
+            "chart": null,
+            "pass": false
+          },
+          {
+            "palette": "jade",
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "route": "home",
+            "view": "home",
+            "width": 768,
+            "scrollWidth": 778,
+            "overflow": [
+              {
+                "tag": "BUTTON",
+                "id": "",
+                "class": "ph-slice ph-slice-detection",
+                "right": 771
+              },
+              {
+                "tag": "svg",
+                "id": "",
+                "class": "",
+                "right": 815
+              },
+              {
+                "tag": "path",
+                "id": "",
+                "class": "ph-chart-area",
+                "right": 802
+              },
+              {
+                "tag": "path",
+                "id": "",
+                "class": "ph-chart-line",
+                "right": 802
+              },
+              {
+                "tag": "path",
+                "id": "",
+                "class": "ph-chart-second",
+                "right": 802
+              }
+            ],
+            "chart": null,
+            "pass": false
+          },
+          {
+            "palette": "graphite",
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "route": "home",
+            "view": "home",
+            "width": 768,
+            "scrollWidth": 778,
+            "overflow": [
+              {
+                "tag": "BUTTON",
+                "id": "",
+                "class": "ph-slice ph-slice-detection",
+                "right": 771
+              },
+              {
+                "tag": "svg",
+                "id": "",
+                "class": "",
+                "right": 815
+              },
+              {
+                "tag": "path",
+                "id": "",
+                "class": "ph-chart-area",
+                "right": 802
+              },
+              {
+                "tag": "path",
+                "id": "",
+                "class": "ph-chart-line",
+                "right": 802
+              },
+              {
+                "tag": "path",
+                "id": "",
+                "class": "ph-chart-second",
+                "right": 802
+              }
+            ],
+            "chart": null,
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "no JS errors",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "no external requests",
+      "pass": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshots": [
+    "design-demos/apple-glass-refinement-20261114/previews/qa-blue-desktop-home.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-blue-desktop-home-full.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-blue-desktop-portal.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-blue-desktop-portal-full.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-blue-mobile-home.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-blue-mobile-portal.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-jade-desktop-home.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-jade-desktop-portal.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-graphite-desktop-home.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-graphite-desktop-portal.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-home-scroll-stage-0.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-home-scroll-stage-1.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-home-scroll-stage-2.png",
+    "design-demos/apple-glass-refinement-20261114/previews/qa-home-reduced-full.png"
+  ],
+  "sourceSha256Start": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1",
+  "sourceSha256End": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1",
+  "finishedAt": "2026-11-13T22:29:20.798Z",
+  "pass": false
+}

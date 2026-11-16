@@ -1,0 +1,64 @@
+{
+  "role": "GPT原型排序增量自检，非独立验收",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "startedAt": "2026-11-14T04:51:00.589Z",
+  "sourceHashes": {
+    "index.html": "21fb9f2ae7625600d72ca926915ae66458756c933bcf613cf0349aa5d593ed2c",
+    "workspace.js": "09cdcb9eef24aa05671e126c0f378f65c3e40ed6dc9d67f8026ec14a9452371f",
+    "workspace.css": "8817e3300faa1bfab4d5ef546728270c4967d1593bfeef18afcdd0f440ecb969"
+  },
+  "checks": [
+    {
+      "name": "名称与最近登记可双向切换，最新02:05在先",
+      "pass": true,
+      "evidence": {
+        "recent": [
+          "jpg",
+          "csv",
+          "md",
+          "coco",
+          "xlsx",
+          "pdf"
+        ],
+        "nameIds": [
+          "coco",
+          "jpg",
+          "xlsx",
+          "csv",
+          "pdf",
+          "md"
+        ],
+        "names": [
+          "场景检测集.zip",
+          "场景照片.jpg",
+          "经营指标.xlsx",
+          "来源清单.csv",
+          "行业观察2026Q3.pdf",
+          "政策摘要.md"
+        ],
+        "recentAfter": [
+          "jpg",
+          "csv",
+          "md",
+          "coco",
+          "xlsx",
+          "pdf"
+        ]
+      }
+    },
+    {
+      "name": "总览最近资料按最新到较早显示",
+      "pass": true,
+      "evidence": [
+        "jpg",
+        "csv",
+        "md"
+      ]
+    }
+  ],
+  "scope": "只复验名称↔最近登记切换及总览最近资料顺序；不冒称46项已在此JS版本全量重跑",
+  "finishedAt": "2026-11-14T04:51:00.963Z"
+}

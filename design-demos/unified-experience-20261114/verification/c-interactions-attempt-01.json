@@ -1,0 +1,91 @@
+{
+  "role": "GPT/Codex same-model prototype self-check, not independent acceptance",
+  "target": "http://127.0.0.1:8896/dir-c.html",
+  "started_at": "2026-11-13T18:40:14.645Z",
+  "status": "failed",
+  "assumptions": [
+    "All counts and records are fixed synthetic examples.",
+    "Automated decisions use known example truth; they do not constitute real human semantic review."
+  ],
+  "checks": [
+    {
+      "name": "static syntax, fixed PDF range, full product name and preserved vendor",
+      "status": "passed",
+      "elapsed_ms": 28,
+      "detail": {
+        "scripts": 2,
+        "vendor_sha256": "5ce58832205606209672aa5bb374d6599ef2fa610b1f82271865260dd35fe5ea",
+        "business_api_or_persistence": false
+      }
+    },
+    {
+      "name": "four views use real hash navigation and full product name",
+      "status": "passed",
+      "elapsed_ms": 274,
+      "detail": [
+        {
+          "view": "portal",
+          "hash": "#portal"
+        },
+        {
+          "view": "assets",
+          "hash": "#assets"
+        },
+        {
+          "view": "quality",
+          "hash": "#quality"
+        },
+        {
+          "view": "home",
+          "hash": "#home"
+        }
+      ]
+    },
+    {
+      "name": "768 home fits without body horizontal overflow masking",
+      "status": "passed",
+      "elapsed_ms": 22,
+      "detail": {
+        "width": 768,
+        "document": 768,
+        "body": 768,
+        "body_overflow_override": "visible",
+        "previews": [
+          {
+            "class": "orbit-ring",
+            "left": 43.506439208984375,
+            "right": 724.4936218261719
+          },
+          {
+            "class": "slice slice-doc",
+            "left": 14.524065017700195,
+            "right": 291.47590827941895
+          },
+          {
+            "class": "slice slice-table",
+            "left": 180.1550750732422,
+            "right": 587.8448944091797
+          },
+          {
+            "class": "slice slice-image",
+            "left": 482.6129455566406,
+            "right": 752.3870239257812
+          }
+        ]
+      }
+    },
+    {
+      "name": "asset search hit, empty state, recovery and type filter",
+      "status": "failed",
+      "elapsed_ms": 6600,
+      "error": "TimeoutError: locator.selectOption: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('资产类型', { exact: true })\u001b[22m\n"
+    }
+  ],
+  "pageerrors": [],
+  "console_errors": [],
+  "external_requests": [],
+  "api_requests": [],
+  "browser": "158.0.8127.18",
+  "error": "TimeoutError: locator.selectOption: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('资产类型', { exact: true })\u001b[22m\n",
+  "completed_at": "2026-11-13T18:40:21.910Z"
+}

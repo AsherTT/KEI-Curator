@@ -1,0 +1,130 @@
+{
+  "role": "GPT 原型开发自检，非独立验收",
+  "checks": [
+    {
+      "name": "PDF默认正文及独立单画布",
+      "pass": true,
+      "evidence": "862px 288px"
+    },
+    {
+      "name": "桌面画布独立滚动高度",
+      "pass": true,
+      "evidence": [
+        {
+          "selector": ".rw-q-workbench",
+          "top": 179,
+          "height": 797,
+          "bottom": 976,
+          "scroll": 797
+        },
+        {
+          "selector": ".rw-q-canvas",
+          "top": 279.6875,
+          "height": 658.265625,
+          "bottom": 937.953125,
+          "scroll": 685
+        },
+        {
+          "selector": ".rw-q-inspector",
+          "top": 179,
+          "height": 797,
+          "bottom": 976,
+          "scroll": 797
+        }
+      ]
+    },
+    {
+      "name": "PDF问题切第2页并定位表1",
+      "pass": true,
+      "evidence": "第 2 页 · 表 1"
+    },
+    {
+      "name": "结果页码与来源表一致",
+      "pass": true,
+      "evidence": "结构化表格\n\n加工结果已展开合并表头，保留页码与表编号。以下为内容示意，待对照原件。\n\n表 1　季度经营指标\n单位：万元\n指标\t2026 年\n第一季度\t第二季度\t第三季度\n营业收入\t128.6\t146.2\t159.8\n营业成本\t82.4\t93.7\t101.3\n经营利润\t46.2\t52.5\t58.5\n来源：第 2 页 → 表 1\n产物：tables.json\n状态：needs_review"
+    },
+    {
+      "name": "当前DOM无重复ID",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "内容tabs方向键可选中加工结果",
+      "pass": true
+    },
+    {
+      "name": "空白范围依据被拒绝",
+      "pass": true
+    },
+    {
+      "name": "保存核对进入记录且焦点保留",
+      "pass": true,
+      "evidence": "核对记录 1\n核对范围\n第2页表1，季度列和前三行\n对照依据\n对照原创PDF内容示意，表头季度与各行金额对应。\n12:44 · 仅当前页面"
+    },
+    {
+      "name": "XLSX行列及D4同步高亮",
+      "pass": true,
+      "evidence": "\tA\tB\tC\tD\n1\t指标\t期间\t数值\t单位\n2\t营业收入\t2026 Q1\t128.6\t万元\n3\t营业收入\t2026 Q2\t146.2\t万元\n4\t营业收入\t2026 Q3\t159.8\t待确认"
+    },
+    {
+      "name": "COCO缺图硬失败且无人工放行表单",
+      "pass": true,
+      "evidence": "问题\n1\n核对记录\n0\n完整性检查失败\n找不到引用的图像\n\n标注文件引用了 scene-003.jpg，压缩包中没有对应文件。此检查失败无法通过人工核对覆盖。\n\nannotations.json · images[2]\n当前产物\nvalidation.json · missing_image\n输入原件\n演示输入 · 基础检查通过\n派生结果\n硬失败，已阻断\n\n硬失败不可人工放行。补齐 scene-003.jpg 后，重新提交加工与检查。\n\n旧版 v1 仍保留\n当前 v2 失败不替换旧可用结果。\n核对仅记录范围和依据，不执行发布。"
+    },
+    {
+      "name": "手机问题定位切回正文且D4可见",
+      "pass": true,
+      "evidence": {
+        "x": 266.25,
+        "y": 648.640625,
+        "width": 111.25,
+        "height": 56.6875
+      }
+    },
+    {
+      "name": "手机根页面无横向溢出",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "name": "手机正文与表单字号及触点",
+      "pass": true
+    },
+    {
+      "name": "手机整行44px核对标签可切换checkbox",
+      "pass": true,
+      "evidence": {
+        "labelHeight": 44,
+        "input": {
+          "x": 22,
+          "y": 672.75,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "name": "手机元标签至少12px",
+      "pass": true,
+      "evidence": "12px"
+    },
+    {
+      "name": "重复刷新保留草稿与焦点",
+      "pass": true
+    },
+    {
+      "name": "浏览器脚本错误",
+      "pass": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    ".tmp/right-workspace-research/rw-quality-desktop.png",
+    ".tmp/right-workspace-research/rw-quality-mobile.png"
+  ],
+  "finishedAt": "2026-11-14T04:44:04.203Z"
+}

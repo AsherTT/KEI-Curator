@@ -1,0 +1,16 @@
+<section class="rw-page rw-overview" data-rw-page="portal" hidden>
+  <div class="rw-heading"><div><h2>继续处理</h2><p>从待核对的加工结果接着看。</p></div><span class="rw-muted">3 份代表样例</span></div>
+  <div class="rw-overview-grid"><div class="rw-overview-main">
+    <div class="rw-section-heading"><h3>需要核对</h3><button class="rw-link" data-route="quality">查看加工结果 <span aria-hidden="true">→</span></button></div>
+    <div id="rw-queue"></div>
+    <div class="rw-section-heading rw-recent-heading"><h3>最近资料</h3><button class="rw-link" data-route="assets">打开资产库 <span aria-hidden="true">→</span></button></div>
+    <div id="rw-recent"></div>
+  </div><aside class="rw-overview-aside"><h3>空间概况</h3><p class="rw-muted">以下为整体设计示例</p><dl class="rw-facts"><div><dt>资产</dt><dd>32 份</dd></div><div><dt>已登记来源</dt><dd>6 个</dd></div><div><dt>已获准来源</dt><dd>5 个</dd></div><div><dt>最新原件已隔离</dt><dd>4 份</dd></div></dl><p class="rw-aside-note">原件隔离与加工硬失败分别记录。新尝试失败时，旧的可用发布仍保留。</p><div class="rw-aside-rule"></div><h3>最近七日</h3><div id="rw-trend" aria-hidden="true"></div><p class="rw-muted rw-caption">加工完成 6 / 9 / 8 / 14 / 11 / 16 / 12 份。固定示例。</p></aside></div>
+</section>
+<section class="rw-page rw-assets" data-rw-page="assets" hidden>
+  <div class="rw-heading"><div><h2>全部资料 <span class="rw-count">6</span></h2><p>原件、加工结果与可获取版本。</p></div></div>
+  <div class="rw-viewbar"><div class="rw-type-buttons" role="group" aria-label="按资料类型查看"><button data-rw-type="all" aria-pressed="true">全部 <span>6</span></button><button data-rw-type="document" aria-pressed="false">文档 <span>2</span></button><button data-rw-type="table" aria-pressed="false">表格 <span>2</span></button><button data-rw-type="image" aria-pressed="false">图片与标注 <span>2</span></button></div></div>
+  <div class="rw-toolbar"><label class="rw-search"><span data-icon="search"></span><input id="rw-search" type="search" placeholder="搜索资料名称" aria-label="搜索资料名称"></label><label class="rw-select-label"><span class="sr-only">筛选状态</span><select id="rw-status"><option value="all">全部状态</option><option value="review">待核对</option><option value="published">已发布</option><option value="blocked">需要处理</option></select></label><label class="rw-select-label"><span class="sr-only">排序方式</span><select id="rw-sort"><option value="recent">最近登记</option><option value="name">名称排序</option></select></label><span id="rw-result-count" class="rw-muted">6 份资料</span></div>
+  <div class="rw-library-layout"><div class="rw-library-main"><div class="rw-table-scroll"><table class="rw-table"><colgroup><col style="width:36%"><col style="width:12%"><col style="width:20%"><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th scope="col">资料名称</th><th scope="col">类型</th><th scope="col">当前状态</th><th scope="col">可获取版本</th><th scope="col">登记时间</th></tr></thead><tbody id="rw-rows"></tbody></table></div><div id="rw-empty" class="rw-empty" hidden><h3>没有找到匹配的资料</h3><p>试试其他名称，或清除筛选条件。</p><button class="rw-button" id="rw-clear">清除条件</button></div><footer class="rw-list-footer"><span id="rw-shown">显示 6 份代表样例</span><span>原创演示资料 · CC0-1.0</span></footer></div><aside class="rw-inspector" id="rw-inspector" aria-label="所选资料详情" hidden></aside></div>
+  <p class="rw-footnote">目录含六份代表样例；整体概况的 32 份不对应完整可查询目录。</p>
+</section>

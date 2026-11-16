@@ -1,0 +1,322 @@
+{
+  "role": "GPT/Codex developer self-check for an isolated design prototype; not GLM/Deepseek or business acceptance",
+  "client_date": "2026-11-14",
+  "target": "http://127.0.0.1:8896/dir-b.html",
+  "source_sha256": "bfabd16c0849e40ec1cf243d7b0bd3d0ece70b2756c730db6baefde426a82da1",
+  "checks": [
+    {
+      "name": "首页进入 Portal、原型标识与返回首页",
+      "status": "passed",
+      "elapsed_ms": 315,
+      "evidence": {
+        "home_returned": true,
+        "chart": {
+          "version": "6.1.0",
+          "width": 994,
+          "height": 248,
+          "x": [
+            "周一",
+            "周二",
+            "周三",
+            "周四",
+            "周五",
+            "周六",
+            "周日"
+          ],
+          "axis_font_sizes": [
+            12,
+            12
+          ],
+          "animation": true,
+          "series": [
+            {
+              "name": "加工完成",
+              "type": "line",
+              "data": [
+                6,
+                9,
+                8,
+                14,
+                11,
+                16,
+                12
+              ]
+            },
+            {
+              "name": "已发布",
+              "type": "line",
+              "data": [
+                4,
+                6,
+                5,
+                10,
+                8,
+                12,
+                9
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "资产搜索命中、空态、清除恢复与类型筛选",
+      "status": "passed",
+      "elapsed_ms": 152,
+      "evidence": {
+        "search_hits": 1,
+        "empty_rows": 0,
+        "restored_rows": 6,
+        "image_rows": 2,
+        "document_rows": 2
+      }
+    },
+    {
+      "name": "资产详情、Escape 退出与回到触发按钮",
+      "status": "passed",
+      "elapsed_ms": 52,
+      "evidence": {
+        "source_license_visible": true,
+        "pages": [
+          1,
+          2
+        ],
+        "escape_closed": true,
+        "focus_returned": true
+      }
+    },
+    {
+      "name": "规划入口提示与关闭",
+      "status": "passed",
+      "elapsed_ms": 94,
+      "evidence": {
+        "no_real_operation_message": true
+      }
+    },
+    {
+      "name": "PDF 核对必填验证与只空格拒绝",
+      "status": "passed",
+      "elapsed_ms": 490,
+      "evidence": {
+        "native_required_rejected": true,
+        "whitespace_rejected": true,
+        "dialog_remains_open": true
+      }
+    },
+    {
+      "name": "PDF 保存仅本页示例核对记录并查看记录",
+      "status": "passed",
+      "elapsed_ms": 139,
+      "evidence": {
+        "saved_scope": "第 1 页与第 2 页，逐段对照本地原件。",
+        "saved_note": "以两页原创演示 PDF 为依据，检查摘要与表格。",
+        "memory_only_notice": true,
+        "no_actual_publish": true
+      }
+    },
+    {
+      "name": "COCO 硬失败不可人工放行、旧版本保留",
+      "status": "passed",
+      "elapsed_ms": 34,
+      "evidence": {
+        "disabled_override": true,
+        "review_action_absent": true,
+        "old_release_preserved": "v1.1"
+      }
+    },
+    {
+      "name": "质量 Tabs 支持左右箭头、Home、End 与焦点",
+      "status": "passed",
+      "elapsed_ms": 19,
+      "evidence": {
+        "arrow_right": "history",
+        "home": "pending",
+        "end": "history",
+        "arrow_left": "blocked",
+        "roving_focus": true
+      }
+    },
+    {
+      "name": "趋势范围修改实际 ECharts 数据且能恢复整周",
+      "status": "passed",
+      "elapsed_ms": 113,
+      "evidence": {
+        "workdays": {
+          "version": "6.1.0",
+          "width": 994,
+          "height": 248,
+          "x": [
+            "周一",
+            "周二",
+            "周三",
+            "周四",
+            "周五"
+          ],
+          "axis_font_sizes": [
+            12,
+            12
+          ],
+          "animation": true,
+          "series": [
+            {
+              "name": "加工完成",
+              "type": "line",
+              "data": [
+                6,
+                9,
+                8,
+                14,
+                11
+              ]
+            },
+            {
+              "name": "已发布",
+              "type": "line",
+              "data": [
+                4,
+                6,
+                5,
+                10,
+                8
+              ]
+            }
+          ]
+        },
+        "restored_week_points": 7
+      }
+    },
+    {
+      "name": "动效与透明度开关同步视觉状态",
+      "status": "passed",
+      "elapsed_ms": 145,
+      "evidence": {
+        "motion_toggles": [
+          "off",
+          "on"
+        ],
+        "transparency_toggles": [
+          "solid",
+          "glass"
+        ],
+        "solid_style": {
+          "backdrop": "none",
+          "background": "rgb(23, 37, 54)"
+        }
+      }
+    },
+    {
+      "name": "390px 四视图无横向溢出，搜索与核对操作可用",
+      "status": "passed",
+      "elapsed_ms": 325,
+      "evidence": {
+        "dimensions": [
+          {
+            "view": "home",
+            "width": 390,
+            "scroll_width": 390
+          },
+          {
+            "view": "portal",
+            "width": 390,
+            "scroll_width": 390
+          },
+          {
+            "view": "assets",
+            "width": 390,
+            "scroll_width": 390
+          },
+          {
+            "view": "quality",
+            "width": 390,
+            "scroll_width": 390
+          }
+        ],
+        "asset_name_font": "16px",
+        "form_text_font": "16px",
+        "control_targets": [
+          {
+            "text": "总览",
+            "width": 81.25,
+            "height": 44
+          },
+          {
+            "text": "资产库",
+            "width": 81.25,
+            "height": 44
+          },
+          {
+            "text": "质量核对",
+            "width": 81.25,
+            "height": 44
+          },
+          {
+            "text": "更多",
+            "width": 81.25,
+            "height": 44
+          },
+          {
+            "text": "暂停动效",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "实体背景",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "待核对 12",
+            "width": 62.578125,
+            "height": 51
+          },
+          {
+            "text": "硬失败 4",
+            "width": 54.375,
+            "height": 51
+          },
+          {
+            "text": "核对记录",
+            "width": 56,
+            "height": 51
+          }
+        ]
+      }
+    },
+    {
+      "name": "减少动画偏好禁用连续动效和图表动画",
+      "status": "passed",
+      "elapsed_ms": 242,
+      "evidence": {
+        "motion_state": "off",
+        "css_continuous_animation": {
+          "animation": "none",
+          "display": "none"
+        },
+        "chart_animation": false
+      }
+    },
+    {
+      "name": "全程无脚本错误、外网、业务 API 或写请求",
+      "status": "passed",
+      "elapsed_ms": 0,
+      "evidence": {
+        "page_errors": 0,
+        "console_errors": 0,
+        "external_requests": 0,
+        "business_api_requests": 0,
+        "non_read_requests": 0
+      }
+    }
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "business_api_requests": [],
+  "non_read_requests": [],
+  "console_errors": [],
+  "status": "passed",
+  "browser": "158.0.8127.18",
+  "summary": {
+    "passed": 13,
+    "failed": 0
+  }
+}

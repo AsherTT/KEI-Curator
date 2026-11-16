@@ -1,0 +1,37 @@
+{
+  "sidebarDomSame": true,
+  "sidebarGeometrySame": true,
+  "errors": [],
+  "external": [],
+  "samples": [
+    {
+      "selector": ".rw-q-issue-description",
+      "color": "rgb(89, 99, 110)",
+      "background": "rgb(255, 255, 255)",
+      "fontSize": "13px",
+      "contrast": 6.114136455475549
+    },
+    {
+      "selector": ".rw-q-paper p",
+      "color": "rgb(71, 82, 96)",
+      "background": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "contrast": 7.943287742039002
+    },
+    {
+      "selector": "#rw-q-basis",
+      "color": "rgb(32, 35, 38)",
+      "background": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "contrast": 15.79165774217156
+    },
+    {
+      "selector": ".rw-q-status",
+      "color": "rgb(129, 80, 19)",
+      "background": "rgb(255, 244, 222)",
+      "fontSize": "12px",
+      "contrast": 6.22823068478075
+    }
+  ],
+  "note": "Four opaque-background text samples; not a full accessibility audit."
+}

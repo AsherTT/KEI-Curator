@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "role": "GPT prototype developer self-check, not GLM/Deepseek independent acceptance",
+  "source_sha256": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d",
+  "coverage": {
+    "totalCombinations": 36,
+    "responsiveSourceLiveRechecked": 7,
+    "inheritedFirstRoundUnchangedScope": 29,
+    "finalSourceFullMatrixNotRerun": true,
+    "finalSourceFullInteractionNotRerun": true,
+    "finalSourceExecuted": "390打开drawer→1440清理modal状态→回390重开→Esc回焦，含可见焦点断言；重新拍摄全部交付关键截图。",
+    "wording": "首轮源5bdeda真实执行36组合，33通过；CSS修复后在ac9961b真实复验7个受影响组合全部通过，其余29组合继承首轮。随后仅修resize cleanup，在最终源d78cc4真实复验drawer转换和Esc回焦均通过。最终源未重新跑完整36组合或完整交互链；布局与交互证据按已确认的变更范围继承。"
+  },
+  "report": "render-summary.json",
+  "first_round_checks": 19,
+  "layout": {
+    "single_application_toolbar": true,
+    "table_header_y": 635.48,
+    "complete_asset_rows_in_first_viewport": 5,
+    "stat_min_height": 96
+  },
+  "contrast": {
+    "checked": 927,
+    "failed": 0,
+    "unknown": 522,
+    "report": "contrast-final.json",
+    "limits": "Opaque desktop text samples only, no full WCAG claim"
+  },
+  "delivery": {
+    "screenshots": [
+      "final-blue-home.png",
+      "final-blue-portal.png",
+      "final-jade-home.png",
+      "final-jade-portal.png",
+      "final-graphite-home.png",
+      "final-graphite-portal.png"
+    ],
+    "console_errors": [],
+    "external_requests": []
+  },
+  "production": {
+    "verified_files": 151,
+    "changed": 0,
+    "frozen_manifest_unchanged": true,
+    "previous_c_prototype_unchanged": true
+  },
+  "limits": [
+    "Fixed synthetic examples, no API/DB/upload/release/download.",
+    "Initial full matrix plus targeted repairs; unchanged scope inherited explicitly.",
+    "CSS glass approximation, not native Apple Liquid Glass.",
+    "Six static layout reminders retained with manual reasoning."
+  ]
+}

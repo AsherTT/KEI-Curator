@@ -1,0 +1,666 @@
+{
+  "role": "GPT/Codex prototype self-check, not independent business acceptance",
+  "round": "3",
+  "browser": "158.0.8127.18",
+  "records": [
+    {
+      "direction": "a",
+      "view": "home",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n首页\n资料资产\n核对与交付\n持续获取\n减动效\n减透明\n\n从原始资料，到有据可循的版本\n\n每一份资料，\n都有清楚的来路。\n\n汇集文档、表格与图片标注。\n让来源、加工结果与核对依据，连成可追溯的固定版本。\n\n进入 Portal\n查看核对示例\n资料的每一步，都有记录\n版本脉",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "portal",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n个人工作空间\n/\n原创演示资料\n减动效\n减透明\n我的资料空间\n个人本机 · 设计演示\n工作总览\n资料资产\n加工与质量\n返回首页\n来源与订阅\n演示\n持续获取\n规划\n知识服务\n规划\nCurator\n规划\n运行保障\n规划\n资料与依据，一起留下。\n本机\n个人工作空间\n\n非账号",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "assets",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n个人工作空间\n/\n原创演示资料\n减动效\n减透明\n我的资料空间\n个人本机 · 设计演示\n工作总览\n资料资产\n加工与质量\n返回首页\n来源与订阅\n演示\n持续获取\n规划\n知识服务\n规划\nCurator\n规划\n运行保障\n规划\n资料与依据，一起留下。\n本机\n个人工作空间\n\n非账号",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "quality",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n个人工作空间\n/\n原创演示资料\n减动效\n减透明\n我的资料空间\n个人本机 · 设计演示\n工作总览\n资料资产\n加工与质量\n返回首页\n来源与订阅\n演示\n持续获取\n规划\n知识服务\n规划\nCurator\n规划\n运行保障\n规划\n资料与依据，一起留下。\n本机\n个人工作空间\n\n非账号",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "home",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n减动效\n减透明\n\n从原始资料，到有据可循的版本\n\n每一份资料，\n都有清楚的来路。\n\n汇集文档、表格与图片标注。\n让来源、加工结果与核对依据，连成可追溯的固定版本。\n\n进入 Portal\n查看核对示例\n资料的每一步，都有记录\n版本脉络\n核对依据\n保留来源\n原始资料\n经营",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "portal",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n减动效\n减透明\n工作总览\n资料资产\n加工与质量\n返回首页\n个人工作空间\n工作总览\n资料正在有序成形。\n\n先看待核对事项，再继续你的资料整理。\n\n查看资产\n资料资产\n32份\n已发布\n16\n待核对\n12\n隔离\n4\n从加工完成，到固定发布\n\n一周加工趋势 · 单位：份\n\n周",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "assets",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n减动效\n减透明\n工作总览\n资料资产\n加工与质量\n返回首页\n个人工作空间\n资料资产\n资料资产\n\n每份资料的来源、状态与版本，一处查看。\n\n添加资料\n搜索资料名称\n资料类型\n全部类型\n文档\n表格\n图片标注\n显示 6 份代表样例 · 共 32 份资产\n来源：原创演示资料\n资",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "quality",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n减动效\n减透明\n工作总览\n资料资产\n加工与质量\n返回首页\n个人工作空间\n加工与质量\n把核对依据留下。\n\n看清问题、确认范围，再形成固定的交付版本。\n\n返回资料\n行业观察2026Q3.pdf\n第 1—2 页 · 范围核对\n待核对\n经营指标.xlsx\n经营概览 · 单位与",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "home",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n减动效\n减透明\n\n从原始资料，到有据可循的版本\n\n每一份资料，\n都有清楚的来路。\n\n汇集文档、表格与图片标注。\n让来源、加工结果与核对依据，连成可追溯的固定版本。\n\n进入 Portal\n查看核对示例\n资料的每一步，都有记录\n保留来源\n原始资料\n经营指标.xlsx\n\n原",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n减动效\n减透明\n工作总览\n资料资产\n加工与质量\n返回首页\n个人工作空间\n工作总览\n资料正在有序成形。\n\n先看待核对事项，再继续你的资料整理。\n\n查看资产\n资料资产\n32份\n已发布\n16\n待核对\n12\n隔离\n4\n从加工完成，到固定发布\n\n一周加工趋势 · 单位：份\n\n周",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "assets",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n减动效\n减透明\n工作总览\n资料资产\n加工与质量\n返回首页\n个人工作空间\n资料资产\n资料资产\n\n每份资料的来源、状态与版本，一处查看。\n\n添加资料\n搜索资料名称\n资料类型\n全部类型\n文档\n表格\n图片标注\n显示 6 份代表样例 · 共 32 份资产\n来源：原创演示资料\n行",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "a",
+      "view": "quality",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "澄光工作室 · KEI-Curator 设计原型",
+      "visibleText": "跳到主要内容\n设计原型 · 示例数据\n／\n方案 A · 澄光工作室\nKEI-Curator\n减动效\n减透明\n工作总览\n资料资产\n加工与质量\n返回首页\n个人工作空间\n加工与质量\n把核对依据留下。\n\n看清问题、确认范围，再形成固定的交付版本。\n\n返回资料\n行业观察2026Q3.pdf\n第 1—2 页 · 范围核对\n待核对\n经营指标.xlsx\n经营概览 · 单位与",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "home",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n开启动效\n实体背景\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n把资料变成有依据的可用版本\n\n资料进入视野，\n每一步都有去向。\n\n从文档、表格到图片标注，把来源、加工、人工核对与交付连成一条清楚的资料流。\n\n进入 Portal\n查看核对示例\n\n一份资料的完整去向\n\n固定示例 · 原创",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "portal",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n开启动效\n实体背景\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n资料观测台\n\n让资料流保持清楚。\n\n加工状态、待核对问题与可用版本，在同一处看见。\n\n返回首页\n处理待核对项\n12\n32\n全部资产\n16\n已发布\n12\n待核对\n4\n隔离\n固定合成示例，无实时连接\n加工与发布趋势\n\n一周资",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "assets",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n开启动效\n实体背景\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n资料观测台 / 资产库\n\n资料有序，版本有据。\n\n查看资料类型、许可、加工状态与已经可用的固定版本。\n\n返回总览\n登记资料\n搜索资产名称\n资料类型\n全部类型\n文档\n表格\n图片标注\n\n全部 32 份示例中，展示 6 份代表",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "quality",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n开启动效\n实体背景\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n资料观测台 / 质量核对\n\n把判断留在证据旁边。\n\n先查看加工问题，再记录你检查过的范围与依据。\n\n返回总览\n核对说明\n待核对 12\n硬失败 4\n核对记录\n等待人工范围核对\n行业观察2026Q3.pdf\nPDF\n\n第 1",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "home",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n开启动效\n实体背景\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n把资料变成有依据的可用版本\n\n资料进入视野，\n每一步都有去向。\n\n从文档、表格到图片标注，把来源、加工、人工核对与交付连成一条清楚的资料流。\n\n进入 Portal\n查看核对示例\n\n一份资料的完整去向\n\n固定示例 · 原创",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "portal",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n开启动效\n实体背景\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n资料观测台\n\n让资料流保持清楚。\n\n加工状态、待核对问题与可用版本，在同一处看见。\n\n返回首页\n处理待核对项\n12\n32\n全部资产\n16\n已发布\n12\n待核对\n4\n隔离\n固定合成示例，无实时连接\n加工与发布趋势\n\n一周资",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "assets",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n开启动效\n实体背景\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n资料观测台 / 资产库\n\n资料有序，版本有据。\n\n查看资料类型、许可、加工状态与已经可用的固定版本。\n\n返回总览\n登记资料\n搜索资产名称\n资料类型\n全部类型\n文档\n表格\n图片标注\n\n全部 32 份示例中，展示 6 份代表",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "quality",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n开启动效\n实体背景\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n资料观测台 / 质量核对\n\n把判断留在证据旁边。\n\n先查看加工问题，再记录你检查过的范围与依据。\n\n返回总览\n核对说明\n待核对 12\n硬失败 4\n核对记录\n等待人工范围核对\n行业观察2026Q3.pdf\nPDF\n\n第 1",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "home",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n把资料变成有依据的可用版本\n\n资料进入视野，\n每一步都有去向。\n\n从文档、表格到图片标注，把来源、加工、人工核对与交付连成一条清楚的资料流。\n\n进入 Portal\n查看核对示例\n\n一份资料的完整去向\n\n固定示例 · 原创演示资料 · CC0",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n资料观测台\n\n让资料流保持清楚。\n\n加工状态、待核对问题与可用版本，在同一处看见。\n\n返回首页\n处理待核对项\n12\n32\n全部资产\n16\n已发布\n12\n待核对\n4\n隔离\n固定合成示例，无实时连接\n加工与发布趋势\n\n一周资料流的完成数与固定版",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "assets",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n资料观测台 / 资产库\n\n资料有序，版本有据。\n\n查看资料类型、许可、加工状态与已经可用的固定版本。\n\n返回总览\n登记资料\n搜索资产名称\n资料类型\n全部类型\n文档\n表格\n图片标注\n\n全部 32 份示例中，展示 6 份代表资料\n\n合成示例\n资",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "b",
+      "view": "quality",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "夜航观测台 · KEI-Curator 设计方向 B",
+      "visibleText": "跳到主内容\nKEI-Curator\n总览\n资产库\n质量核对\n更多\n\n设计原型 · 示例数据\n/\n方向 B：夜航观测台\n\n资料观测台 / 质量核对\n\n把判断留在证据旁边。\n\n先查看加工问题，再记录你检查过的范围与依据。\n\n返回总览\n核对说明\n待核对 12\n硬失败 4\n核对记录\n等待人工范围核对\n行业观察2026Q3.pdf\nPDF\n\n第 1 页与第 2 页需对",
+      "dialogs": 3,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "home",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n开启动效\n减少透明度\n你的文本、表格与图片标注资料空间\n让资料，\n在同一个空间里展开。\n\n留下每份资料的来处，展开可核对的内容。\n从原件到固定版本，每一步都有清楚依据。\n\n进入 Portal\n浏览示例资料\n行业观察2026Q3.pdf\n行业观察\n20",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "portal",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n开启动效\n减少透明度\n你的资料空间\n\n把内容放在中央，让依据始终在旁。\n\n32\n资产 · 示例\n16\n已发布\n12\n待核对\n4\n隔离\n资料索引\n6 份代表样例\n搜索工作台资料\n固定版本与当前加工\n行业观察2026Q3.pdf\nv1 · 待核对\n经营指",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "assets",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n开启动效\n减少透明度\n找到资料，也找到来处。\n\n32 份示例资产中，展开这 6 份代表资料。\n\n原创演示资料 · CC0-1.0\n搜索资产\n资产类型\n全部类型\n文档\n表格\n图片标注\n展示 6 / 32 份示例\n资产与来源\n类型\n版本\n当前状态\n行业观",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "quality",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n开启动效\n减少透明度\n把问题留在明确的位置。\n\n运行完成之后，仍需要质量判断与范围核对。\n\n设计原型 · 示例待办\n全部\n待核对 12\n硬失败 4\n已发布 16\n代表样例，不是完整数量列表\n行业观察2026Q3.pdf\nv1 · 第 1–2 页 · ",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "home",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n你的文本、表格与图片标注资料空间\n让资料，\n在同一个空间里展开。\n\n留下每份资料的来处，展开可核对的内容。\n从原件到固定版本，每一步都有清楚依据。\n\n进入 Portal\n浏览示例资料\n行业观察2026Q3.pdf\n行业观察\n2026 第三季度\n正文与",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "portal",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n你的资料空间\n\n把内容放在中央，让依据始终在旁。\n\n32\n资产 · 示例\n16\n已发布\n12\n待核对\n4\n隔离\n资料索引\n6 份代表样例\n搜索工作台资料\n固定版本与当前加工\n行业观察2026Q3.pdf\nv1 · 待核对\n经营指标.xlsx\nv2 ·",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "assets",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n找到资料，也找到来处。\n\n32 份示例资产中，展开这 6 份代表资料。\n\n原创演示资料 · CC0-1.0\n搜索资产\n资产类型\n全部类型\n文档\n表格\n图片标注\n资产与来源\n类型\n版本\n当前状态\n行业观察2026Q3.pdf\n原创演示资料 · CC0-",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "quality",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n把问题留在明确的位置。\n\n运行完成之后，仍需要质量判断与范围核对。\n\n设计原型 · 示例待办\n全部\n待核对 12\n硬失败 4\n已发布 16\n行业观察2026Q3.pdf\nv1 · 第 1–2 页 · 正文与表格\n待核对\n\n正文与表格已提取；需核对第 ",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "home",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n你的文本、表格与图片标注资料空间\n让资料，\n在同一个空间里展开。\n\n留下每份资料的来处，展开可核对的内容。\n从原件到固定版本，每一步都有清楚依据。\n\n进入 Portal\n浏览示例资料\n行业观察2026Q3.pdf\n行业观察\n2026 第三季度\n正文与",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n你的资料空间\n\n把内容放在中央，让依据始终在旁。\n\n32\n资产 · 示例\n16\n已发布\n12\n待核对\n4\n隔离\n资料索引\n6 份代表样例\n搜索工作台资料\n行业观察2026Q3.pdf\nv1 · 待核对\n经营指标.xlsx\nv2 · 待核对\n场景检测集",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "assets",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n找到资料，也找到来处。\n\n32 份示例资产中，展开这 6 份代表资料。\n\n原创演示资料 · CC0-1.0\n搜索资产\n资产类型\n全部类型\n文档\n表格\n图片标注\n行业观察2026Q3.pdf\n原创演示资料 · CC0-1.0\n待核对\n经营指标.xlsx",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    },
+    {
+      "direction": "c",
+      "view": "quality",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "棱镜资料空间 · KEI-Curator 方向 C",
+      "visibleText": "跳到主要内容\nobject · 01\nobject · 02\nKEI-Curator\n设计原型 · 示例数据\n把问题留在明确的位置。\n\n运行完成之后，仍需要质量判断与范围核对。\n\n设计原型 · 示例待办\n全部\n待核对 12\n硬失败 4\n已发布 16\n行业观察2026Q3.pdf\nv1 · 第 1–2 页 · 正文与表格\n待核对\n\n正文与表格已提取；需核对第 ",
+      "dialogs": 4,
+      "images": [],
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "external_requests": [],
+  "charts": [
+    {
+      "direction": "a",
+      "version": "6.1.0",
+      "instances": [
+        {
+          "width": 852,
+          "height": 215,
+          "series": [
+            {
+              "name": "加工完成",
+              "type": "line",
+              "data": [
+                6,
+                9,
+                8,
+                14,
+                11,
+                16,
+                12
+              ]
+            },
+            {
+              "name": "已发布",
+              "type": "line",
+              "data": [
+                4,
+                6,
+                5,
+                10,
+                8,
+                12,
+                9
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "direction": "b",
+      "version": "6.1.0",
+      "instances": [
+        {
+          "width": 994,
+          "height": 248,
+          "series": [
+            {
+              "name": "加工完成",
+              "type": "line",
+              "data": [
+                6,
+                9,
+                8,
+                14,
+                11,
+                16,
+                12
+              ]
+            },
+            {
+              "name": "已发布",
+              "type": "line",
+              "data": [
+                4,
+                6,
+                5,
+                10,
+                8,
+                12,
+                9
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "direction": "c",
+      "version": "6.1.0",
+      "instances": [
+        {
+          "width": 753,
+          "height": 142,
+          "series": [
+            {
+              "name": "完成",
+              "type": "line",
+              "data": [
+                6,
+                9,
+                8,
+                14,
+                11,
+                16,
+                12
+              ]
+            },
+            {
+              "name": "已发布",
+              "type": "line",
+              "data": [
+                4,
+                6,
+                5,
+                10,
+                8,
+                12,
+                9
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "passed"
+}

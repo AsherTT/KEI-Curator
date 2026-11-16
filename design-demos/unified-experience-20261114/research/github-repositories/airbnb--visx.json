@@ -1,0 +1,15 @@
+{
+  "repository": "airbnb/visx",
+  "stars": 21107,
+  "pushed_at": "2026-06-22T14:25:22Z",
+  "updated_at": "2026-11-13T13:36:08Z",
+  "archived": false,
+  "disabled": false,
+  "license": "MIT",
+  "branch": "master",
+  "url": "https://github.com/airbnb/visx",
+  "default_commit_sha": "485c0359664ee8e612992defb16e1f035ed40b23",
+  "default_commit_date": "2026-06-22T14:20:47Z",
+  "default_commit_url": "https://github.com/airbnb/visx/commit/485c0359664ee8e612992defb16e1f035ed40b23",
+  "default_commit_message": "fix(release): harden master push workflow (#2023)"
+}

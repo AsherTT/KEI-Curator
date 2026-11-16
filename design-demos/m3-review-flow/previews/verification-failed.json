@@ -1,0 +1,85 @@
+{
+  "role": "GPT 原型可用性自检，非独立验收",
+  "mode": "file://，无业务 API / DB",
+  "checks": [
+    {
+      "label": "初始加工记录3条",
+      "passed": true
+    },
+    {
+      "label": "桌面无页面横向溢出",
+      "passed": true
+    },
+    {
+      "label": "未核对前发布不可用",
+      "passed": true
+    },
+    {
+      "label": "表格来源定位可见",
+      "passed": true
+    },
+    {
+      "label": "当前Docling处理器与规则",
+      "passed": true
+    },
+    {
+      "label": "真实4产物名称对齐",
+      "passed": true
+    },
+    {
+      "label": "空核对范围被拒绝",
+      "passed": true
+    },
+    {
+      "label": "部分范围不拼接批准",
+      "passed": true
+    },
+    {
+      "label": "驳回仍阻断发布",
+      "passed": true
+    },
+    {
+      "label": "未发布时可追加完整新决定",
+      "passed": true
+    },
+    {
+      "label": "发布只绑定最新一次批准",
+      "passed": true
+    },
+    {
+      "label": "固定清单确认必填",
+      "passed": true
+    },
+    {
+      "label": "派生包可模拟获取而原件仍阻断",
+      "passed": true
+    },
+    {
+      "label": "发布后核对依据冻结",
+      "passed": true
+    },
+    {
+      "label": "撤回原因必填",
+      "passed": true
+    },
+    {
+      "label": "撤回永久关闭此发布获取",
+      "passed": true
+    },
+    {
+      "label": "撤回原因与原发布仍可读",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "httpRequests": [],
+  "screenshots": [
+    "00-records.png",
+    "01-pdf-review.png",
+    "04-publish-manifest.png",
+    "05-withdrawn.png"
+  ],
+  "browser": "157.0.4341.42",
+  "status": "failed",
+  "failure": "locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[name=\"scenario\"][value=\"labels\"]')\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"radio\" value=\"labels\" class=\"sr-only\" name=\"scenario\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <label>…</label> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <label>…</label> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m  14 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <label>…</label> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <label>…</label> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - element is outside of the viewport\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - element is outside of the viewport\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <label>…</label> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n    at E:\\Codex存储\\KEICurator\\.tmp\\m35-proto-selfcheck.cjs:79:58"
+}

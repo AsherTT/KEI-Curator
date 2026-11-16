@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "role": "GPT/Codex and same-model designers; prototype self-check, not GLM/DSH acceptance",
+  "client_date": "2026-11-14",
+  "browser": "158.0.8127.18",
+  "render_matrix": {
+    "count": 36,
+    "sizes": [
+      "1440x1000",
+      "768x1024",
+      "390x844"
+    ],
+    "views": [
+      "home",
+      "portal",
+      "assets",
+      "quality"
+    ],
+    "directions": [
+      "a",
+      "b",
+      "c"
+    ],
+    "report": "round-3.json"
+  },
+  "interactions": {
+    "a": {
+      "status": "passed",
+      "groups": 11,
+      "report": "a-interactions.json",
+      "source_sha256": "7cdd4add267052e1fa13bbd412ac6a560fa0aa79675aa9e577680a5b294cb601"
+    },
+    "b": {
+      "status": "passed",
+      "groups": 13,
+      "report": "b-interactions.json",
+      "source_sha256": "bfabd16c0849e40ec1cf243d7b0bd3d0ece70b2756c730db6baefde426a82da1"
+    },
+    "c": {
+      "status": "passed",
+      "groups": 14,
+      "report": "c-interactions.json",
+      "source_sha256": "b60c18802022799fb347ce19ef937a1c49adb3e5c281091058c8681f1ed2726a"
+    }
+  },
+  "charts": [
+    {
+      "direction": "a",
+      "version": "6.1.0",
+      "instances": 1,
+      "fixed_series_verified": true
+    },
+    {
+      "direction": "b",
+      "version": "6.1.0",
+      "instances": 1,
+      "fixed_series_verified": true
+    },
+    {
+      "direction": "c",
+      "version": "6.1.0",
+      "instances": 1,
+      "fixed_series_verified": true
+    }
+  ],
+  "opaque_text_contrast": {
+    "samples": 650,
+    "failures": 0,
+    "unknown_gradient_or_translucent_samples": 176,
+    "method": "Opaque-background text samples only; gradients/translucent unknown contexts are not claimed verified.",
+    "report": "contrast-final.json"
+  },
+  "console_page_errors": [],
+  "external_requests": [],
+  "production": {
+    "verified_files": 151,
+    "changed": [],
+    "candidate_untouched": true
+  },
+  "limits": [
+    "All product figures are explicit synthetic examples.",
+    "Opaque text samples do not establish complete WCAG conformance.",
+    "No real API/DB/release/download or DSH independent test.",
+    "Three visual proposals await user choice; no production redesign applied.",
+    "Screenshots show CSS glass approximation, not native Apple Liquid Glass."
+  ]
+}

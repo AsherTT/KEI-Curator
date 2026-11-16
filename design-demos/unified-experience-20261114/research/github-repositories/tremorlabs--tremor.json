@@ -1,0 +1,15 @@
+{
+  "repository": "tremorlabs/tremor",
+  "stars": 3700,
+  "pushed_at": "2025-10-10T13:08:24Z",
+  "updated_at": "2026-11-13T03:24:09Z",
+  "archived": false,
+  "disabled": false,
+  "license": "Apache-2.0",
+  "branch": "main",
+  "url": "https://github.com/tremorlabs/tremor",
+  "default_commit_sha": "ca4d588f47820ff3d514d37fa4ee08a4222dec11",
+  "default_commit_date": "2025-10-10T13:08:21Z",
+  "default_commit_url": "https://github.com/tremorlabs/tremor/commit/ca4d588f47820ff3d514d37fa4ee08a4222dec11",
+  "default_commit_message": "Delete chromatic.yml"
+}

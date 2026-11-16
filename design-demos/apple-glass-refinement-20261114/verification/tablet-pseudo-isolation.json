@@ -1,0 +1,11 @@
+{
+  "before": {
+    "scrollWidth": 778,
+    "pseudo": {
+      "left": "-30px",
+      "right": "-30px"
+    }
+  },
+  "after": 768,
+  "intervention": "仅浏览器临时将hero-space::before左右inset改0；未改源码"
+}

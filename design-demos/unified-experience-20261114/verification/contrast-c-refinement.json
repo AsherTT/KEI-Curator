@@ -1,0 +1,33 @@
+{
+  "method": "Opaque-background text samples only; gradients/translucent unknown contexts are not claimed verified.",
+  "records": [
+    {
+      "direction": "c",
+      "view": "home",
+      "checked": 71,
+      "unknown": 2,
+      "failures": []
+    },
+    {
+      "direction": "c",
+      "view": "portal",
+      "checked": 91,
+      "unknown": 4,
+      "failures": []
+    },
+    {
+      "direction": "c",
+      "view": "assets",
+      "checked": 57,
+      "unknown": 1,
+      "failures": []
+    },
+    {
+      "direction": "c",
+      "view": "quality",
+      "checked": 57,
+      "unknown": 1,
+      "failures": []
+    }
+  ]
+}

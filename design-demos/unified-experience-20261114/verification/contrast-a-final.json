@@ -1,0 +1,34 @@
+{
+  "sourceSha256": "3ad9a835d25e99ac1306dec8ce05ee941925700be3fbccba03378c9ab796b885",
+  "method": "Opaque-background text samples only; gradients/translucent unknown contexts are not claimed verified.",
+  "records": [
+    {
+      "direction": "a",
+      "view": "home",
+      "checked": 22,
+      "unknown": 39,
+      "failures": []
+    },
+    {
+      "direction": "a",
+      "view": "portal",
+      "checked": 56,
+      "unknown": 27,
+      "failures": []
+    },
+    {
+      "direction": "a",
+      "view": "assets",
+      "checked": 48,
+      "unknown": 30,
+      "failures": []
+    },
+    {
+      "direction": "a",
+      "view": "quality",
+      "checked": 37,
+      "unknown": 27,
+      "failures": []
+    }
+  ]
+}

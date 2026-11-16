@@ -1,0 +1,2961 @@
+{
+  "method": "Opaque-background text samples only; gradients/translucent unknown contexts are not claimed verified.",
+  "records": [
+    {
+      "direction": "blue",
+      "view": "home",
+      "checked": 219,
+      "unknown": 2,
+      "failures": [
+        {
+          "text": "松石青",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.85080409999999,
+            87.68290205,
+            89.438
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "银墨灰",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.85080409999999,
+            87.68290205,
+            89.438
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "行业观察2026Q3.pdf",
+          "className": "ph-slice-bar",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "经营指标.xlsx",
+          "className": "ph-slice-bar",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v2",
+          "className": "ph-version",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "指标",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第一季",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第二季",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第三季",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "工作表 1 / A1:D4",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "等待口径核对",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "场景检测集.zip",
+          "className": "ph-slice-bar",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "行业观察2026Q3.pdf",
+          "className": "ph-filename",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "质量定位",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "固定版本",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "内容结构",
+          "className": "ph-step-name",
+          "color": "rgb(12, 78, 151)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 2.54,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "从一个文件，",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "展开多层内容。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "正文、表格与质量报告分别保留。原件独立保留，不会被加工结果替换。",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "固定原件 v1",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "保留第 1–2 页定位",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "每个产物都有自己的摘要",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "新原件隔离，不等于派生结果不可用。",
+          "className": "ph-stage-aside",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "同一输入 · 同一加工尝试",
+          "className": "ph-visual-label",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "质量定位",
+          "className": "ph-step-name",
+          "color": "rgb(12, 78, 151)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 2.54,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "问题不悬空。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "回到具体的位置。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "运行完成后，仍要检查质量与语义。你核对的是具体页码与内容范围。",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "点选定位，查看核对依据如何跟随内容。",
+          "className": "ph-stage-aside",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "核对与固定版本",
+          "className": "ph-step-name",
+          "color": "rgb(12, 78, 151)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 2.54,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "把结果固定，",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "把依据一起留下。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "质量、许可与必需核对都满足后，结果绑定当前输入、加工尝试与产物清单。",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "核对只表达实际覆盖的范围",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "固定清单保留产物与版本",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "获取时重新检查来源许可",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "机制预演。没有执行真实发布或下载。",
+          "className": "ph-stage-aside",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "内容、范围与依据保留在同一版本",
+          "className": "ph-manifest-footer",
+          "color": "rgb(12, 78, 151)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 2.54,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "工作表 1 / A1:D4",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "单位：万元",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "期间：2026 年",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "旧发布 v2",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "scene-003.jpg",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "不可人工通过",
+          "className": "ph-disabled-control",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "工作台 / 总览",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资料总览",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.939608,
+            0.963137,
+            0.988039
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 25
+        }
+      ]
+    },
+    {
+      "direction": "blue",
+      "view": "portal",
+      "checked": 104,
+      "unknown": 34,
+      "failures": [
+        {
+          "text": "松石青",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.85080409999999,
+            87.68290205,
+            89.438
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "银墨灰",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.85080409999999,
+            87.68290205,
+            89.438
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "更新记录",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.941176,
+            0.962745,
+            0.988235
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "展示设计效果，非实际运行统计。",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.987765,
+            0.992863,
+            0.99898
+          ],
+          "ratio": 3.29,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "加工完成（份）",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.987765,
+            0.992863,
+            0.99898
+          ],
+          "ratio": 3.29,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "已发布（份）",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.987765,
+            0.992863,
+            0.99898
+          ],
+          "ratio": 3.29,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资产名称",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "类型",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "最新状态",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "可获取版本",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "来源与许可",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "登记 / 导入时间",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "blue",
+      "view": "assets",
+      "checked": 87,
+      "unknown": 17,
+      "failures": [
+        {
+          "text": "松石青",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.85080409999999,
+            87.68290205,
+            89.438
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "银墨灰",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.85080409999999,
+            87.68290205,
+            89.438
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资产名称",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "类型",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "最新状态",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "可获取版本",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "来源与许可",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "登记 / 导入时间",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.976471,
+            0.986274,
+            0.998039
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "blue",
+      "view": "quality",
+      "checked": 40,
+      "unknown": 17,
+      "failures": [
+        {
+          "text": "松石青",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.85080409999999,
+            87.68290205,
+            89.438
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "银墨灰",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.85080409999999,
+            87.68290205,
+            89.438
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "输入范围",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.973647,
+            0.984627,
+            0.997804
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第 1–2 页",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.973647,
+            0.984627,
+            0.997804
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "产物与血缘",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.973647,
+            0.984627,
+            0.997804
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "正文 + 页表格",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.973647,
+            0.984627,
+            0.997804
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "行业观察 · 2026 年第三季度\n\n1. 资料范围\n本报告汇总公开信息，示例正文可追溯至第 1–2 页。\n\n",
+          "className": "evidence-text",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.981176,
+            0.98902,
+            0.998431
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 14
+        }
+      ]
+    },
+    {
+      "direction": "jade",
+      "view": "home",
+      "checked": 219,
+      "unknown": 2,
+      "failures": [
+        {
+          "text": "冰川蓝",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.5778041,
+            88.30845069999998,
+            87.25590204999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "银墨灰",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.5778041,
+            88.30845069999998,
+            87.25590204999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "行业观察2026Q3.pdf",
+          "className": "ph-slice-bar",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "经营指标.xlsx",
+          "className": "ph-slice-bar",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v2",
+          "className": "ph-version",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "指标",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第一季",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第二季",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第三季",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "工作表 1 / A1:D4",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "等待口径核对",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "场景检测集.zip",
+          "className": "ph-slice-bar",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "行业观察2026Q3.pdf",
+          "className": "ph-filename",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "质量定位",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "固定版本",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "内容结构",
+          "className": "ph-step-name",
+          "color": "rgb(7, 94, 89)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 2.74,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "从一个文件，",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "展开多层内容。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "正文、表格与质量报告分别保留。原件独立保留，不会被加工结果替换。",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "固定原件 v1",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "保留第 1–2 页定位",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "每个产物都有自己的摘要",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "新原件隔离，不等于派生结果不可用。",
+          "className": "ph-stage-aside",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "同一输入 · 同一加工尝试",
+          "className": "ph-visual-label",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "质量定位",
+          "className": "ph-step-name",
+          "color": "rgb(7, 94, 89)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 2.74,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "问题不悬空。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "回到具体的位置。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "运行完成后，仍要检查质量与语义。你核对的是具体页码与内容范围。",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "点选定位，查看核对依据如何跟随内容。",
+          "className": "ph-stage-aside",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "范围待人工核对",
+          "className": "",
+          "color": "rgb(7, 94, 89)",
+          "background": [
+            190.52606674,
+            196.77314128,
+            194.43206284
+          ],
+          "ratio": 4.34,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "核对与固定版本",
+          "className": "ph-step-name",
+          "color": "rgb(7, 94, 89)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 2.74,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "把结果固定，",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "把依据一起留下。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "质量、许可与必需核对都满足后，结果绑定当前输入、加工尝试与产物清单。",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "核对只表达实际覆盖的范围",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "固定清单保留产物与版本",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "获取时重新检查来源许可",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "机制预演。没有执行真实发布或下载。",
+          "className": "ph-stage-aside",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "内容、范围与依据保留在同一版本",
+          "className": "ph-manifest-footer",
+          "color": "rgb(7, 94, 89)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 2.74,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "工作表 1 / A1:D4",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "单位：万元",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "期间：2026 年",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "旧发布 v2",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "scene-003.jpg",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "不可人工通过",
+          "className": "ph-disabled-control",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "工作台 / 总览",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资料总览",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.936667,
+            0.968824,
+            0.963922
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 25
+        }
+      ]
+    },
+    {
+      "direction": "jade",
+      "view": "portal",
+      "checked": 104,
+      "unknown": 34,
+      "failures": [
+        {
+          "text": "冰川蓝",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.5778041,
+            88.30845069999998,
+            87.25590204999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "银墨灰",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.5778041,
+            88.30845069999998,
+            87.25590204999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "更新记录",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.931373,
+            0.966667,
+            0.958824
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "展示设计效果，非实际运行统计。",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.985216,
+            0.993882,
+            0.991333
+          ],
+          "ratio": 3.29,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "加工完成（份）",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.985216,
+            0.993882,
+            0.991333
+          ],
+          "ratio": 3.29,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "已发布（份）",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.985216,
+            0.993882,
+            0.991333
+          ],
+          "ratio": 3.29,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资产名称",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "类型",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "最新状态",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "可获取版本",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "来源与许可",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "登记 / 导入时间",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "jade",
+      "view": "assets",
+      "checked": 87,
+      "unknown": 17,
+      "failures": [
+        {
+          "text": "冰川蓝",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.5778041,
+            88.30845069999998,
+            87.25590204999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "银墨灰",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.5778041,
+            88.30845069999998,
+            87.25590204999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资产名称",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "类型",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "最新状态",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "可获取版本",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "来源与许可",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "登记 / 导入时间",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.971569,
+            0.988235,
+            0.983333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "jade",
+      "view": "quality",
+      "checked": 40,
+      "unknown": 17,
+      "failures": [
+        {
+          "text": "冰川蓝",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.5778041,
+            88.30845069999998,
+            87.25590204999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "银墨灰",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            85.5778041,
+            88.30845069999998,
+            87.25590204999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "输入范围",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.968157,
+            0.986824,
+            0.981333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第 1–2 页",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.968157,
+            0.986824,
+            0.981333
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "产物与血缘",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.968157,
+            0.986824,
+            0.981333
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "正文 + 页表格",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.968157,
+            0.986824,
+            0.981333
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "行业观察 · 2026 年第三季度\n\n1. 资料范围\n本报告汇总公开信息，示例正文可追溯至第 1–2 页。\n\n",
+          "className": "evidence-text",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.977255,
+            0.990588,
+            0.986667
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 14
+        }
+      ]
+    },
+    {
+      "direction": "graphite",
+      "view": "home",
+      "checked": 219,
+      "unknown": 2,
+      "failures": [
+        {
+          "text": "冰川蓝",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            86.55335274999999,
+            87.60590204999998,
+            88.66099999999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "松石青",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            86.55335274999999,
+            87.60590204999998,
+            88.66099999999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "行业观察2026Q3.pdf",
+          "className": "ph-slice-bar",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "经营指标.xlsx",
+          "className": "ph-slice-bar",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v2",
+          "className": "ph-version",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "指标",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第一季",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第二季",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第三季",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "工作表 1 / A1:D4",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "等待口径核对",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "场景检测集.zip",
+          "className": "ph-slice-bar",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "行业观察2026Q3.pdf",
+          "className": "ph-filename",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "质量定位",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "固定版本",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "内容结构",
+          "className": "ph-step-name",
+          "color": "rgb(43, 56, 74)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.76,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "从一个文件，",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "展开多层内容。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "正文、表格与质量报告分别保留。原件独立保留，不会被加工结果替换。",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "固定原件 v1",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "保留第 1–2 页定位",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "每个产物都有自己的摘要",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "新原件隔离，不等于派生结果不可用。",
+          "className": "ph-stage-aside",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "同一输入 · 同一加工尝试",
+          "className": "ph-visual-label",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "质量定位",
+          "className": "ph-step-name",
+          "color": "rgb(43, 56, 74)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.76,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "问题不悬空。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "回到具体的位置。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "运行完成后，仍要检查质量与语义。你核对的是具体页码与内容范围。",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "点选定位，查看核对依据如何跟随内容。",
+          "className": "ph-stage-aside",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "核对与固定版本",
+          "className": "ph-step-name",
+          "color": "rgb(43, 56, 74)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.76,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "把结果固定，",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "把依据一起留下。",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 36
+        },
+        {
+          "text": "质量、许可与必需核对都满足后，结果绑定当前输入、加工尝试与产物清单。",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "核对只表达实际覆盖的范围",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "固定清单保留产物与版本",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "获取时重新检查来源许可",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "机制预演。没有执行真实发布或下载。",
+          "className": "ph-stage-aside",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "内容、范围与依据保留在同一版本",
+          "className": "ph-manifest-footer",
+          "color": "rgb(43, 56, 74)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.76,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "工作表 1 / A1:D4",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "单位：万元",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "期间：2026 年",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "旧发布 v2",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "scene-003.jpg",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "不可人工通过",
+          "className": "ph-disabled-control",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "工作台 / 总览",
+          "className": "",
+          "color": "color(srgb 0.24902 0.330392 0.398039)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资料总览",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.952549,
+            0.959412,
+            0.97098
+          ],
+          "ratio": 1.43,
+          "required": 3,
+          "size": 25
+        }
+      ]
+    },
+    {
+      "direction": "graphite",
+      "view": "portal",
+      "checked": 104,
+      "unknown": 34,
+      "failures": [
+        {
+          "text": "冰川蓝",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            86.55335274999999,
+            87.60590204999998,
+            88.66099999999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "松石青",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            86.55335274999999,
+            87.60590204999998,
+            88.66099999999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "更新记录",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.943137,
+            0.954902,
+            0.966667
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "展示设计效果，非实际运行统计。",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.988275,
+            0.990824,
+            0.993373
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "加工完成（份）",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.988275,
+            0.990824,
+            0.993373
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "已发布（份）",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.988275,
+            0.990824,
+            0.993373
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资产名称",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "类型",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "最新状态",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "可获取版本",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "来源与许可",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "登记 / 导入时间",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "graphite",
+      "view": "assets",
+      "checked": 87,
+      "unknown": 17,
+      "failures": [
+        {
+          "text": "冰川蓝",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            86.55335274999999,
+            87.60590204999998,
+            88.66099999999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "松石青",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            86.55335274999999,
+            87.60590204999998,
+            88.66099999999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资产名称",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "类型",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "最新状态",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "可获取版本",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "来源与许可",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "登记 / 导入时间",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.977451,
+            0.982353,
+            0.987255
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "graphite",
+      "view": "quality",
+      "checked": 40,
+      "unknown": 17,
+      "failures": [
+        {
+          "text": "冰川蓝",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            86.55335274999999,
+            87.60590204999998,
+            88.66099999999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "松石青",
+          "className": "palette-name",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            86.55335274999999,
+            87.60590204999998,
+            88.66099999999999
+          ],
+          "ratio": 1.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "输入范围",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.974745,
+            0.980235,
+            0.985726
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第 1–2 页",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.974745,
+            0.980235,
+            0.985726
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "产物与血缘",
+          "className": "",
+          "color": "rgb(77, 98, 116)",
+          "background": [
+            0.974745,
+            0.980235,
+            0.985726
+          ],
+          "ratio": 3.3,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "正文 + 页表格",
+          "className": "",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.974745,
+            0.980235,
+            0.985726
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "行业观察 · 2026 年第三季度\n\n1. 资料范围\n本报告汇总公开信息，示例正文可追溯至第 1–2 页。\n\n",
+          "className": "evidence-text",
+          "color": "rgb(23, 43, 58)",
+          "background": [
+            0.981961,
+            0.985882,
+            0.989804
+          ],
+          "ratio": 1.43,
+          "required": 4.5,
+          "size": 14
+        }
+      ]
+    }
+  ]
+}

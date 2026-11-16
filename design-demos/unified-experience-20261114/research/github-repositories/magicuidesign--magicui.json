@@ -1,0 +1,15 @@
+{
+  "repository": "magicuidesign/magicui",
+  "stars": 23257,
+  "pushed_at": "2026-11-13T14:33:41Z",
+  "updated_at": "2026-11-13T15:16:48Z",
+  "archived": false,
+  "disabled": false,
+  "license": "MIT",
+  "branch": "main",
+  "url": "https://github.com/magicuidesign/magicui",
+  "default_commit_sha": "6f7b531e77659855d4bc1bec8e20fdb0c8199b20",
+  "default_commit_date": "2026-11-13T14:33:41Z",
+  "default_commit_url": "https://github.com/magicuidesign/magicui/commit/6f7b531e77659855d4bc1bec8e20fdb0c8199b20",
+  "default_commit_message": "feat(tweet-card): add logo prop to switch to the X logo (#1086)"
+}

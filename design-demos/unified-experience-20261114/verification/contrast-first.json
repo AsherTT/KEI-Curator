@@ -1,0 +1,1631 @@
+{
+  "method": "Opaque-background text samples only; gradients/translucent unknown contexts are not claimed verified.",
+  "records": [
+    {
+      "direction": "a",
+      "view": "home",
+      "checked": 22,
+      "unknown": 39,
+      "failures": [
+        {
+          "text": "核对依据",
+          "className": "",
+          "color": "rgb(97, 114, 138)",
+          "background": [
+            234,
+            240,
+            248
+          ],
+          "ratio": 4.28,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "a",
+      "view": "portal",
+      "checked": 56,
+      "unknown": 27,
+      "failures": [
+        {
+          "text": "本机",
+          "className": "avatar",
+          "color": "rgb(88, 115, 154)",
+          "background": [
+            230,
+            237,
+            247
+          ],
+          "ratio": 4.11,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "周一至周日",
+          "className": "period",
+          "color": "rgb(106, 125, 150)",
+          "background": [
+            242,
+            245,
+            250
+          ],
+          "ratio": 3.85,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "加工完成",
+          "className": "",
+          "color": "rgb(102, 121, 144)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 4.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "已发布",
+          "className": "",
+          "color": "rgb(102, 121, 144)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 4.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "3",
+          "className": "count",
+          "color": "rgb(70, 121, 188)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 4.45,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "文档 · PDF",
+          "className": "task-type",
+          "color": "rgb(98, 132, 177)",
+          "background": [
+            237,
+            243,
+            251
+          ],
+          "ratio": 3.45,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "行业观察2026Q3.pdf",
+          "className": "",
+          "color": "rgb(98, 121, 148)",
+          "background": [
+            237,
+            243,
+            251
+          ],
+          "ratio": 4.02,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "第 1—2 页 · 文字与表格",
+          "className": "",
+          "color": "rgb(98, 121, 148)",
+          "background": [
+            237,
+            243,
+            251
+          ],
+          "ratio": 4.02,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "表格 · XLSX",
+          "className": "task-type",
+          "color": "rgb(98, 132, 177)",
+          "background": [
+            237,
+            243,
+            251
+          ],
+          "ratio": 3.45,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "经营指标.xlsx",
+          "className": "",
+          "color": "rgb(98, 121, 148)",
+          "background": [
+            237,
+            243,
+            251
+          ],
+          "ratio": 4.02,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "经营概览 · B2:D6",
+          "className": "",
+          "color": "rgb(98, 121, 148)",
+          "background": [
+            237,
+            243,
+            251
+          ],
+          "ratio": 4.02,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "图片标注 · COCO",
+          "className": "task-type",
+          "color": "rgb(98, 132, 177)",
+          "background": [
+            237,
+            243,
+            251
+          ],
+          "ratio": 3.45,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "新结果硬失败。旧可用发布仍保留。",
+          "className": "",
+          "color": "rgb(98, 121, 148)",
+          "background": [
+            237,
+            243,
+            251
+          ],
+          "ratio": 4.02,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "原件、加工结果与发布版本分别保存。一次人工核对，只表达实际检查过的范围。",
+          "className": "",
+          "color": "rgb(116, 132, 154)",
+          "background": [
+            247,
+            249,
+            252
+          ],
+          "ratio": 3.61,
+          "required": 4.5,
+          "size": 14
+        }
+      ]
+    },
+    {
+      "direction": "a",
+      "view": "assets",
+      "checked": 48,
+      "unknown": 30,
+      "failures": [
+        {
+          "text": "本机",
+          "className": "avatar",
+          "color": "rgb(88, 115, 154)",
+          "background": [
+            230,
+            237,
+            247
+          ],
+          "ratio": 4.11,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资料名称",
+          "className": "",
+          "color": "rgb(131, 145, 163)",
+          "background": [
+            249,
+            251,
+            253
+          ],
+          "ratio": 3.09,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "类型",
+          "className": "",
+          "color": "rgb(131, 145, 163)",
+          "background": [
+            249,
+            251,
+            253
+          ],
+          "ratio": 3.09,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "状态",
+          "className": "",
+          "color": "rgb(131, 145, 163)",
+          "background": [
+            249,
+            251,
+            253
+          ],
+          "ratio": 3.09,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "版本",
+          "className": "",
+          "color": "rgb(131, 145, 163)",
+          "background": [
+            249,
+            251,
+            253
+          ],
+          "ratio": 3.09,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "操作",
+          "className": "",
+          "color": "rgb(131, 145, 163)",
+          "background": [
+            249,
+            251,
+            253
+          ],
+          "ratio": 3.09,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "文档",
+          "className": "asset-kind",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1.2",
+          "className": "asset-version number",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "表格",
+          "className": "asset-kind",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1.0",
+          "className": "asset-version number",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "图片标注",
+          "className": "asset-kind",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v2.0",
+          "className": "asset-version number",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "文档",
+          "className": "asset-kind",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1.1",
+          "className": "asset-version number",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "表格",
+          "className": "asset-kind",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1.0",
+          "className": "asset-version number",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "图片标注",
+          "className": "asset-kind",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1.0",
+          "className": "asset-version number",
+          "color": "rgb(123, 137, 155)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "a",
+      "view": "quality",
+      "checked": 37,
+      "unknown": 27,
+      "failures": [
+        {
+          "text": "本机",
+          "className": "avatar",
+          "color": "rgb(88, 115, 154)",
+          "background": [
+            230,
+            237,
+            247
+          ],
+          "ratio": 4.11,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "输入原件版本固定",
+          "className": "",
+          "color": "rgb(98, 123, 153)",
+          "background": [
+            246,
+            249,
+            253
+          ],
+          "ratio": 4.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "加工结果可追溯",
+          "className": "",
+          "color": "rgb(98, 123, 153)",
+          "background": [
+            246,
+            249,
+            253
+          ],
+          "ratio": 4.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "发布清单独立",
+          "className": "",
+          "color": "rgb(98, 123, 153)",
+          "background": [
+            246,
+            249,
+            253
+          ],
+          "ratio": 4.13,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "提取定位与内容示例",
+          "className": "evidence-sheet-title",
+          "color": "rgb(98, 123, 155)",
+          "background": [
+            240,
+            245,
+            252
+          ],
+          "ratio": 3.97,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "原件位置",
+          "className": "",
+          "color": "rgb(116, 132, 154)",
+          "background": [
+            251,
+            252,
+            254
+          ],
+          "ratio": 3.71,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "加工结果示例",
+          "className": "",
+          "color": "rgb(116, 132, 154)",
+          "background": [
+            251,
+            252,
+            254
+          ],
+          "ratio": 3.71,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "需要核对",
+          "className": "",
+          "color": "rgb(116, 132, 154)",
+          "background": [
+            251,
+            252,
+            254
+          ],
+          "ratio": 3.71,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "原件隔离与派生结果分别检查。核对记录只表达实际覆盖的范围，不代表整份资料无误。",
+          "className": "quality-policy",
+          "color": "rgb(112, 129, 154)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.97,
+          "required": 4.5,
+          "size": 14
+        },
+        {
+          "text": "下一步：记录位置、范围和依据。原型不会执行实际发布。",
+          "className": "",
+          "color": "rgb(110, 129, 154)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 3.99,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "b",
+      "view": "home",
+      "checked": 38,
+      "unknown": 24,
+      "failures": []
+    },
+    {
+      "direction": "b",
+      "view": "portal",
+      "checked": 90,
+      "unknown": 7,
+      "failures": []
+    },
+    {
+      "direction": "b",
+      "view": "assets",
+      "checked": 50,
+      "unknown": 7,
+      "failures": []
+    },
+    {
+      "direction": "b",
+      "view": "quality",
+      "checked": 33,
+      "unknown": 7,
+      "failures": []
+    },
+    {
+      "direction": "c",
+      "view": "home",
+      "checked": 71,
+      "unknown": 2,
+      "failures": [
+        {
+          "text": "指标",
+          "className": "",
+          "color": "rgb(130, 117, 141)",
+          "background": [
+            247,
+            244,
+            251
+          ],
+          "ratio": 3.95,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第一季",
+          "className": "",
+          "color": "rgb(130, 117, 141)",
+          "background": [
+            247,
+            244,
+            251
+          ],
+          "ratio": 3.95,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第二季",
+          "className": "",
+          "color": "rgb(130, 117, 141)",
+          "background": [
+            247,
+            244,
+            251
+          ],
+          "ratio": 3.95,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第三季",
+          "className": "",
+          "color": "rgb(130, 117, 141)",
+          "background": [
+            247,
+            244,
+            251
+          ],
+          "ratio": 3.95,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "原创结构示意 · 固定合成样例 · 不连接业务服务",
+          "className": "space-caption",
+          "color": "rgb(136, 122, 149)",
+          "background": [
+            245,
+            244,
+            248
+          ],
+          "ratio": 3.64,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "为本机资料整理而设计。",
+          "className": "copyright",
+          "color": "rgb(137, 124, 149)",
+          "background": [
+            245,
+            244,
+            248
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "当前展示为方向 C「棱镜资料空间」。",
+          "className": "copyright",
+          "color": "rgb(137, 124, 149)",
+          "background": [
+            245,
+            244,
+            248
+          ],
+          "ratio": 3.56,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "c",
+      "view": "portal",
+      "checked": 91,
+      "unknown": 4,
+      "failures": [
+        {
+          "text": "6 份代表样例",
+          "className": "count",
+          "color": "rgb(148, 132, 159)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.44,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "固定版本与当前加工",
+          "className": "index-label",
+          "color": "rgb(143, 130, 155)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.58,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1 · 待核对",
+          "className": "",
+          "color": "rgb(136, 123, 148)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.93,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v3 · 质量硬失败",
+          "className": "",
+          "color": "rgb(136, 123, 148)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.93,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1 · 已发布",
+          "className": "",
+          "color": "rgb(136, 123, 148)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.93,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1 · 已发布",
+          "className": "",
+          "color": "rgb(136, 123, 148)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.93,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1 · 原件隔离",
+          "className": "",
+          "color": "rgb(136, 123, 148)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.93,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "全部来自原创演示资料",
+          "className": "",
+          "color": "rgb(136, 122, 148)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.97,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "许可：CC0-1.0",
+          "className": "",
+          "color": "rgb(136, 122, 148)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.97,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "原件 v2 · 隔离保留",
+          "className": "",
+          "color": "rgb(138, 122, 151)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.93,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "固定合成示例",
+          "className": "",
+          "color": "rgb(138, 122, 151)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.93,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "Semantics!A1:F7",
+          "className": "content-location",
+          "color": "rgb(140, 123, 155)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.85,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "指标",
+          "className": "",
+          "color": "rgb(142, 124, 158)",
+          "background": [
+            247,
+            244,
+            251
+          ],
+          "ratio": 3.49,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第一季",
+          "className": "",
+          "color": "rgb(142, 124, 158)",
+          "background": [
+            247,
+            244,
+            251
+          ],
+          "ratio": 3.49,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第二季",
+          "className": "",
+          "color": "rgb(142, 124, 158)",
+          "background": [
+            247,
+            244,
+            251
+          ],
+          "ratio": 3.49,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "第三季",
+          "className": "",
+          "color": "rgb(142, 124, 158)",
+          "background": [
+            247,
+            244,
+            251
+          ],
+          "ratio": 3.49,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "/ 份 · 示例",
+          "className": "small",
+          "color": "rgb(139, 124, 152)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.84,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "查看趋势数据文字",
+          "className": "",
+          "color": "rgb(136, 119, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.1,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "来源与许可",
+          "className": "small",
+          "color": "rgb(148, 131, 159)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "CC0-1.0 · 来源依据已固定",
+          "className": "",
+          "color": "rgb(130, 113, 142)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.44,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "本原型不连接许可服务",
+          "className": "",
+          "color": "rgb(130, 113, 142)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.44,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "输入与加工",
+          "className": "small",
+          "color": "rgb(148, 131, 159)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "xlsx-semantic",
+          "className": "",
+          "color": "rgb(130, 113, 142)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.44,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "规则版本：2026.11 · 示例",
+          "className": "",
+          "color": "rgb(130, 113, 142)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.44,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "本次定位范围",
+          "className": "small",
+          "color": "rgb(148, 131, 159)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "产物摘要：21d8e61c…45a0",
+          "className": "",
+          "color": "rgb(130, 113, 142)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.44,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "已识别单位“万元”和期间“2026年”；需确认这些口径与内容一致。",
+          "className": "",
+          "color": "rgb(138, 115, 155)",
+          "background": [
+            245,
+            240,
+            250
+          ],
+          "ratio": 3.74,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "同一来源、同一输入、同一加工尝试的核对依据。",
+          "className": "",
+          "color": "rgb(137, 122, 149)",
+          "background": [
+            245,
+            244,
+            248
+          ],
+          "ratio": 3.63,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "原件隔离保留 · 派生结果独立判断",
+          "className": "",
+          "color": "rgb(137, 122, 149)",
+          "background": [
+            245,
+            244,
+            248
+          ],
+          "ratio": 3.63,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "c",
+      "view": "assets",
+      "checked": 57,
+      "unknown": 1,
+      "failures": [
+        {
+          "text": "展示 6 / 32 份示例",
+          "className": "filter-info num",
+          "color": "rgb(137, 121, 149)",
+          "background": [
+            250.79999999999998,
+            250.38,
+            252.06
+          ],
+          "ratio": 3.86,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "资产与来源",
+          "className": "",
+          "color": "rgb(139, 122, 151)",
+          "background": [
+            250,
+            248,
+            252
+          ],
+          "ratio": 3.73,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "类型",
+          "className": "",
+          "color": "rgb(139, 122, 151)",
+          "background": [
+            250,
+            248,
+            252
+          ],
+          "ratio": 3.73,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "版本",
+          "className": "",
+          "color": "rgb(139, 122, 151)",
+          "background": [
+            250,
+            248,
+            252
+          ],
+          "ratio": 3.73,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "当前状态",
+          "className": "",
+          "color": "rgb(139, 122, 151)",
+          "background": [
+            250,
+            248,
+            252
+          ],
+          "ratio": 3.73,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "原创演示资料 · CC0-1.0",
+          "className": "",
+          "color": "rgb(148, 131, 159)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "文档",
+          "className": "catalog-type",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "v1",
+          "className": "catalog-version num",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "原创演示资料 · CC0-1.0",
+          "className": "",
+          "color": "rgb(148, 131, 159)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "表格",
+          "className": "catalog-type",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "v2",
+          "className": "catalog-version num",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "原创演示资料 · CC0-1.0",
+          "className": "",
+          "color": "rgb(148, 131, 159)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "图片标注",
+          "className": "catalog-type",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "v3",
+          "className": "catalog-version num",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "原创演示资料 · CC0-1.0",
+          "className": "",
+          "color": "rgb(148, 131, 159)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "文档",
+          "className": "catalog-type",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "v1",
+          "className": "catalog-version num",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "原创演示资料 · CC0-1.0",
+          "className": "",
+          "color": "rgb(148, 131, 159)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "表格",
+          "className": "catalog-type",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "v1",
+          "className": "catalog-version num",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "原创演示资料 · CC0-1.0",
+          "className": "",
+          "color": "rgb(148, 131, 159)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.47,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "图片标注",
+          "className": "catalog-type",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "v1",
+          "className": "catalog-version num",
+          "color": "rgb(134, 113, 144)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.37,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "原件隔离保存；是否可获取，以具体派生发布的质量、核对和许可为准。",
+          "className": "catalog-end",
+          "color": "rgb(139, 123, 151)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.88,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "示例不提供真实下载、发布或撤回，不连接业务 API。",
+          "className": "aside-rule",
+          "color": "rgb(138, 118, 151)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4.08,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    },
+    {
+      "direction": "c",
+      "view": "quality",
+      "checked": 57,
+      "unknown": 1,
+      "failures": [
+        {
+          "text": "待核对 12",
+          "className": "",
+          "color": "rgb(138, 118, 151)",
+          "background": [
+            250.79999999999998,
+            250.38,
+            252.06
+          ],
+          "ratio": 3.95,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "硬失败 4",
+          "className": "",
+          "color": "rgb(138, 118, 151)",
+          "background": [
+            250.79999999999998,
+            250.38,
+            252.06
+          ],
+          "ratio": 3.95,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "已发布 16",
+          "className": "",
+          "color": "rgb(138, 118, 151)",
+          "background": [
+            250.79999999999998,
+            250.38,
+            252.06
+          ],
+          "ratio": 3.95,
+          "required": 4.5,
+          "size": 13
+        },
+        {
+          "text": "代表样例，不是完整数量列表",
+          "className": "small muted",
+          "color": "rgb(120, 114, 131)",
+          "background": [
+            245,
+            244,
+            248
+          ],
+          "ratio": 4.23,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1 · 第 1–2 页 · 正文与表格",
+          "className": "row-meta",
+          "color": "rgb(140, 119, 154)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v2 · Semantics!A1:F7 · 单位与期间",
+          "className": "row-meta",
+          "color": "rgb(140, 119, 154)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v3 · train / images/image_002.jpg",
+          "className": "row-meta",
+          "color": "rgb(140, 119, 154)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1 · 第 2 节 · 条目 1–3",
+          "className": "row-meta",
+          "color": "rgb(140, 119, 154)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "v1 · 第 1–4 行 · 来源及许可列",
+          "className": "row-meta",
+          "color": "rgb(140, 119, 154)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 4,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "固定输入",
+          "className": "",
+          "color": "rgb(137, 112, 149)",
+          "background": [
+            248,
+            245,
+            252
+          ],
+          "ratio": 4.04,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "加工尝试",
+          "className": "",
+          "color": "rgb(137, 112, 149)",
+          "background": [
+            248,
+            245,
+            252
+          ],
+          "ratio": 4.04,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "产物摘要",
+          "className": "",
+          "color": "rgb(137, 112, 149)",
+          "background": [
+            248,
+            245,
+            252
+          ],
+          "ratio": 4.04,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "核对范围",
+          "className": "",
+          "color": "rgb(137, 112, 149)",
+          "background": [
+            248,
+            245,
+            252
+          ],
+          "ratio": 4.04,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "获取时还需重新检查来源许可。",
+          "className": "",
+          "color": "rgb(150, 127, 158)",
+          "background": [
+            254.29999999999998,
+            254.23,
+            254.51
+          ],
+          "ratio": 3.58,
+          "required": 4.5,
+          "size": 12
+        }
+      ]
+    }
+  ]
+}

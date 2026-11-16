@@ -1,0 +1,89 @@
+{
+  "method": "Opaque-background text samples only; gradients/translucent unknown contexts are not claimed verified.",
+  "records": [
+    {
+      "direction": "blue",
+      "view": "home",
+      "checked": 219,
+      "unknown": 2,
+      "failures": []
+    },
+    {
+      "direction": "blue",
+      "view": "portal",
+      "checked": 104,
+      "unknown": 34,
+      "failures": []
+    },
+    {
+      "direction": "blue",
+      "view": "assets",
+      "checked": 87,
+      "unknown": 17,
+      "failures": []
+    },
+    {
+      "direction": "blue",
+      "view": "quality",
+      "checked": 40,
+      "unknown": 17,
+      "failures": []
+    },
+    {
+      "direction": "jade",
+      "view": "home",
+      "checked": 219,
+      "unknown": 2,
+      "failures": []
+    },
+    {
+      "direction": "jade",
+      "view": "portal",
+      "checked": 104,
+      "unknown": 34,
+      "failures": []
+    },
+    {
+      "direction": "jade",
+      "view": "assets",
+      "checked": 87,
+      "unknown": 17,
+      "failures": []
+    },
+    {
+      "direction": "jade",
+      "view": "quality",
+      "checked": 40,
+      "unknown": 17,
+      "failures": []
+    },
+    {
+      "direction": "graphite",
+      "view": "home",
+      "checked": 219,
+      "unknown": 2,
+      "failures": []
+    },
+    {
+      "direction": "graphite",
+      "view": "portal",
+      "checked": 104,
+      "unknown": 34,
+      "failures": []
+    },
+    {
+      "direction": "graphite",
+      "view": "assets",
+      "checked": 87,
+      "unknown": 17,
+      "failures": []
+    },
+    {
+      "direction": "graphite",
+      "view": "quality",
+      "checked": 40,
+      "unknown": 17,
+      "failures": []
+    }
+  ]
+}

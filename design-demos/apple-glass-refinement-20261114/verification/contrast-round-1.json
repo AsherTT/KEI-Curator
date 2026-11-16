@@ -1,0 +1,794 @@
+{
+  "method": "Opaque-background text samples only; gradients/translucent unknown contexts are not claimed verified.",
+  "records": [
+    {
+      "direction": "blue",
+      "view": "home",
+      "checked": 111,
+      "unknown": 103,
+      "failures": [
+        {
+          "text": "原创结构示意 · 固定合成样例 · 不连接业务服务",
+          "className": "ph-space-caption",
+          "color": "rgb(122, 129, 137)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 3.61,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "设计原型 · 示例数据",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "份资产",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "16 已发布",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "12 待核对",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "4 隔离",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "同一份原件，可以展开正文、表格或标注关系。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "每一块内容，都保留返回原处的线索。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "一份资料，从内容展开，到核对完成。",
+          "className": "",
+          "color": "rgb(112, 118, 129)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.19,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "沿着它的来处，回看每一次决定。",
+          "className": "",
+          "color": "rgb(112, 118, 129)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.19,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "固定合成示例 · 不连接业务服务",
+          "className": "",
+          "color": "rgb(120, 128, 138)",
+          "background": [
+            253.812,
+            253.92000000000002,
+            254.13600000000002
+          ],
+          "ratio": 3.96,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "内容结构 / 3 个章节",
+          "className": "",
+          "color": "rgb(120, 128, 138)",
+          "background": [
+            253.812,
+            253.92000000000002,
+            254.13600000000002
+          ],
+          "ratio": 3.96,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "待核对与硬失败不是同一种状态。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "新结果失败，也不会覆盖旧的固定发布。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "从资料总览进入每个固定版本，",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "让待核对的工作有序展开。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "固定合成示例",
+          "className": "",
+          "color": "rgb(128, 135, 145)",
+          "background": [
+            254.7074,
+            254.73399999999998,
+            254.78719999999998
+          ],
+          "ratio": 3.62,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "清楚地看内容，有范围地做决定。",
+          "className": "",
+          "color": "rgb(115, 123, 132)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 3.93,
+          "required": 4.5,
+          "size": 16
+        }
+      ]
+    },
+    {
+      "direction": "blue",
+      "view": "portal",
+      "checked": 100,
+      "unknown": 26,
+      "failures": []
+    },
+    {
+      "direction": "blue",
+      "view": "assets",
+      "checked": 70,
+      "unknown": 25,
+      "failures": []
+    },
+    {
+      "direction": "blue",
+      "view": "quality",
+      "checked": 28,
+      "unknown": 20,
+      "failures": []
+    },
+    {
+      "direction": "jade",
+      "view": "home",
+      "checked": 111,
+      "unknown": 103,
+      "failures": [
+        {
+          "text": "原创结构示意 · 固定合成样例 · 不连接业务服务",
+          "className": "ph-space-caption",
+          "color": "rgb(122, 129, 137)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 3.61,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "设计原型 · 示例数据",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "份资产",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "16 已发布",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "12 待核对",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "4 隔离",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "同一份原件，可以展开正文、表格或标注关系。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "每一块内容，都保留返回原处的线索。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "一份资料，从内容展开，到核对完成。",
+          "className": "",
+          "color": "rgb(112, 118, 129)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.19,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "沿着它的来处，回看每一次决定。",
+          "className": "",
+          "color": "rgb(112, 118, 129)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.19,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "固定合成示例 · 不连接业务服务",
+          "className": "",
+          "color": "rgb(120, 128, 138)",
+          "background": [
+            253.812,
+            253.92000000000002,
+            254.13600000000002
+          ],
+          "ratio": 3.96,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "内容结构 / 3 个章节",
+          "className": "",
+          "color": "rgb(120, 128, 138)",
+          "background": [
+            253.812,
+            253.92000000000002,
+            254.13600000000002
+          ],
+          "ratio": 3.96,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "待核对与硬失败不是同一种状态。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "新结果失败，也不会覆盖旧的固定发布。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "从资料总览进入每个固定版本，",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "让待核对的工作有序展开。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "固定合成示例",
+          "className": "",
+          "color": "rgb(128, 135, 145)",
+          "background": [
+            254.7074,
+            254.73399999999998,
+            254.78719999999998
+          ],
+          "ratio": 3.62,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "清楚地看内容，有范围地做决定。",
+          "className": "",
+          "color": "rgb(115, 123, 132)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 3.93,
+          "required": 4.5,
+          "size": 16
+        }
+      ]
+    },
+    {
+      "direction": "jade",
+      "view": "portal",
+      "checked": 100,
+      "unknown": 26,
+      "failures": []
+    },
+    {
+      "direction": "jade",
+      "view": "assets",
+      "checked": 70,
+      "unknown": 25,
+      "failures": []
+    },
+    {
+      "direction": "jade",
+      "view": "quality",
+      "checked": 28,
+      "unknown": 20,
+      "failures": []
+    },
+    {
+      "direction": "graphite",
+      "view": "home",
+      "checked": 111,
+      "unknown": 103,
+      "failures": [
+        {
+          "text": "原创结构示意 · 固定合成样例 · 不连接业务服务",
+          "className": "ph-space-caption",
+          "color": "rgb(122, 129, 137)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 3.61,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "设计原型 · 示例数据",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "份资产",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "16 已发布",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "12 待核对",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "4 隔离",
+          "className": "",
+          "color": "rgb(112, 119, 130)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.14,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "同一份原件，可以展开正文、表格或标注关系。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "每一块内容，都保留返回原处的线索。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "一份资料，从内容展开，到核对完成。",
+          "className": "",
+          "color": "rgb(112, 118, 129)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.19,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "沿着它的来处，回看每一次决定。",
+          "className": "",
+          "color": "rgb(112, 118, 129)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.19,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "固定合成示例 · 不连接业务服务",
+          "className": "",
+          "color": "rgb(120, 128, 138)",
+          "background": [
+            253.812,
+            253.92000000000002,
+            254.13600000000002
+          ],
+          "ratio": 3.96,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "内容结构 / 3 个章节",
+          "className": "",
+          "color": "rgb(120, 128, 138)",
+          "background": [
+            253.812,
+            253.92000000000002,
+            254.13600000000002
+          ],
+          "ratio": 3.96,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "待核对与硬失败不是同一种状态。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "新结果失败，也不会覆盖旧的固定发布。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "从资料总览进入每个固定版本，",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "让待核对的工作有序展开。",
+          "className": "",
+          "color": "rgb(107, 114, 123)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 4.46,
+          "required": 4.5,
+          "size": 15
+        },
+        {
+          "text": "固定合成示例",
+          "className": "",
+          "color": "rgb(128, 135, 145)",
+          "background": [
+            254.7074,
+            254.73399999999998,
+            254.78719999999998
+          ],
+          "ratio": 3.62,
+          "required": 4.5,
+          "size": 12
+        },
+        {
+          "text": "清楚地看内容，有范围地做决定。",
+          "className": "",
+          "color": "rgb(115, 123, 132)",
+          "background": [
+            244,
+            245,
+            247
+          ],
+          "ratio": 3.93,
+          "required": 4.5,
+          "size": 16
+        }
+      ]
+    },
+    {
+      "direction": "graphite",
+      "view": "portal",
+      "checked": 100,
+      "unknown": 26,
+      "failures": []
+    },
+    {
+      "direction": "graphite",
+      "view": "assets",
+      "checked": 70,
+      "unknown": 25,
+      "failures": []
+    },
+    {
+      "direction": "graphite",
+      "view": "quality",
+      "checked": 28,
+      "unknown": 20,
+      "failures": []
+    }
+  ]
+}

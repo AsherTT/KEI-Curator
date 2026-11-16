@@ -1,0 +1,15 @@
+{
+  "repository": "apache/echarts",
+  "stars": 67715,
+  "pushed_at": "2026-10-13T09:27:20Z",
+  "updated_at": "2026-11-13T17:48:42Z",
+  "archived": false,
+  "disabled": false,
+  "license": "Apache-2.0",
+  "branch": "master",
+  "url": "https://github.com/apache/echarts",
+  "default_commit_sha": "34f4d927eafe251f26f63afd3aeefa30f2feba30",
+  "default_commit_date": "2026-10-04T10:59:16Z",
+  "default_commit_url": "https://github.com/apache/echarts/commit/34f4d927eafe251f26f63afd3aeefa30f2feba30",
+  "default_commit_message": "Merge pull request #21777 from apache/dependabot/npm_and_yarn/multi-b04dc22ff7"
+}

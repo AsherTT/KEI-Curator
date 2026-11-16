@@ -1,0 +1,930 @@
+{
+  "role": "GPT 原型开发自检，非 GLM / Deepseek 独立验收",
+  "status": "pass with explicit evidence inheritance",
+  "finalSourceSha256": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d",
+  "firstRound": {
+    "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1",
+    "total": 36,
+    "passed": 33,
+    "failed": 3,
+    "report": "render-round-1.json"
+  },
+  "failedFollowup": {
+    "sourceSha256": "d8c92c559f1dc61f334171e6074d534903e31e7f8a5990406818bf8f40df5b3f",
+    "report": "render-round-2.json",
+    "failure": "三色768 Home伪元素光晕left/right -30px导致scrollWidth778；只修卡片和SVG不足"
+  },
+  "combinedCoverage": {
+    "totalCombinations": 36,
+    "responsiveSourceLiveRechecked": 7,
+    "inheritedFirstRoundUnchangedScope": 29,
+    "finalSourceFullMatrixNotRerun": true,
+    "finalSourceFullInteractionNotRerun": true,
+    "finalSourceExecuted": "390打开drawer→1440清理modal状态→回390重开→Esc回焦，含可见焦点断言；重新拍摄全部交付关键截图。",
+    "wording": "首轮源5bdeda真实执行36组合，33通过；CSS修复后在ac9961b真实复验7个受影响组合全部通过，其余29组合继承首轮。随后仅修resize cleanup，在最终源d78cc4真实复验drawer转换和Esc回焦均通过。最终源未重新跑完整36组合或完整交互链；布局与交互证据按已确认的变更范围继承。"
+  },
+  "inheritedCombinations": [
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "portal",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "assets",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "quality",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "portal",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "assets",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "quality",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "portal",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "assets",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "blue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "quality",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "portal",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "assets",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "quality",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "portal",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "assets",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "quality",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "home",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "portal",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "assets",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "jade",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "quality",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "portal",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "assets",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "route": "quality",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "portal",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "assets",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "quality",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "home",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "portal",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "assets",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    },
+    {
+      "palette": "graphite",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "quality",
+      "pass": true,
+      "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1"
+    }
+  ],
+  "inheritedInteractions": [
+    {
+      "name": "navigation",
+      "pass": true,
+      "evidence": "首页→工作台→资产库→质量→首页"
+    },
+    {
+      "name": "asset search empty",
+      "pass": true,
+      "evidence": {
+        "rows": 0,
+        "empty": true
+      }
+    },
+    {
+      "name": "asset search matching",
+      "pass": true,
+      "evidence": {
+        "rows": 1
+      }
+    },
+    {
+      "name": "asset type filter",
+      "pass": true,
+      "evidence": {
+        "rows": 2,
+        "text": [
+          "ZIP场景检测集.zipCOCO · 缺失 1 张图片图片 / 标注最新加工硬失败v1 · 旧发布保留原创演示资料CC0-1.011 月 14 日02:00 · 示例",
+          "JPG场景照片.jpg图片 · 完整性未通过图片 / 标注原件隔离无可用版本原创演示资料CC0-1.011 月 14 日02:00 · 示例"
+        ]
+      }
+    },
+    {
+      "name": "detail Escape restores focus",
+      "pass": true,
+      "evidence": {
+        "open": true,
+        "focus": true
+      }
+    },
+    {
+      "name": "COCO hard failure disables review",
+      "pass": true,
+      "evidence": "硬失败 · 不可覆盖\n场景检测集.zip\n\n输入原件 → 加工尝试 02 → 结构化产物 → 固定清单\n\n输入范围\nCOCO 图片与标注\n产物与血缘\n图片清单 + 标注\nannotations.json\n\nimages[2].file_name = scene-003.jpg\n检查结果：文件不存在\n\n旧发布：v1，完整性检查已通过，可继续保留。\n缺失图片引用\n\nscene-003.jpg 不存在。必须修复输入并重新加工，本次不能发布。\n\n硬失败，不能人工放行\n\n这里只展示核对过程；不执行真实发布。"
+    },
+    {
+      "name": "review required fields reject empty",
+      "pass": true,
+      "evidence": {
+        "required": true,
+        "valid": false,
+        "missing": true
+      }
+    },
+    {
+      "name": "review rejects whitespace",
+      "pass": true,
+      "evidence": {
+        "valid": false,
+        "message": "请填写实际内容，不能只填空格"
+      }
+    },
+    {
+      "name": "review saves valid evidence",
+      "pass": true,
+      "evidence": {
+        "evidence": "已记录演示核对\n行业观察2026Q3.pdf\n\n输入原件 → 加工尝试 02 → 结构化产物 → 固定清单\n\n输入范围\n第 1–2 页\n产物与血缘\n正文 + 页表格\n行业观察 · 2026 年第三季度\n\n1. 资料范围\n本报告汇总公开信息，示例正文可追溯至第 1–2 页。\n\n2. 核对提示\n第 2 页表 1 的表头与原件对照后记录依据。\n需要人工确认的范围\n\n第 2 页表 1：检查表头及单元格对应关系。\n\n演示核对已记录\n\n这里只展示核对过程；不执行真实发布。",
+        "toast": "演示核对已记录；刷新页面后重置。"
+      }
+    },
+    {
+      "name": "Portal single toolbar and first-screen table density",
+      "pass": true,
+      "evidence": {
+        "oldTableHeadTop": 958,
+        "globalTopbarVisible": false,
+        "workspaceHeaderCount": 1,
+        "tableHead": {
+          "top": 635.484375,
+          "bottom": 675.171875,
+          "height": 39.6875
+        },
+        "fullRows": 5,
+        "stats": [
+          {
+            "top": 123,
+            "bottom": 219,
+            "height": 96,
+            "minHeight": "96px"
+          },
+          {
+            "top": 123,
+            "bottom": 219,
+            "height": 96,
+            "minHeight": "96px"
+          },
+          {
+            "top": 123,
+            "bottom": 219,
+            "height": 96,
+            "minHeight": "96px"
+          },
+          {
+            "top": 123,
+            "bottom": 219,
+            "height": 96,
+            "minHeight": "96px"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Portal settings palette and effects",
+      "pass": true,
+      "evidence": {
+        "palettes": 3,
+        "effects": 2
+      }
+    },
+    {
+      "name": "workspace search opens assets and focuses search",
+      "pass": true,
+      "evidence": {
+        "view": "assets",
+        "active": "asset-search"
+      }
+    },
+    {
+      "name": "mobile drawer focus trap and Escape return",
+      "pass": true,
+      "evidence": {
+        "open": {
+          "visible": true,
+          "expanded": "true",
+          "modal": "true",
+          "focusInside": true
+        },
+        "wraps": true,
+        "wrapsBack": true,
+        "closed": {
+          "hidden": true,
+          "focus": "sidebar-toggle",
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "name": "appearance mobile motion and transparency",
+      "pass": true,
+      "evidence": {
+        "noMotion": true,
+        "noTransparency": true,
+        "controls": [
+          {
+            "effect": "motion",
+            "pressed": "true"
+          },
+          {
+            "effect": "transparency",
+            "pressed": "true"
+          }
+        ],
+        "homeNatural": true
+      }
+    },
+    {
+      "name": "home scroll forward 0→1→2 and backward 2→1→0",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "start": 1944.1875,
+          "travel": 1925,
+          "seqHeight": 2550,
+          "stageHeight": 625
+        },
+        "states": [
+          {
+            "expected": 0,
+            "scrollY": 2233,
+            "step": "0",
+            "stageTop": 92,
+            "visibleScenes": [
+              "0"
+            ]
+          },
+          {
+            "expected": 1,
+            "scrollY": 2875,
+            "step": "1",
+            "stageTop": 92,
+            "visibleScenes": [
+              "1"
+            ]
+          },
+          {
+            "expected": 2,
+            "scrollY": 3516,
+            "step": "2",
+            "stageTop": 92,
+            "visibleScenes": [
+              "2"
+            ]
+          },
+          {
+            "expected": 1,
+            "scrollY": 2875,
+            "step": "1",
+            "stageTop": 92,
+            "visibleScenes": [
+              "1"
+            ]
+          },
+          {
+            "expected": 0,
+            "scrollY": 2233,
+            "step": "0",
+            "stageTop": 92,
+            "visibleScenes": [
+              "0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "prefers-reduced-motion renders all three scenes in natural flow",
+      "pass": true,
+      "evidence": {
+        "natural": true,
+        "reduced": true,
+        "stagePosition": "relative",
+        "scenes": [
+          {
+            "scene": "0",
+            "hidden": false,
+            "display": "grid",
+            "position": "static",
+            "top": -115.421875,
+            "height": 490
+          },
+          {
+            "scene": "1",
+            "hidden": false,
+            "display": "grid",
+            "position": "static",
+            "top": 374.578125,
+            "height": 490
+          },
+          {
+            "scene": "2",
+            "hidden": false,
+            "display": "grid",
+            "position": "static",
+            "top": 864.578125,
+            "height": 509.171875
+          }
+        ]
+      }
+    }
+  ],
+  "layoutEvidence": {
+    "name": "Portal single toolbar and first-screen table density",
+    "pass": true,
+    "evidence": {
+      "oldTableHeadTop": 958,
+      "globalTopbarVisible": false,
+      "workspaceHeaderCount": 1,
+      "tableHead": {
+        "top": 635.484375,
+        "bottom": 675.171875,
+        "height": 39.6875
+      },
+      "fullRows": 5,
+      "stats": [
+        {
+          "top": 123,
+          "bottom": 219,
+          "height": 96,
+          "minHeight": "96px"
+        },
+        {
+          "top": 123,
+          "bottom": 219,
+          "height": 96,
+          "minHeight": "96px"
+        },
+        {
+          "top": 123,
+          "bottom": 219,
+          "height": 96,
+          "minHeight": "96px"
+        },
+        {
+          "top": 123,
+          "bottom": 219,
+          "height": 96,
+          "minHeight": "96px"
+        }
+      ]
+    }
+  },
+  "sourceDeltaEvidence": {
+    "d8c92cToFinal": "工具独立比较去除style块后的HTML完全相等；变化限定CSS。",
+    "firstToD8c92c": "Root声明仅final.css的tablet切片位置与预览SVG flex修复；未保留旧完整HTML作字节级比较，不冒称独立验证该段全部源码差异。",
+    "ac9961bToFinal": "独立比较去除script块后的HTML完全相等，确认布局与样式不变。逐行差异仅一条resize listener改为closeDrawer(false)清理，再同步展开状态。"
+  },
+  "screenshots": [
+    "previews/qa-final-blue-desktop-home.png",
+    "previews/qa-final-blue-desktop-portal.png",
+    "previews/qa-final-blue-desktop-portal-full.png",
+    "previews/qa-final-blue-tablet-home.png",
+    "previews/qa-final-jade-desktop-home.png",
+    "previews/qa-final-jade-desktop-portal.png",
+    "previews/qa-final-jade-tablet-home.png",
+    "previews/qa-final-graphite-desktop-home.png",
+    "previews/qa-final-graphite-desktop-portal.png",
+    "previews/qa-final-graphite-tablet-home.png",
+    "previews/qa-final-blue-mobile-home.png",
+    "previews/qa-final-blue-mobile-portal.png"
+  ],
+  "priorScrollScreenshots": {
+    "sourceSha256": "5bdeda90402fd27c9d426d4d1024b792581decdb1009a5aa13ff0830c9867ac1",
+    "paths": [
+      "design-demos/apple-glass-refinement-20261114/previews/qa-home-scroll-stage-0.png",
+      "design-demos/apple-glass-refinement-20261114/previews/qa-home-scroll-stage-1.png",
+      "design-demos/apple-glass-refinement-20261114/previews/qa-home-scroll-stage-2.png",
+      "design-demos/apple-glass-refinement-20261114/previews/qa-home-reduced-full.png"
+    ]
+  },
+  "limitations": [
+    "只验证本独立设计原型；不代表真实导入、加工、发布或生产后端业务验收。",
+    "未运行code-review；未代表GLM / Deepseek独立验收。",
+    "渐变和透明叠色文字对比度由Root另报告；本报告不把未知叠色样本算作通过。"
+  ],
+  "responsiveFollowup": {
+    "report": "render-round-3.json",
+    "retestedCombinations": 7,
+    "passedCombinations": 7,
+    "checks": 12,
+    "allChecksPassed": true,
+    "geometryChecks": [
+      {
+        "name": "blue tablet Home geometry",
+        "pass": true,
+        "evidence": {
+          "width": 768,
+          "scrollWidth": 768,
+          "palette": "blue",
+          "card": {
+            "left": 488.87994384765625,
+            "right": 746.3455200195312,
+            "width": 257.465576171875
+          },
+          "chart": {
+            "left": 205,
+            "right": 728,
+            "width": 523
+          },
+          "chartSvg": {
+            "left": 292,
+            "right": 728,
+            "width": 436
+          }
+        }
+      },
+      {
+        "name": "jade tablet Home geometry",
+        "pass": true,
+        "evidence": {
+          "width": 768,
+          "scrollWidth": 768,
+          "palette": "jade",
+          "card": {
+            "left": 488.87994384765625,
+            "right": 746.3455200195312,
+            "width": 257.465576171875
+          },
+          "chart": {
+            "left": 205,
+            "right": 728,
+            "width": 523
+          },
+          "chartSvg": {
+            "left": 292,
+            "right": 728,
+            "width": 436
+          }
+        }
+      },
+      {
+        "name": "graphite tablet Home geometry",
+        "pass": true,
+        "evidence": {
+          "width": 768,
+          "scrollWidth": 768,
+          "palette": "graphite",
+          "card": {
+            "left": 488.87994384765625,
+            "right": 746.3455200195312,
+            "width": 257.465576171875
+          },
+          "chart": {
+            "left": 205,
+            "right": 728,
+            "width": 523
+          },
+          "chartSvg": {
+            "left": 292,
+            "right": 728,
+            "width": 436
+          }
+        }
+      },
+      {
+        "name": "blue desktop Home geometry",
+        "pass": true,
+        "evidence": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "palette": "blue",
+          "card": {
+            "left": 905.44677734375,
+            "right": 1230.556640625,
+            "width": 325.10986328125
+          },
+          "chart": {
+            "left": 369,
+            "right": 1271,
+            "width": 902
+          },
+          "chartSvg": {
+            "left": 467,
+            "right": 1271,
+            "width": 804
+          }
+        }
+      },
+      {
+        "name": "jade desktop Home geometry",
+        "pass": true,
+        "evidence": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "palette": "jade",
+          "card": {
+            "left": 905.44677734375,
+            "right": 1230.556640625,
+            "width": 325.10986328125
+          },
+          "chart": {
+            "left": 369,
+            "right": 1271,
+            "width": 902
+          },
+          "chartSvg": {
+            "left": 467,
+            "right": 1271,
+            "width": 804
+          }
+        }
+      },
+      {
+        "name": "graphite desktop Home geometry",
+        "pass": true,
+        "evidence": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "palette": "graphite",
+          "card": {
+            "left": 905.44677734375,
+            "right": 1230.556640625,
+            "width": 325.10986328125
+          },
+          "chart": {
+            "left": 369,
+            "right": 1271,
+            "width": 902
+          },
+          "chartSvg": {
+            "left": 467,
+            "right": 1271,
+            "width": 804
+          }
+        }
+      },
+      {
+        "name": "blue mobile Home geometry",
+        "pass": true,
+        "evidence": {
+          "width": 390,
+          "scrollWidth": 390,
+          "palette": "blue",
+          "card": {
+            "left": 233.3715057373047,
+            "right": 424.62847900390625,
+            "width": 191.25697326660156
+          },
+          "chart": {
+            "left": 36,
+            "right": 354,
+            "width": 318
+          },
+          "chartSvg": {
+            "left": 123,
+            "right": 354,
+            "width": 231
+          }
+        }
+      }
+    ],
+    "errors": [],
+    "externalRequests": []
+  },
+  "finalTargetedFollowup": {
+    "report": "render-round-4.json",
+    "sourceSha256": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d",
+    "checks": 6,
+    "allChecksPassed": true,
+    "scope": "最终drawer resize cleanup小修：实测移动打开→桌面resize清理→移动重新打开→Esc关闭回焦；重新生成最终截图。其它交互与组合继承前轮证据。",
+    "checksEvidence": [
+      {
+        "name": "only script content differs from responsive-pass source",
+        "pass": true,
+        "evidence": {
+          "before": "ac9961b657f9e93926cf341cec1cdfa0929dad50ebed485050679d0f2380986b",
+          "after": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d"
+        }
+      },
+      {
+        "name": "open mobile drawer resized to desktop clears modal state",
+        "pass": true,
+        "evidence": {
+          "opened": {
+            "width": 390,
+            "mobileOpen": true,
+            "bodyDrawerOpen": true,
+            "role": "dialog",
+            "modal": "true",
+            "expanded": "true",
+            "focus": "",
+            "focusVisible": true,
+            "sidebarVisible": true
+          },
+          "desktop": {
+            "width": 1440,
+            "mobileOpen": false,
+            "bodyDrawerOpen": false,
+            "role": null,
+            "modal": null,
+            "expanded": "true",
+            "focus": "",
+            "focusVisible": true,
+            "sidebarVisible": true
+          }
+        }
+      },
+      {
+        "name": "after resize mobile drawer can reopen and Escape restores focus",
+        "pass": true,
+        "evidence": {
+          "reopened": {
+            "width": 390,
+            "mobileOpen": true,
+            "bodyDrawerOpen": true,
+            "role": "dialog",
+            "modal": "true",
+            "expanded": "true",
+            "focus": "",
+            "focusVisible": true,
+            "sidebarVisible": true
+          },
+          "escaped": {
+            "width": 390,
+            "mobileOpen": false,
+            "bodyDrawerOpen": false,
+            "role": null,
+            "modal": null,
+            "expanded": "false",
+            "focus": "sidebar-toggle",
+            "focusVisible": true,
+            "sidebarVisible": false
+          }
+        }
+      },
+      {
+        "name": "no JS errors",
+        "pass": true,
+        "evidence": []
+      },
+      {
+        "name": "no external requests",
+        "pass": true,
+        "evidence": []
+      },
+      {
+        "name": "source stable during final drawer check",
+        "pass": true,
+        "evidence": {
+          "start": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d",
+          "end": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d"
+        }
+      }
+    ],
+    "errors": [],
+    "externalRequests": []
+  },
+  "screenshotSourceSha256": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d",
+  "boundaryFailureAndRepair": {
+    "failureReport": "drawer-resize-before-fix.json",
+    "passReport": "render-round-4.json",
+    "resolved": true
+  }
+}

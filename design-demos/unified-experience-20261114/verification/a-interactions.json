@@ -1,0 +1,613 @@
+{
+  "scope": "A 独立设计原型开发交互自检；不等于 GLM/DS 独立业务验收",
+  "target": "http://127.0.0.1:8896/dir-a.html",
+  "startedAt": "2026-11-13T18:45:40.373Z",
+  "sourceSha256": "7cdd4add267052e1fa13bbd412ac6a560fa0aa79675aa9e577680a5b294cb601",
+  "browser": "158.0.8127.18",
+  "checks": [
+    {
+      "name": "直接进入 #home 显示导航、示例标识且页面位于顶部",
+      "status": "passed",
+      "details": {
+        "hash": "#home",
+        "view": "home",
+        "scrollY": 0,
+        "marker": 0,
+        "nav": 44
+      }
+    },
+    {
+      "name": "首页进入 Portal、真实图表轴标签及返回首页",
+      "status": "passed",
+      "details": {
+        "version": "6.1.0",
+        "xFont": 12,
+        "yFont": 12,
+        "tooltipFont": 12,
+        "values": [
+          [
+            6,
+            9,
+            8,
+            14,
+            11,
+            16,
+            12
+          ],
+          [
+            4,
+            6,
+            5,
+            10,
+            8,
+            12,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "name": "搜索、空结果恢复及类型过滤使用相同代表样例",
+      "status": "passed",
+      "details": {
+        "representativeAssets": 6,
+        "tableFilter": 2,
+        "searchMatch": 1
+      }
+    },
+    {
+      "name": "资料原生 dialog 打开、Escape 关闭并恢复焦点",
+      "status": "passed",
+      "details": {
+        "focusReturned": true,
+        "nativeDialog": true
+      }
+    },
+    {
+      "name": "PDF 核对表单必填、勾选与保存本页示例",
+      "status": "passed",
+      "details": {
+        "requiredFields": [
+          "range",
+          "note",
+          "original",
+          "boundary"
+        ],
+        "recordSurvivesReload": false,
+        "businessPublish": false
+      }
+    },
+    {
+      "name": "COCO 硬失败不可放行，旧 v1.4 发布仍保留",
+      "status": "passed",
+      "details": {
+        "hardFailureOverride": false,
+        "oldRelease": "v1.4"
+      }
+    },
+    {
+      "name": "质量 tabs 支持方向键、Home 与可见焦点",
+      "status": "passed",
+      "details": {
+        "keys": [
+          "ArrowDown",
+          "Home"
+        ],
+        "rovingTabIndex": true
+      }
+    },
+    {
+      "name": "减动效与减透明两个开关实际生效",
+      "status": "passed",
+      "details": {
+        "color": "rgb(255, 255, 255)",
+        "image": "none",
+        "blur": "none"
+      }
+    },
+    {
+      "name": "390 手机核对表单可操作、无页面横向溢出",
+      "status": "passed",
+      "details": {
+        "viewport": 390,
+        "document": 390,
+        "dialog": {
+          "x": 19,
+          "y": 40,
+          "width": 352,
+          "height": 764,
+          "top": 40,
+          "right": 371,
+          "bottom": 804,
+          "left": 19
+        },
+        "inputFont": "16px",
+        "noteFont": "16px"
+      }
+    },
+    {
+      "name": "系统减少动画时没有连续运行动画",
+      "status": "passed",
+      "details": {
+        "reducedMotion": true,
+        "running": 0,
+        "flowAnimation": "none"
+      }
+    },
+    {
+      "name": "没有页面错误、外网或业务 API 请求",
+      "status": "passed",
+      "details": {
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "externalRequests": 0,
+        "apiRequests": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "apiRequests": [],
+  "consoleErrors": [],
+  "previousRuns": [
+    {
+      "startedAt": "2026-11-13T18:36:04.134Z",
+      "completedAt": "2026-11-13T18:36:04.905Z",
+      "status": "failed",
+      "checks": [
+        {
+          "name": "直接进入 #home 显示导航、示例标识且页面位于顶部",
+          "status": "failed",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n112 !== 0\n\n    at E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:60:14\n    at async check (E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:43:23)\n    at async main (E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:51:5)"
+        }
+      ],
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n112 !== 0\n\n    at E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:60:14\n    at async check (E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:43:23)\n    at async main (E:\\Codex存储\\KEICurator\\.tmp\\redesign-a-interactions.cjs:51:5)"
+    },
+    {
+      "startedAt": "2026-11-13T18:36:52.603Z",
+      "completedAt": "2026-11-13T18:36:59.516Z",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "直接进入 #home 显示导航、示例标识且页面位于顶部",
+          "status": "passed",
+          "details": {
+            "hash": "#home",
+            "view": "home",
+            "scrollY": 0,
+            "marker": 0,
+            "nav": 44
+          }
+        },
+        {
+          "name": "首页进入 Portal、真实图表轴标签及返回首页",
+          "status": "passed",
+          "details": {
+            "version": "6.1.0",
+            "xFont": 12,
+            "yFont": 12,
+            "tooltipFont": 12,
+            "values": [
+              [
+                6,
+                9,
+                8,
+                14,
+                11,
+                16,
+                12
+              ],
+              [
+                4,
+                6,
+                5,
+                10,
+                8,
+                12,
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "name": "搜索、空结果恢复及类型过滤使用相同代表样例",
+          "status": "passed",
+          "details": {
+            "representativeAssets": 6,
+            "tableFilter": 2,
+            "searchMatch": 1
+          }
+        },
+        {
+          "name": "资料原生 dialog 打开、Escape 关闭并恢复焦点",
+          "status": "passed",
+          "details": {
+            "focusReturned": true,
+            "nativeDialog": true
+          }
+        },
+        {
+          "name": "PDF 核对表单必填、勾选与保存本页示例",
+          "status": "passed",
+          "details": {
+            "requiredFields": [
+              "range",
+              "note",
+              "original",
+              "boundary"
+            ],
+            "recordSurvivesReload": false,
+            "businessPublish": false
+          }
+        },
+        {
+          "name": "COCO 硬失败不可放行，旧 v1.4 发布仍保留",
+          "status": "passed",
+          "details": {
+            "hardFailureOverride": false,
+            "oldRelease": "v1.4"
+          }
+        },
+        {
+          "name": "质量 tabs 支持方向键、Home 与可见焦点",
+          "status": "passed",
+          "details": {
+            "keys": [
+              "ArrowDown",
+              "Home"
+            ],
+            "rovingTabIndex": true
+          }
+        },
+        {
+          "name": "减动效与减透明两个开关实际生效",
+          "status": "passed",
+          "details": {
+            "color": "rgb(255, 255, 255)",
+            "image": "none",
+            "blur": "none"
+          }
+        },
+        {
+          "name": "390 手机核对表单可操作、无页面横向溢出",
+          "status": "passed",
+          "details": {
+            "viewport": 390,
+            "document": 390,
+            "dialog": {
+              "x": 19,
+              "y": 40,
+              "width": 352,
+              "height": 764,
+              "top": 40,
+              "right": 371,
+              "bottom": 804,
+              "left": 19
+            },
+            "inputFont": "16px",
+            "noteFont": "16px"
+          }
+        },
+        {
+          "name": "系统减少动画时没有连续运行动画",
+          "status": "passed",
+          "details": {
+            "reducedMotion": true,
+            "running": 0,
+            "flowAnimation": "none"
+          }
+        },
+        {
+          "name": "没有页面错误、外网或业务 API 请求",
+          "status": "passed",
+          "details": {
+            "pageErrors": 0,
+            "consoleErrors": 0,
+            "externalRequests": 0,
+            "apiRequests": 0
+          }
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-13T18:37:42.672Z",
+      "completedAt": "2026-11-13T18:37:49.479Z",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "直接进入 #home 显示导航、示例标识且页面位于顶部",
+          "status": "passed",
+          "details": {
+            "hash": "#home",
+            "view": "home",
+            "scrollY": 0,
+            "marker": 0,
+            "nav": 44
+          }
+        },
+        {
+          "name": "首页进入 Portal、真实图表轴标签及返回首页",
+          "status": "passed",
+          "details": {
+            "version": "6.1.0",
+            "xFont": 12,
+            "yFont": 12,
+            "tooltipFont": 12,
+            "values": [
+              [
+                6,
+                9,
+                8,
+                14,
+                11,
+                16,
+                12
+              ],
+              [
+                4,
+                6,
+                5,
+                10,
+                8,
+                12,
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "name": "搜索、空结果恢复及类型过滤使用相同代表样例",
+          "status": "passed",
+          "details": {
+            "representativeAssets": 6,
+            "tableFilter": 2,
+            "searchMatch": 1
+          }
+        },
+        {
+          "name": "资料原生 dialog 打开、Escape 关闭并恢复焦点",
+          "status": "passed",
+          "details": {
+            "focusReturned": true,
+            "nativeDialog": true
+          }
+        },
+        {
+          "name": "PDF 核对表单必填、勾选与保存本页示例",
+          "status": "passed",
+          "details": {
+            "requiredFields": [
+              "range",
+              "note",
+              "original",
+              "boundary"
+            ],
+            "recordSurvivesReload": false,
+            "businessPublish": false
+          }
+        },
+        {
+          "name": "COCO 硬失败不可放行，旧 v1.4 发布仍保留",
+          "status": "passed",
+          "details": {
+            "hardFailureOverride": false,
+            "oldRelease": "v1.4"
+          }
+        },
+        {
+          "name": "质量 tabs 支持方向键、Home 与可见焦点",
+          "status": "passed",
+          "details": {
+            "keys": [
+              "ArrowDown",
+              "Home"
+            ],
+            "rovingTabIndex": true
+          }
+        },
+        {
+          "name": "减动效与减透明两个开关实际生效",
+          "status": "passed",
+          "details": {
+            "color": "rgb(255, 255, 255)",
+            "image": "none",
+            "blur": "none"
+          }
+        },
+        {
+          "name": "390 手机核对表单可操作、无页面横向溢出",
+          "status": "passed",
+          "details": {
+            "viewport": 390,
+            "document": 390,
+            "dialog": {
+              "x": 19,
+              "y": 40,
+              "width": 352,
+              "height": 764,
+              "top": 40,
+              "right": 371,
+              "bottom": 804,
+              "left": 19
+            },
+            "inputFont": "16px",
+            "noteFont": "16px"
+          }
+        },
+        {
+          "name": "系统减少动画时没有连续运行动画",
+          "status": "passed",
+          "details": {
+            "reducedMotion": true,
+            "running": 0,
+            "flowAnimation": "none"
+          }
+        },
+        {
+          "name": "没有页面错误、外网或业务 API 请求",
+          "status": "passed",
+          "details": {
+            "pageErrors": 0,
+            "consoleErrors": 0,
+            "externalRequests": 0,
+            "apiRequests": 0
+          }
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-13T18:41:14.961Z",
+      "completedAt": "2026-11-13T18:41:21.756Z",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "直接进入 #home 显示导航、示例标识且页面位于顶部",
+          "status": "passed",
+          "details": {
+            "hash": "#home",
+            "view": "home",
+            "scrollY": 0,
+            "marker": 0,
+            "nav": 44
+          }
+        },
+        {
+          "name": "首页进入 Portal、真实图表轴标签及返回首页",
+          "status": "passed",
+          "details": {
+            "version": "6.1.0",
+            "xFont": 12,
+            "yFont": 12,
+            "tooltipFont": 12,
+            "values": [
+              [
+                6,
+                9,
+                8,
+                14,
+                11,
+                16,
+                12
+              ],
+              [
+                4,
+                6,
+                5,
+                10,
+                8,
+                12,
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "name": "搜索、空结果恢复及类型过滤使用相同代表样例",
+          "status": "passed",
+          "details": {
+            "representativeAssets": 6,
+            "tableFilter": 2,
+            "searchMatch": 1
+          }
+        },
+        {
+          "name": "资料原生 dialog 打开、Escape 关闭并恢复焦点",
+          "status": "passed",
+          "details": {
+            "focusReturned": true,
+            "nativeDialog": true
+          }
+        },
+        {
+          "name": "PDF 核对表单必填、勾选与保存本页示例",
+          "status": "passed",
+          "details": {
+            "requiredFields": [
+              "range",
+              "note",
+              "original",
+              "boundary"
+            ],
+            "recordSurvivesReload": false,
+            "businessPublish": false
+          }
+        },
+        {
+          "name": "COCO 硬失败不可放行，旧 v1.4 发布仍保留",
+          "status": "passed",
+          "details": {
+            "hardFailureOverride": false,
+            "oldRelease": "v1.4"
+          }
+        },
+        {
+          "name": "质量 tabs 支持方向键、Home 与可见焦点",
+          "status": "passed",
+          "details": {
+            "keys": [
+              "ArrowDown",
+              "Home"
+            ],
+            "rovingTabIndex": true
+          }
+        },
+        {
+          "name": "减动效与减透明两个开关实际生效",
+          "status": "passed",
+          "details": {
+            "color": "rgb(255, 255, 255)",
+            "image": "none",
+            "blur": "none"
+          }
+        },
+        {
+          "name": "390 手机核对表单可操作、无页面横向溢出",
+          "status": "passed",
+          "details": {
+            "viewport": 390,
+            "document": 390,
+            "dialog": {
+              "x": 19,
+              "y": 40,
+              "width": 352,
+              "height": 764,
+              "top": 40,
+              "right": 371,
+              "bottom": 804,
+              "left": 19
+            },
+            "inputFont": "16px",
+            "noteFont": "16px"
+          }
+        },
+        {
+          "name": "系统减少动画时没有连续运行动画",
+          "status": "passed",
+          "details": {
+            "reducedMotion": true,
+            "running": 0,
+            "flowAnimation": "none"
+          }
+        },
+        {
+          "name": "没有页面错误、外网或业务 API 请求",
+          "status": "passed",
+          "details": {
+            "pageErrors": 0,
+            "consoleErrors": 0,
+            "externalRequests": 0,
+            "apiRequests": 0
+          }
+        }
+      ]
+    }
+  ],
+  "vendor": {
+    "bytes": 1121883,
+    "sha256": "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0"
+  },
+  "status": "passed",
+  "completedAt": "2026-11-13T18:45:47.130Z",
+  "passed": 11,
+  "failed": 0
+}

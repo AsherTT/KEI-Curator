@@ -1,0 +1,11 @@
+{
+  "before": "ac9961b657f9e93926cf341cec1cdfa0929dad50ebed485050679d0f2380986b",
+  "after": "d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d",
+  "changedLines": [
+    {
+      "line": 553,
+      "before": "window.addEventListener('resize',()=>{if(innerWidth>760)document.querySelector('.sidebar').classList.remove('mobile-open')});",
+      "after": "window.addEventListener('resize',()=>{if(innerWidth>760){closeDrawer(false);drawerTrigger.setAttribute('aria-expanded',String(!document.body.classList.contains('sidebar-collapsed')))}});"
+    }
+  ]
+}

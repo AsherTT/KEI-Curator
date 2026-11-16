@@ -1,6 +1,18 @@
 # 前端前置设计输入
 
-状态：2026-11-12，M1、M2已验收。**用户已批准正式开发首页与Portal，严格沿用shadcn/ui、Three.js和GSAP；首页采用home-motion-proposal第二轮，Portal采用已定KeiDashboard，七模块范围保持。2026-11-13，candidate-02完成DS对GPT补丁的复测与GPT最终报告复核，M3-UI节点收口，详见[当前状态](../collaboration/current-state.md)。** 入口层次继续为**首页 → Portal → 多个业务模块**，Stratum/Apple简约科技偏好沿用。实施与验收以[M3-UI Spec](../development/stages/m3-ui/spec.md)为准，视觉批准不代表M3加工业务完成。本机使用后Docker再K8s，见[访问决策](../decisions/0002-local-access-and-deployment.md)。
+2026-11-15新增流程已批准：用户对[M4订阅/获取原型](../../design-demos/m4-subscriptions/README.md)回复**“可以的，开发吧”**，批准范围与原型SHA见[M4批准记录](direction-approved.md#m4来源订阅与持续取数流程2026-11-15)。沿用既有`graphite`视觉，先实施[M4.1持久订阅与检查任务](../development/stages/m4-1/spec.md)，生产工作台在M4.4接入；原型批准不替代业务验收或授权提交/推送。
+
+2026-11-14最新要求：用户否决上版视觉落地，明确要求**一比一复刻[8898首页](http://127.0.0.1:8898/#home)和[8898 Portal](http://127.0.0.1:8898/#portal)的实际样式，固定银墨灰`graphite`**。生产首页和Portal均纳入当前修订，字体尺寸、间距、层级、材质、控件与滚动均依实际原型还原；不是只迁移结构。视觉源为[Apple玻璃深化v3](../../design-demos/apple-glass-refinement-20261114/README.md)原始HTML，SHA-256 `d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d`。本轮已随[M3最终验收](../development/stages/m3/codex-final-audit.md)收口，功能例外及单项替代验证边界保留；实施与截图/几何要求以[M3视觉还原Spec](../development/stages/m3-visual-fidelity/spec.md)为准，决定见[最新批准记录](direction-approved.md#首页与portal一比一还原银墨灰2026-11-14)。8899右区只保留历史参考，冲突时8898 Home/Portal实际样式优先。
+
+2026-11-14前次批准（历史）：用户查看[右侧对照稿](../../design-demos/reference-workspace-20261114/README.md)（端口8899）后回复：**“也还行吧，先这样吧，你重构一下这部分代码，然后后续的模块开发也采用这样的模式先过一下原型，上面的讨论的重点需要记录到相关的md文档中，方便检索”**。当时批准右侧工作区重构，具体见[历史批准记录](direction-approved.md#右侧工作区重构与原型先行2026-11-14)。随后m3-workspace-ui完成了其范围的开发自检，但用户否决视觉相似度；该自检不能证明满足最新一比一要求。旧候选保持原样，新增修订单独验证，不预填通过。
+
+后续新增模块、关键流程或主要布局按[原型先行流程](prototype-first-workflow.md)执行：先核实目标并查成熟活跃 GitHub 参考，沿用已确认方向制作含正常、异常、窄屏的可操作原型，展示并取得明确批准后正式实现与接 API。已批准范围内的细节和小缺陷直接修正，不每页重选三套整体风格。讨论准则和可检索关键词集中在该流程文档；[右工作区源码调研](../research/right-workspace-open-source-20261114.md)与[8899交互矩阵](../../design-demos/reference-workspace-20261114/spec.md)保留为结构和业务参考，不覆盖最新指定视觉。
+
+2026-11-14前序设计输入（历史）：用户从[三方向](../../design-demos/unified-experience-20261114/README.md)选C并要求非紫配色及更多下方交互；随后反馈[前一版C修订](../../design-demos/prism-refinement-20261114/README.md)仍不够Apple/拟态玻璃、Portal排版奇怪。[C深化](../../design-demos/apple-glass-refinement-20261114/README.md)改为单一应用窗口、轻量总览/趋势、首屏资产列表，首页与控制层共同精修材质，既有渐进过程保留。该8898原型现已由最新要求指定为Home/Portal生产还原依据，固定graphite；其他旧稿保留对照。下文M3-UI实施批准保留为历史基线，M3独立业务验收继续执行。
+
+2026-11-13追加：用户对[M3.5加工核对与固定交付原型](../../design-demos/m3-review-flow/index.html)明确回复**“按这套流程开发”**。加工与质量模块可据此接入真实结果/问题/血缘、人工范围及依据、固定清单发布、获取和有原因的撤回；保持现有Portal视觉，不重选风格。批准范围与原话见[决定记录](direction-approved.md#m35加工核对与派生交付2026-11-13)，正式业务验收见[M3.5 Spec](../development/stages/m3-5/spec.md)。本次批准覆盖M3.5原型待确认状态，不预填测试或M3大阶段通过。
+
+历史状态：2026-11-12，M1、M2已验收。**当时用户已批准正式开发首页与Portal，使用shadcn/ui、Three.js和GSAP；首页采用home-motion-proposal第二轮，Portal采用已定KeiDashboard，七模块范围保持。2026-11-13，candidate-02完成DS对GPT补丁的复测与GPT最终报告复核，历史M3-UI节点收口，详见[当前状态](../collaboration/current-state.md)。** 入口层次继续为**首页 → Portal → 多个业务模块**。旧实施范围见[M3-UI Spec](../development/stages/m3-ui/spec.md)，最新视觉修订以本文顶部及M3视觉还原Spec为准，视觉批准不代表M3加工业务完成。本机使用后Docker再K8s，见[访问决策](../decisions/0002-local-access-and-deployment.md)。
 
 旧[M3三栏稿](../../design-demos/m3-platform/index.html)、[第三轮排版](../../design-demos/layout-round-3/index.html)和第二轮A均退出本轮视觉依据，仅保留历史。已验收的业务能力、接口与质量规则继续沿用；本轮以最新Portal批准为视觉依据，不重做全部后端。
 
@@ -24,7 +36,7 @@
 
 ### 最新决定：2026-11-12
 
-最新授权：用户已批准正式开发首页与Portal，明确使用shadcn/ui、Three.js、GSAP，完成后按既有流程交GLM或Deepseek独立测试与审查。首页依据[第二轮文案与动效提案](../../design-demos/home-motion-proposal/PROPOSAL.md)，Portal依据[KeiDashboard](../../design-demos/shadcn-official/src/KeiDashboard.tsx)。此次授权覆盖此前首页待选择状态，不重新选择模块或整套视觉。
+历史授权：用户当时批准正式开发首页与Portal，使用shadcn/ui、Three.js、GSAP。该版本首页依据[第二轮文案与动效提案](../../design-demos/home-motion-proposal/PROPOSAL.md)，Portal依据[KeiDashboard](../../design-demos/shadcn-official/src/KeiDashboard.tsx)。最新视觉修订已由8898 Home/Portal及银墨灰取代，当前不再将旧Three/GSAP外观作为验收依据。
 
 实施范围：在正式前端接入首页、`/portal`总览及assets、sources、acquisition、quality、knowledge、curator、operations七模块路由，保留M1/M2真实业务与访问规则。未实现模块诚实显示建设态；首页固定演示与真实API操作分开，图表不使用伪造业务数据。M3-UI归属M3.0并单独冻结交接，不等同于M3加工完成；完成条件、201文件开发前基线及独立验收门禁见[M3-UI Spec](../development/stages/m3-ui/spec.md)。历史candidate-01（486文件）最终于2026-11-12 18:13:05冻结；2026-11-13的candidate-02结果见当前状态与最终报告复核。历史开发自测不改名为独立验收。
 

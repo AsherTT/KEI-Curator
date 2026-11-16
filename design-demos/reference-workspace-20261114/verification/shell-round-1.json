@@ -1,0 +1,684 @@
+{
+  "role": "GPT 原型定向开发自检，非独立验收/非双轴代码审查",
+  "startedAt": "2026-11-14T04:47:23.248Z",
+  "checks": [
+    {
+      "name": "1440 assets整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 1440,
+        "scroll": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "name": "1440 portal整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 1440,
+        "scroll": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "name": "1440 quality整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 1440,
+        "scroll": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "name": "1440 初始6份列表",
+      "pass": true
+    },
+    {
+      "name": "1440 document筛选",
+      "pass": true,
+      "evidence": "PDF\n行业观察2026Q3.pdf\n2 页 · 正文 / 表格\n\t文档\t待核对\t未发布\t11 月 14 日\n02:00 · 示例\n\n\nMD\n政策摘要.md\nMarkdown · 正文\n\t文档\t已发布\tv3 · 固定版本\t11 月 14 日\n02:03 · 示例"
+    },
+    {
+      "name": "1440 table筛选",
+      "pass": true,
+      "evidence": "XLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例\n\n\nCSV\n来源清单.csv\nCSV · 12 行\n\t表格\t已发布\tv1 · 固定版本\t11 月 14 日\n02:04 · 示例"
+    },
+    {
+      "name": "1440 image筛选",
+      "pass": true,
+      "evidence": "ZIP\n场景检测集.zip\nCOCO · 缺失 1 张图片\n\t图片 / 标注\t加工硬失败\tv1 · 旧发布保留\t11 月 14 日\n02:02 · 示例\n\n\nJPG\n场景照片.jpg\n图片 · 完整性未通过\n\t图片 / 标注\t原件隔离\t无可用版本\t11 月 14 日\n02:05 · 示例"
+    },
+    {
+      "name": "1440 review筛选",
+      "pass": true,
+      "evidence": "PDF\n行业观察2026Q3.pdf\n2 页 · 正文 / 表格\n\t文档\t待核对\t未发布\t11 月 14 日\n02:00 · 示例\n\n\nXLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例"
+    },
+    {
+      "name": "1440 published筛选",
+      "pass": true,
+      "evidence": "MD\n政策摘要.md\nMarkdown · 正文\n\t文档\t已发布\tv3 · 固定版本\t11 月 14 日\n02:03 · 示例\n\n\nCSV\n来源清单.csv\nCSV · 12 行\n\t表格\t已发布\tv1 · 固定版本\t11 月 14 日\n02:04 · 示例"
+    },
+    {
+      "name": "1440 blocked筛选",
+      "pass": true,
+      "evidence": "ZIP\n场景检测集.zip\nCOCO · 缺失 1 张图片\n\t图片 / 标注\t加工硬失败\tv1 · 旧发布保留\t11 月 14 日\n02:02 · 示例\n\n\nJPG\n场景照片.jpg\n图片 · 完整性未通过\n\t图片 / 标注\t原件隔离\t无可用版本\t11 月 14 日\n02:05 · 示例"
+    },
+    {
+      "name": "1440 搜索",
+      "pass": true,
+      "evidence": "XLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例"
+    },
+    {
+      "name": "1440 空态",
+      "pass": true
+    },
+    {
+      "name": "1440 清除恢复",
+      "pass": true
+    },
+    {
+      "name": "1440 名称排序",
+      "pass": true,
+      "evidence": [
+        "场景检测集.zip",
+        "场景照片.jpg",
+        "经营指标.xlsx",
+        "来源清单.csv",
+        "行业观察2026Q3.pdf",
+        "政策摘要.md"
+      ]
+    },
+    {
+      "name": "1440 点行详情",
+      "pass": true
+    },
+    {
+      "name": "1440 详情非模态无遮罩",
+      "pass": true
+    },
+    {
+      "name": "1440 详情versions",
+      "pass": true,
+      "evidence": "最新加工\n尝试 02 · 待核对\n可获取版本\n暂无已发布版本\n版本关系\n原件 → 加工尝试 → 固定版本\n\n本次产物等待人工核对；请对照原件记录实际范围和依据。\n\n查看加工结果"
+    },
+    {
+      "name": "1440 详情source",
+      "pass": true,
+      "evidence": "资料来源\n原创演示资料\n许可\nCC0-1.0\n许可状态\n演示来源已获准\n登记时间\n2026 年 11 月 14 日\n\n本次产物等待人工核对；请对照原件记录实际范围和依据。\n\n查看加工结果"
+    },
+    {
+      "name": "1440 关闭恢复行焦点",
+      "pass": true
+    },
+    {
+      "name": "1440 Escape恢复行焦点",
+      "pass": true
+    },
+    {
+      "name": "1440 桌面收起",
+      "pass": true
+    },
+    {
+      "name": "1440 assets同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "assets",
+        "drawer": ""
+      }
+    },
+    {
+      "name": "1440 portal同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "portal",
+        "drawer": ""
+      }
+    },
+    {
+      "name": "1440 quality同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "quality",
+        "drawer": ""
+      }
+    },
+    {
+      "name": "1440 顶栏搜索打开资产并聚焦",
+      "pass": false
+    },
+    {
+      "name": "1440 总览最近资料能打开被旧筛选排除的记录",
+      "pass": true,
+      "evidence": {
+        "type": "all",
+        "query": "",
+        "rows": "ZIP\n场景检测集.zip\nCOCO · 缺失 1 张图片\n\t图片 / 标注\t加工硬失败\tv1 · 旧发布保留\t11 月 14 日\n02:02 · 示例\n\n\nJPG\n场景照片.jpg\n图片 · 完整性未通过\n\t图片 / 标注\t原件隔离\t无可用版本\t11 月 14 日\n02:05 · 示例\n\n\nXLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例\n\n\nCSV\n来源清单.csv\nCSV · 12 行\n\t表格\t已发布\tv1 · 固定版本\t11 月 14 日\n02:04 · 示例\n\n\nPDF\n行业观察2026Q3.pdf\n2 页 · 正文 / 表格\n\t文档\t待核对\t未发布\t11 月 14 日\n02:00 · 示例\n\n\nMD\n政策摘要.md\nMarkdown · 正文\n\t文档\t已发布\tv3 · 固定版本\t11 月 14 日\n02:03 · 示例",
+        "inspector": true
+      }
+    },
+    {
+      "name": "1440 返回首页可见",
+      "pass": true
+    },
+    {
+      "name": "1440 首页DOM与旧稿一致",
+      "pass": true,
+      "evidence": {
+        "newLength": 16500,
+        "oldLength": 16500
+      }
+    },
+    {
+      "name": "1280 assets整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "body": 1280
+      }
+    },
+    {
+      "name": "1280 portal整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "body": 1280
+      }
+    },
+    {
+      "name": "1280 quality整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "body": 1280
+      }
+    },
+    {
+      "name": "1280 初始6份列表",
+      "pass": true
+    },
+    {
+      "name": "1280 document筛选",
+      "pass": true,
+      "evidence": "PDF\n行业观察2026Q3.pdf\n2 页 · 正文 / 表格\n\t文档\t待核对\t未发布\t11 月 14 日\n02:00 · 示例\n\n\nMD\n政策摘要.md\nMarkdown · 正文\n\t文档\t已发布\tv3 · 固定版本\t11 月 14 日\n02:03 · 示例"
+    },
+    {
+      "name": "1280 table筛选",
+      "pass": true,
+      "evidence": "XLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例\n\n\nCSV\n来源清单.csv\nCSV · 12 行\n\t表格\t已发布\tv1 · 固定版本\t11 月 14 日\n02:04 · 示例"
+    },
+    {
+      "name": "1280 image筛选",
+      "pass": true,
+      "evidence": "ZIP\n场景检测集.zip\nCOCO · 缺失 1 张图片\n\t图片 / 标注\t加工硬失败\tv1 · 旧发布保留\t11 月 14 日\n02:02 · 示例\n\n\nJPG\n场景照片.jpg\n图片 · 完整性未通过\n\t图片 / 标注\t原件隔离\t无可用版本\t11 月 14 日\n02:05 · 示例"
+    },
+    {
+      "name": "1280 review筛选",
+      "pass": true,
+      "evidence": "PDF\n行业观察2026Q3.pdf\n2 页 · 正文 / 表格\n\t文档\t待核对\t未发布\t11 月 14 日\n02:00 · 示例\n\n\nXLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例"
+    },
+    {
+      "name": "1280 published筛选",
+      "pass": true,
+      "evidence": "MD\n政策摘要.md\nMarkdown · 正文\n\t文档\t已发布\tv3 · 固定版本\t11 月 14 日\n02:03 · 示例\n\n\nCSV\n来源清单.csv\nCSV · 12 行\n\t表格\t已发布\tv1 · 固定版本\t11 月 14 日\n02:04 · 示例"
+    },
+    {
+      "name": "1280 blocked筛选",
+      "pass": true,
+      "evidence": "ZIP\n场景检测集.zip\nCOCO · 缺失 1 张图片\n\t图片 / 标注\t加工硬失败\tv1 · 旧发布保留\t11 月 14 日\n02:02 · 示例\n\n\nJPG\n场景照片.jpg\n图片 · 完整性未通过\n\t图片 / 标注\t原件隔离\t无可用版本\t11 月 14 日\n02:05 · 示例"
+    },
+    {
+      "name": "1280 搜索",
+      "pass": true,
+      "evidence": "XLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例"
+    },
+    {
+      "name": "1280 空态",
+      "pass": true
+    },
+    {
+      "name": "1280 清除恢复",
+      "pass": true
+    },
+    {
+      "name": "1280 名称排序",
+      "pass": true,
+      "evidence": [
+        "场景检测集.zip",
+        "场景照片.jpg",
+        "经营指标.xlsx",
+        "来源清单.csv",
+        "行业观察2026Q3.pdf",
+        "政策摘要.md"
+      ]
+    },
+    {
+      "name": "1280 点行详情",
+      "pass": true
+    },
+    {
+      "name": "1280 详情非模态无遮罩",
+      "pass": true
+    },
+    {
+      "name": "1280 详情versions",
+      "pass": true,
+      "evidence": "最新加工\n尝试 02 · 待核对\n可获取版本\n暂无已发布版本\n版本关系\n原件 → 加工尝试 → 固定版本\n\n本次产物等待人工核对；请对照原件记录实际范围和依据。\n\n查看加工结果"
+    },
+    {
+      "name": "1280 详情source",
+      "pass": true,
+      "evidence": "资料来源\n原创演示资料\n许可\nCC0-1.0\n许可状态\n演示来源已获准\n登记时间\n2026 年 11 月 14 日\n\n本次产物等待人工核对；请对照原件记录实际范围和依据。\n\n查看加工结果"
+    },
+    {
+      "name": "1280 关闭恢复行焦点",
+      "pass": true
+    },
+    {
+      "name": "1280 Escape恢复行焦点",
+      "pass": true
+    },
+    {
+      "name": "1280 桌面收起",
+      "pass": true
+    },
+    {
+      "name": "1280 assets同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "assets",
+        "drawer": ""
+      }
+    },
+    {
+      "name": "1280 portal同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "portal",
+        "drawer": ""
+      }
+    },
+    {
+      "name": "1280 quality同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "quality",
+        "drawer": ""
+      }
+    },
+    {
+      "name": "1280 顶栏搜索打开资产并聚焦",
+      "pass": false
+    },
+    {
+      "name": "1280 总览最近资料能打开被旧筛选排除的记录",
+      "pass": true,
+      "evidence": {
+        "type": "all",
+        "query": "",
+        "rows": "ZIP\n场景检测集.zip\nCOCO · 缺失 1 张图片\n\t图片 / 标注\t加工硬失败\tv1 · 旧发布保留\t11 月 14 日\n02:02 · 示例\n\n\nJPG\n场景照片.jpg\n图片 · 完整性未通过\n\t图片 / 标注\t原件隔离\t无可用版本\t11 月 14 日\n02:05 · 示例\n\n\nXLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例\n\n\nCSV\n来源清单.csv\nCSV · 12 行\n\t表格\t已发布\tv1 · 固定版本\t11 月 14 日\n02:04 · 示例\n\n\nPDF\n行业观察2026Q3.pdf\n2 页 · 正文 / 表格\n\t文档\t待核对\t未发布\t11 月 14 日\n02:00 · 示例\n\n\nMD\n政策摘要.md\nMarkdown · 正文\n\t文档\t已发布\tv3 · 固定版本\t11 月 14 日\n02:03 · 示例",
+        "inspector": true
+      }
+    },
+    {
+      "name": "1280 返回首页可见",
+      "pass": true
+    },
+    {
+      "name": "1280 首页DOM与旧稿一致",
+      "pass": true,
+      "evidence": {
+        "newLength": 16500,
+        "oldLength": 16500
+      }
+    },
+    {
+      "name": "1024 assets整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 1024,
+        "scroll": 1024,
+        "body": 1024
+      }
+    },
+    {
+      "name": "1024 portal整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 1024,
+        "scroll": 1024,
+        "body": 1024
+      }
+    },
+    {
+      "name": "1024 quality整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 1024,
+        "scroll": 1024,
+        "body": 1024
+      }
+    },
+    {
+      "name": "1024 初始6份列表",
+      "pass": true
+    },
+    {
+      "name": "1024 document筛选",
+      "pass": true,
+      "evidence": "PDF\n行业观察2026Q3.pdf\n2 页 · 正文 / 表格\n\t文档\t待核对\t未发布\t11 月 14 日\n02:00 · 示例\n\n\nMD\n政策摘要.md\nMarkdown · 正文\n\t文档\t已发布\tv3 · 固定版本\t11 月 14 日\n02:03 · 示例"
+    },
+    {
+      "name": "1024 table筛选",
+      "pass": true,
+      "evidence": "XLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例\n\n\nCSV\n来源清单.csv\nCSV · 12 行\n\t表格\t已发布\tv1 · 固定版本\t11 月 14 日\n02:04 · 示例"
+    },
+    {
+      "name": "1024 image筛选",
+      "pass": true,
+      "evidence": "ZIP\n场景检测集.zip\nCOCO · 缺失 1 张图片\n\t图片 / 标注\t加工硬失败\tv1 · 旧发布保留\t11 月 14 日\n02:02 · 示例\n\n\nJPG\n场景照片.jpg\n图片 · 完整性未通过\n\t图片 / 标注\t原件隔离\t无可用版本\t11 月 14 日\n02:05 · 示例"
+    },
+    {
+      "name": "1024 review筛选",
+      "pass": true,
+      "evidence": "PDF\n行业观察2026Q3.pdf\n2 页 · 正文 / 表格\n\t文档\t待核对\t未发布\t11 月 14 日\n02:00 · 示例\n\n\nXLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例"
+    },
+    {
+      "name": "1024 published筛选",
+      "pass": true,
+      "evidence": "MD\n政策摘要.md\nMarkdown · 正文\n\t文档\t已发布\tv3 · 固定版本\t11 月 14 日\n02:03 · 示例\n\n\nCSV\n来源清单.csv\nCSV · 12 行\n\t表格\t已发布\tv1 · 固定版本\t11 月 14 日\n02:04 · 示例"
+    },
+    {
+      "name": "1024 blocked筛选",
+      "pass": true,
+      "evidence": "ZIP\n场景检测集.zip\nCOCO · 缺失 1 张图片\n\t图片 / 标注\t加工硬失败\tv1 · 旧发布保留\t11 月 14 日\n02:02 · 示例\n\n\nJPG\n场景照片.jpg\n图片 · 完整性未通过\n\t图片 / 标注\t原件隔离\t无可用版本\t11 月 14 日\n02:05 · 示例"
+    },
+    {
+      "name": "1024 搜索",
+      "pass": true,
+      "evidence": "XLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例"
+    },
+    {
+      "name": "1024 空态",
+      "pass": true
+    },
+    {
+      "name": "1024 清除恢复",
+      "pass": true
+    },
+    {
+      "name": "1024 名称排序",
+      "pass": true,
+      "evidence": [
+        "场景检测集.zip",
+        "场景照片.jpg",
+        "经营指标.xlsx",
+        "来源清单.csv",
+        "行业观察2026Q3.pdf",
+        "政策摘要.md"
+      ]
+    },
+    {
+      "name": "1024 点行详情",
+      "pass": true
+    },
+    {
+      "name": "1024 详情非模态无遮罩",
+      "pass": true
+    },
+    {
+      "name": "1024 详情versions",
+      "pass": true,
+      "evidence": "最新加工\n尝试 02 · 待核对\n可获取版本\n暂无已发布版本\n版本关系\n原件 → 加工尝试 → 固定版本\n\n本次产物等待人工核对；请对照原件记录实际范围和依据。\n\n查看加工结果"
+    },
+    {
+      "name": "1024 详情source",
+      "pass": true,
+      "evidence": "资料来源\n原创演示资料\n许可\nCC0-1.0\n许可状态\n演示来源已获准\n登记时间\n2026 年 11 月 14 日\n\n本次产物等待人工核对；请对照原件记录实际范围和依据。\n\n查看加工结果"
+    },
+    {
+      "name": "1024 关闭恢复行焦点",
+      "pass": true
+    },
+    {
+      "name": "1024 Escape恢复行焦点",
+      "pass": true
+    },
+    {
+      "name": "1024 桌面收起",
+      "pass": true
+    },
+    {
+      "name": "1024 assets同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "assets",
+        "drawer": ""
+      }
+    },
+    {
+      "name": "1024 portal同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "portal",
+        "drawer": ""
+      }
+    },
+    {
+      "name": "1024 quality同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "quality",
+        "drawer": ""
+      }
+    },
+    {
+      "name": "1024 顶栏搜索打开资产并聚焦",
+      "pass": false
+    },
+    {
+      "name": "1024 总览最近资料能打开被旧筛选排除的记录",
+      "pass": true,
+      "evidence": {
+        "type": "all",
+        "query": "",
+        "rows": "ZIP场景检测集.zipCOCO · 缺失 1 张图片图片 / 标注加工硬失败v1 · 旧发布保留11 月 14 日02:02 · 示例JPG场景照片.jpg图片 · 完整性未通过图片 / 标注原件隔离无可用版本11 月 14 日02:05 · 示例XLS经营指标.xlsx工作表 1 · 24 行表格待核对未发布11 月 14 日02:01 · 示例CSV来源清单.csvCSV · 12 行表格已发布v1 · 固定版本11 月 14 日02:04 · 示例PDF行业观察2026Q3.pdf2 页 · 正文 / 表格文档待核对未发布11 月 14 日02:00 · 示例MD政策摘要.mdMarkdown · 正文文档已发布v3 · 固定版本11 月 14 日02:03 · 示例",
+        "inspector": true
+      }
+    },
+    {
+      "name": "1024 返回首页可见",
+      "pass": true
+    },
+    {
+      "name": "1024 首页DOM与旧稿一致",
+      "pass": true,
+      "evidence": {
+        "newLength": 16500,
+        "oldLength": 16500
+      }
+    },
+    {
+      "name": "390 assets整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "390 portal整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "390 quality整页无横溢",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "390 初始6份列表",
+      "pass": true
+    },
+    {
+      "name": "390 document筛选",
+      "pass": true,
+      "evidence": "PDF\n行业观察2026Q3.pdf\n2 页 · 正文 / 表格\n\t文档\t待核对\t未发布\t11 月 14 日\n02:00 · 示例\n\n\nMD\n政策摘要.md\nMarkdown · 正文\n\t文档\t已发布\tv3 · 固定版本\t11 月 14 日\n02:03 · 示例"
+    },
+    {
+      "name": "390 table筛选",
+      "pass": true,
+      "evidence": "XLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例\n\n\nCSV\n来源清单.csv\nCSV · 12 行\n\t表格\t已发布\tv1 · 固定版本\t11 月 14 日\n02:04 · 示例"
+    },
+    {
+      "name": "390 image筛选",
+      "pass": true,
+      "evidence": "ZIP\n场景检测集.zip\nCOCO · 缺失 1 张图片\n\t图片 / 标注\t加工硬失败\tv1 · 旧发布保留\t11 月 14 日\n02:02 · 示例\n\n\nJPG\n场景照片.jpg\n图片 · 完整性未通过\n\t图片 / 标注\t原件隔离\t无可用版本\t11 月 14 日\n02:05 · 示例"
+    },
+    {
+      "name": "390 review筛选",
+      "pass": true,
+      "evidence": "PDF\n行业观察2026Q3.pdf\n2 页 · 正文 / 表格\n\t文档\t待核对\t未发布\t11 月 14 日\n02:00 · 示例\n\n\nXLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例"
+    },
+    {
+      "name": "390 published筛选",
+      "pass": true,
+      "evidence": "MD\n政策摘要.md\nMarkdown · 正文\n\t文档\t已发布\tv3 · 固定版本\t11 月 14 日\n02:03 · 示例\n\n\nCSV\n来源清单.csv\nCSV · 12 行\n\t表格\t已发布\tv1 · 固定版本\t11 月 14 日\n02:04 · 示例"
+    },
+    {
+      "name": "390 blocked筛选",
+      "pass": true,
+      "evidence": "ZIP\n场景检测集.zip\nCOCO · 缺失 1 张图片\n\t图片 / 标注\t加工硬失败\tv1 · 旧发布保留\t11 月 14 日\n02:02 · 示例\n\n\nJPG\n场景照片.jpg\n图片 · 完整性未通过\n\t图片 / 标注\t原件隔离\t无可用版本\t11 月 14 日\n02:05 · 示例"
+    },
+    {
+      "name": "390 搜索",
+      "pass": true,
+      "evidence": "XLS\n经营指标.xlsx\n工作表 1 · 24 行\n\t表格\t待核对\t未发布\t11 月 14 日\n02:01 · 示例"
+    },
+    {
+      "name": "390 空态",
+      "pass": true
+    },
+    {
+      "name": "390 清除恢复",
+      "pass": true
+    },
+    {
+      "name": "390 名称排序",
+      "pass": true,
+      "evidence": [
+        "场景检测集.zip",
+        "场景照片.jpg",
+        "经营指标.xlsx",
+        "来源清单.csv",
+        "行业观察2026Q3.pdf",
+        "政策摘要.md"
+      ]
+    },
+    {
+      "name": "390 点行详情",
+      "pass": true
+    },
+    {
+      "name": "390 详情非模态无遮罩",
+      "pass": true
+    },
+    {
+      "name": "390 详情versions",
+      "pass": true,
+      "evidence": "最新加工\n尝试 02 · 待核对\n可获取版本\n暂无已发布版本\n版本关系\n原件 → 加工尝试 → 固定版本\n\n本次产物等待人工核对；请对照原件记录实际范围和依据。\n\n查看加工结果"
+    },
+    {
+      "name": "390 详情source",
+      "pass": true,
+      "evidence": "资料来源\n原创演示资料\n许可\nCC0-1.0\n许可状态\n演示来源已获准\n登记时间\n2026 年 11 月 14 日\n\n本次产物等待人工核对；请对照原件记录实际范围和依据。\n\n查看加工结果"
+    },
+    {
+      "name": "390 关闭恢复行焦点",
+      "pass": true
+    },
+    {
+      "name": "390 Escape恢复行焦点",
+      "pass": true
+    },
+    {
+      "name": "390 手机抽屉打开",
+      "pass": true
+    },
+    {
+      "name": "390 手机Escape与焦点",
+      "pass": true
+    },
+    {
+      "name": "390 assets同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "assets",
+        "drawer": "drawer-open"
+      }
+    },
+    {
+      "name": "390 assets同路由抽屉状态完全清理",
+      "pass": false
+    },
+    {
+      "name": "390 portal同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "portal",
+        "drawer": "drawer-open"
+      }
+    },
+    {
+      "name": "390 portal同路由抽屉状态完全清理",
+      "pass": false
+    },
+    {
+      "name": "390 quality同路由导航",
+      "pass": true,
+      "evidence": {
+        "body": "quality",
+        "drawer": "drawer-open"
+      }
+    },
+    {
+      "name": "390 quality同路由抽屉状态完全清理",
+      "pass": false
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "screenshots": [
+    "E:\\Codex存储\\KEICurator\\design-demos\\reference-workspace-20261114\\previews\\qa-shell-1440-assets-detail.png",
+    "E:\\Codex存储\\KEICurator\\design-demos\\reference-workspace-20261114\\previews\\qa-shell-1440-portal.png",
+    "E:\\Codex存储\\KEICurator\\design-demos\\reference-workspace-20261114\\previews\\qa-shell-1280-assets-detail.png",
+    "E:\\Codex存储\\KEICurator\\design-demos\\reference-workspace-20261114\\previews\\qa-shell-1280-portal.png",
+    "E:\\Codex存储\\KEICurator\\design-demos\\reference-workspace-20261114\\previews\\qa-shell-1024-assets-detail.png",
+    "E:\\Codex存储\\KEICurator\\design-demos\\reference-workspace-20261114\\previews\\qa-shell-1024-portal.png",
+    "E:\\Codex存储\\KEICurator\\design-demos\\reference-workspace-20261114\\previews\\qa-shell-390-assets-detail.png"
+  ],
+  "sourceHashes": {
+    "index.html": "21fb9f2ae7625600d72ca926915ae66458756c933bcf613cf0349aa5d593ed2c",
+    "workspace.js": "87a623beae2a730a00544acc2b977a93bda8a4b177c531778e1bc27a78cc1b6d",
+    "workspace.css": "6ff846246e8e21234f671abb7e1bf4ad2c2e16426d6f137151a55d3e882652b0"
+  },
+  "notCovered": [
+    "质量主体的表单/定位由质量自检覆盖",
+    "真实后端/上传/下载/业务权限未接入本原型",
+    "非Chromium浏览器与真实触摸设备"
+  ],
+  "fatal": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#workspace-search-action')\u001b[22m\n\u001b[2m    - locator resolved to <button aria-label=\"搜索资产\" class=\"search-action\" id=\"workspace-search-action\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    6 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at E:\\Codex存储\\KEICurator\\.tmp\\rw-shell-qa.cjs:35:46",
+  "finishedAt": "2026-11-14T04:47:37.078Z"
+}

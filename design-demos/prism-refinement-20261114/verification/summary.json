@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "role": "GPT prototype self-check; not GLM/DS acceptance",
+  "source_sha256": "338092cbc2f10c2b09df9ba7c779cb14635f15af1cb06a8f2615709c67346500",
+  "render_combinations": 36,
+  "interaction_checks": 15,
+  "console_errors": [],
+  "external_requests": [],
+  "contrast": {
+    "checked": 1350,
+    "failed": 0,
+    "unknown": 210,
+    "method": "Opaque text samples, normalised computed color(srgb); unknown gradients/translucent contexts not claimed verified."
+  },
+  "production": {
+    "checked": 151,
+    "changed": 0,
+    "baseline": "M3.5 candidate-01"
+  },
+  "limits": [
+    "Fixed synthetic examples only; no API/DB/upload/release/download.",
+    "Desktop scroll scenes and mobile natural flow both tested.",
+    "No complete WCAG or real Liquid Glass claim.",
+    "Same C direction refined; final palette not selected."
+  ]
+}

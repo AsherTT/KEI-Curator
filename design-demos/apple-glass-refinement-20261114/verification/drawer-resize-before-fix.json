@@ -1,0 +1,25 @@
+{
+  "role": "GPT 原型开发自检，非独立验收",
+  "sourceSha256": "ac9961b657f9e93926cf341cec1cdfa0929dad50ebed485050679d0f2380986b",
+  "before": {
+    "width": 390,
+    "mobileOpen": true,
+    "bodyDrawerOpen": true,
+    "role": "dialog",
+    "modal": "true",
+    "expanded": "true",
+    "focus": "",
+    "sidebarVisible": true
+  },
+  "after": {
+    "width": 1440,
+    "mobileOpen": false,
+    "bodyDrawerOpen": true,
+    "role": "dialog",
+    "modal": "true",
+    "expanded": "true",
+    "focus": "",
+    "sidebarVisible": true
+  },
+  "pass": false
+}

@@ -1,0 +1,59 @@
+/* C 方向的非紫色修订；颜色替换不改变材质角色、空间结构或业务状态。
+   blue 为默认。切换根节点 data-palette="blue|jade|graphite"。
+   --surface 用于表格/核对依据；--glass 仅用于导航、工具条、浮层。
+   --line 是装饰分隔线，不能单独承担输入框/选中态/键盘焦点的识别。
+   来源与实算对比度：同目录 prism-v2-palette-notes.md。 */
+:root,
+[data-palette="blue"] {
+  --accent: #1769c2;
+  --accent-strong: #0c4e97;
+  --accent-soft: #e7f1fd;
+  --ink: #172b3a;
+  --muted: #4d6274;
+  --line: #d5e0e9;
+  --surface: #fbfdff;
+  --glass: rgba(245, 250, 255, 0.78);
+  --shadow: 0 20px 58px -30px rgba(36, 69, 104, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --bg: #eef4f9;
+  --glow: #d5e7f7;
+  --chart-secondary: #657e99;
+  --success: #146b4f;
+  --warning: #8a580b;
+  --danger: #ad3c44;
+}
+
+[data-palette="jade"] {
+  --accent: #08736d;
+  --accent-strong: #075e59;
+  --accent-soft: #e2f3ee;
+  --ink: #172b3a;
+  --muted: #4d6274;
+  --line: #d4e3de;
+  --surface: #fbfefd;
+  --glass: rgba(244, 252, 249, 0.78);
+  --shadow: 0 20px 58px -30px rgba(35, 77, 65, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --bg: #eef5f2;
+  --glow: #cfe9df;
+  --chart-secondary: #5e887c;
+  --success: #146b4f;
+  --warning: #8a580b;
+  --danger: #ad3c44;
+}
+
+[data-palette="graphite"] {
+  --accent: #46566b;
+  --accent-strong: #2b384a;
+  --accent-soft: #e8edf2;
+  --ink: #172b3a;
+  --muted: #4d6274;
+  --line: #d8dfe7;
+  --surface: #fcfdff;
+  --glass: rgba(247, 250, 253, 0.78);
+  --shadow: 0 20px 58px -30px rgba(47, 61, 79, 0.23), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --bg: #f0f3f6;
+  --glow: #dde5ee;
+  --chart-secondary: #748292;
+  --success: #146b4f;
+  --warning: #8a580b;
+  --danger: #ad3c44;
+}

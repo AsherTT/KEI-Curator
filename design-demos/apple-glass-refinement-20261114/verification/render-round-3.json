@@ -1,0 +1,238 @@
+{
+  "role": "GPT 原型开发自检，非 GLM / Deepseek 独立验收",
+  "startedAt": "2026-11-13T22:33:19.984Z",
+  "url": "http://127.0.0.1:8898/",
+  "priorReport": "verification/render-round-1.json",
+  "scope": "CSS 限定响应式修复后复验三色 768 Home、三色 1440 Home、蓝色 390 Home，共七个受影响组合；刷新最终 desktop/mobile 截图。其它 29 组合与交互保留首轮证据；不将未重跑项计作本轮实测。",
+  "checks": [
+    {
+      "name": "source changes limited to CSS",
+      "pass": true,
+      "evidence": {
+        "before": "d8c92c559f1dc61f334171e6074d534903e31e7f8a5990406818bf8f40df5b3f",
+        "after": "ac9961b657f9e93926cf341cec1cdfa0929dad50ebed485050679d0f2380986b"
+      }
+    },
+    {
+      "name": "blue tablet Home geometry",
+      "pass": true,
+      "evidence": {
+        "width": 768,
+        "scrollWidth": 768,
+        "palette": "blue",
+        "card": {
+          "left": 488.87994384765625,
+          "right": 746.3455200195312,
+          "width": 257.465576171875
+        },
+        "chart": {
+          "left": 205,
+          "right": 728,
+          "width": 523
+        },
+        "chartSvg": {
+          "left": 292,
+          "right": 728,
+          "width": 436
+        }
+      }
+    },
+    {
+      "name": "jade tablet Home geometry",
+      "pass": true,
+      "evidence": {
+        "width": 768,
+        "scrollWidth": 768,
+        "palette": "jade",
+        "card": {
+          "left": 488.87994384765625,
+          "right": 746.3455200195312,
+          "width": 257.465576171875
+        },
+        "chart": {
+          "left": 205,
+          "right": 728,
+          "width": 523
+        },
+        "chartSvg": {
+          "left": 292,
+          "right": 728,
+          "width": 436
+        }
+      }
+    },
+    {
+      "name": "graphite tablet Home geometry",
+      "pass": true,
+      "evidence": {
+        "width": 768,
+        "scrollWidth": 768,
+        "palette": "graphite",
+        "card": {
+          "left": 488.87994384765625,
+          "right": 746.3455200195312,
+          "width": 257.465576171875
+        },
+        "chart": {
+          "left": 205,
+          "right": 728,
+          "width": 523
+        },
+        "chartSvg": {
+          "left": 292,
+          "right": 728,
+          "width": 436
+        }
+      }
+    },
+    {
+      "name": "blue desktop Home geometry",
+      "pass": true,
+      "evidence": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "palette": "blue",
+        "card": {
+          "left": 905.44677734375,
+          "right": 1230.556640625,
+          "width": 325.10986328125
+        },
+        "chart": {
+          "left": 369,
+          "right": 1271,
+          "width": 902
+        },
+        "chartSvg": {
+          "left": 467,
+          "right": 1271,
+          "width": 804
+        }
+      }
+    },
+    {
+      "name": "jade desktop Home geometry",
+      "pass": true,
+      "evidence": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "palette": "jade",
+        "card": {
+          "left": 905.44677734375,
+          "right": 1230.556640625,
+          "width": 325.10986328125
+        },
+        "chart": {
+          "left": 369,
+          "right": 1271,
+          "width": 902
+        },
+        "chartSvg": {
+          "left": 467,
+          "right": 1271,
+          "width": 804
+        }
+      }
+    },
+    {
+      "name": "graphite desktop Home geometry",
+      "pass": true,
+      "evidence": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "palette": "graphite",
+        "card": {
+          "left": 905.44677734375,
+          "right": 1230.556640625,
+          "width": 325.10986328125
+        },
+        "chart": {
+          "left": 369,
+          "right": 1271,
+          "width": 902
+        },
+        "chartSvg": {
+          "left": 467,
+          "right": 1271,
+          "width": 804
+        }
+      }
+    },
+    {
+      "name": "blue mobile Home geometry",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scrollWidth": 390,
+        "palette": "blue",
+        "card": {
+          "left": 233.3715057373047,
+          "right": 424.62847900390625,
+          "width": 191.25697326660156
+        },
+        "chart": {
+          "left": 36,
+          "right": 354,
+          "width": 318
+        },
+        "chartSvg": {
+          "left": 123,
+          "right": 354,
+          "width": 231
+        }
+      }
+    },
+    {
+      "name": "sidebar drawer threshold <=760",
+      "pass": true,
+      "evidence": [
+        {
+          "width": 760,
+          "visible": false
+        },
+        {
+          "width": 761,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "no JS errors",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "no external requests",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "source stable during recheck",
+      "pass": true,
+      "evidence": {
+        "start": "ac9961b657f9e93926cf341cec1cdfa0929dad50ebed485050679d0f2380986b",
+        "end": "ac9961b657f9e93926cf341cec1cdfa0929dad50ebed485050679d0f2380986b"
+      }
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshots": [
+    "previews/qa-final-blue-tablet-home.png",
+    "previews/qa-final-jade-tablet-home.png",
+    "previews/qa-final-graphite-tablet-home.png",
+    "previews/qa-final-blue-desktop-home.png",
+    "previews/qa-final-blue-desktop-portal.png",
+    "previews/qa-final-blue-desktop-portal-full.png",
+    "previews/qa-final-jade-desktop-home.png",
+    "previews/qa-final-jade-desktop-portal.png",
+    "previews/qa-final-graphite-desktop-home.png",
+    "previews/qa-final-graphite-desktop-portal.png",
+    "previews/qa-final-blue-mobile-home.png",
+    "previews/qa-final-blue-mobile-portal.png"
+  ],
+  "sourceSha256Start": "ac9961b657f9e93926cf341cec1cdfa0929dad50ebed485050679d0f2380986b",
+  "priorSourceSha256": "d8c92c559f1dc61f334171e6074d534903e31e7f8a5990406818bf8f40df5b3f",
+  "sourceSha256End": "ac9961b657f9e93926cf341cec1cdfa0929dad50ebed485050679d0f2380986b",
+  "finishedAt": "2026-11-13T22:33:26.422Z",
+  "pass": true
+}

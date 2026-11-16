@@ -1,0 +1,15 @@
+{
+  "repository": "rdev/liquid-glass-react",
+  "stars": 6686,
+  "pushed_at": "2025-06-13T08:29:06Z",
+  "updated_at": "2026-11-13T12:41:26Z",
+  "archived": false,
+  "disabled": false,
+  "license": "MIT",
+  "branch": "master",
+  "url": "https://github.com/rdev/liquid-glass-react",
+  "default_commit_sha": "ac48eab18d1f7f444ae30002d240cae29c863a21",
+  "default_commit_date": "2025-06-13T08:29:06Z",
+  "default_commit_url": "https://github.com/rdev/liquid-glass-react/commit/ac48eab18d1f7f444ae30002d240cae29c863a21",
+  "default_commit_message": "Merge pull request #9 from himself65/fix-peer"
+}
