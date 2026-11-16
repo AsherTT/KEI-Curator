@@ -158,3 +158,10 @@
 - [GLM独立测试报告（2026-11-16：通过）](m4-1/glm-test-report.md)
 - [GPT最终技术复核（2026-11-16：通过，保留证据边界）](m4-1/codex-final-audit.md)
 - GLM证据：`E:/Codex存储/KEICurator-audits/M3/evidence/glm/m41/`
+
+## M4.2a
+
+M4.2a 官方来源接入未通过复核，内容已移出仓库并另存，不计入本次提交。
+
+- [代理复核裁定与剥离提交记录](m4-2a/lead-proxy-review-and-strip.md)
+- 剥离备份：`E:/Codex存储/KEICurator-audits/M4.2a/lead-precommit-worktree-backup/`
