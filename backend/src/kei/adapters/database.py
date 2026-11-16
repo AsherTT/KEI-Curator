@@ -103,3 +103,276 @@ class PublicationEvent(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now
     )
+
+
+class ProcessingRun(Base):
+    __tablename__ = "processing_runs"
+    __table_args__ = (
+        UniqueConstraint(
+            "version_id", "idempotency_key", name="uq_processing_run_idempotency"
+        ),
+        CheckConstraint("input_byte_size >= 0", name="processing_run_input_size"),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    version_id: Mapped[UUID] = mapped_column(
+        ForeignKey("asset_versions.id"), index=True
+    )
+    idempotency_key: Mapped[str] = mapped_column(String(128))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    input_sha256: Mapped[str] = mapped_column(String(64))
+    input_byte_size: Mapped[int] = mapped_column(BigInteger)
+    processor_name: Mapped[str] = mapped_column(String(80))
+    processor_version: Mapped[str] = mapped_column(String(40))
+    rule_version: Mapped[str] = mapped_column(String(40))
+    model_name: Mapped[str | None] = mapped_column(String(200))
+    model_revision: Mapped[str | None] = mapped_column(String(200))
+    config: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    config_sha256: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+
+class ProcessingAttempt(Base):
+    __tablename__ = "processing_attempts"
+    __table_args__ = (
+        UniqueConstraint("run_id", "number", name="uq_processing_attempt_number"),
+        CheckConstraint("number > 0", name="processing_attempt_number"),
+        CheckConstraint(
+            "status IN ('queued','running','succeeded','failed','interrupted')",
+            name="processing_attempt_status",
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    run_id: Mapped[UUID] = mapped_column(ForeignKey("processing_runs.id"), index=True)
+    number: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    error_message: Mapped[str | None] = mapped_column(Text)
+    quality_report: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    resources: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+
+
+class ProcessingArtifact(Base):
+    __tablename__ = "processing_artifacts"
+    __table_args__ = (
+        UniqueConstraint("attempt_id", "name", name="uq_processing_artifact_name"),
+        CheckConstraint("byte_size >= 0", name="processing_artifact_size"),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    attempt_id: Mapped[UUID] = mapped_column(
+        ForeignKey("processing_attempts.id"), index=True
+    )
+    name: Mapped[str] = mapped_column(String(100))
+    kind: Mapped[str] = mapped_column(String(50))
+    content_sha256: Mapped[str] = mapped_column(String(64))
+    byte_size: Mapped[int] = mapped_column(BigInteger)
+    media_type: Mapped[str] = mapped_column(String(100))
+    source_locator: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+
+class ProcessingReview(Base):
+    __tablename__ = "processing_reviews"
+    __table_args__ = (
+        UniqueConstraint("attempt_id", "revision", name="uq_review_revision"),
+        UniqueConstraint("attempt_id", "idempotency_key", name="uq_review_key"),
+        CheckConstraint("revision > 0", name="review_revision"),
+        CheckConstraint("decision IN ('approved','rejected')", name="review_decision"),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    attempt_id: Mapped[UUID] = mapped_column(
+        ForeignKey("processing_attempts.id"), index=True
+    )
+    revision: Mapped[int] = mapped_column(Integer)
+    idempotency_key: Mapped[str] = mapped_column(String(128))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    decision: Mapped[str] = mapped_column(String(20))
+    reviewer: Mapped[str] = mapped_column(String(200))
+    note: Mapped[str] = mapped_column(Text)
+    scope: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    confirmed_items: Mapped[list[str]] = mapped_column(JSONB)
+    policy_version: Mapped[str] = mapped_column(String(40))
+    evidence_sha256: Mapped[str] = mapped_column(String(64))
+    evidence: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+
+class DerivedRelease(Base):
+    __tablename__ = "derived_releases"
+    __table_args__ = (
+        UniqueConstraint("attempt_id", name="uq_release_attempt"),
+        UniqueConstraint("review_id", name="uq_release_review"),
+        CheckConstraint("zip_byte_size >= 0", name="release_zip_size"),
+        CheckConstraint(
+            "(withdrawn_at IS NULL AND withdrawal_reason IS NULL) OR "
+            "(withdrawn_at IS NOT NULL AND withdrawal_reason IS NOT NULL "
+            "AND length(trim(withdrawal_reason)) > 0)",
+            name="release_withdrawal",
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    attempt_id: Mapped[UUID] = mapped_column(
+        ForeignKey("processing_attempts.id"), index=True
+    )
+    review_id: Mapped[UUID] = mapped_column(ForeignKey("processing_reviews.id"))
+    idempotency_key: Mapped[str] = mapped_column(String(128))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    manifest: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    manifest_sha256: Mapped[str] = mapped_column(String(64))
+    zip_sha256: Mapped[str] = mapped_column(String(64))
+    zip_byte_size: Mapped[int] = mapped_column(BigInteger)
+    published_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    withdrawal_reason: Mapped[str | None] = mapped_column(Text)
+
+
+class Subscription(Base):
+    __tablename__ = "subscriptions"
+    __table_args__ = (
+        UniqueConstraint(
+            "source_id", "idempotency_key", name="uq_subscription_idempotency"
+        ),
+        UniqueConstraint("asset_id", "target_sha256", name="uq_subscription_target"),
+        CheckConstraint("schedule IN ('manual','daily')", name="subscription_schedule"),
+        CheckConstraint("timezone = 'Asia/Shanghai'", name="subscription_timezone"),
+        CheckConstraint("checkpoint_revision >= 0", name="subscription_checkpoint"),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    source_id: Mapped[UUID] = mapped_column(ForeignKey("sources.id"), index=True)
+    asset_id: Mapped[UUID] = mapped_column(ForeignKey("assets.id"), index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    idempotency_key: Mapped[str] = mapped_column(String(128))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    target: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    target_sha256: Mapped[str] = mapped_column(String(64))
+    schedule: Mapped[str] = mapped_column(String(20))
+    timezone: Mapped[str] = mapped_column(String(40))
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    checkpoint: Mapped[str | None] = mapped_column(Text)
+    checkpoint_revision: Mapped[int] = mapped_column(Integer, default=0)
+    last_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+
+class SubscriptionCheck(Base):
+    __tablename__ = "subscription_checks"
+    __table_args__ = (
+        UniqueConstraint(
+            "subscription_id",
+            "idempotency_key",
+            name="uq_subscription_check_idempotency",
+        ),
+        CheckConstraint(
+            "checkpoint_revision >= 0", name="subscription_check_checkpoint"
+        ),
+        CheckConstraint(
+            "outcome IS NULL OR outcome IN ('changed','unchanged')",
+            name="subscription_check_outcome",
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    subscription_id: Mapped[UUID] = mapped_column(
+        ForeignKey("subscriptions.id"), index=True
+    )
+    idempotency_key: Mapped[str] = mapped_column(String(128))
+    checkpoint_revision: Mapped[int] = mapped_column(Integer)
+    checkpoint_before: Mapped[str | None] = mapped_column(Text)
+    outcome: Mapped[str | None] = mapped_column(String(20))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+
+class SubscriptionCheckAttempt(Base):
+    __tablename__ = "subscription_check_attempts"
+    __table_args__ = (
+        UniqueConstraint(
+            "check_id", "number", name="uq_subscription_check_attempt_number"
+        ),
+        CheckConstraint("number > 0", name="subscription_check_attempt_number"),
+        CheckConstraint(
+            "status IN ('queued','running','succeeded','failed','interrupted')",
+            name="subscription_check_attempt_status",
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    check_id: Mapped[UUID] = mapped_column(
+        ForeignKey("subscription_checks.id"), index=True
+    )
+    number: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    error_message: Mapped[str | None] = mapped_column(Text)
+
+
+class AcquisitionTask(Base):
+    __tablename__ = "acquisition_tasks"
+    __table_args__ = (
+        UniqueConstraint(
+            "subscription_id",
+            "revision",
+            "representation",
+            name="uq_acquisition_target",
+        ),
+        CheckConstraint("status = 'discovered'", name="acquisition_task_status"),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    subscription_id: Mapped[UUID] = mapped_column(
+        ForeignKey("subscriptions.id"), index=True
+    )
+    target: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    revision: Mapped[str] = mapped_column(String(200))
+    representation: Mapped[str] = mapped_column(String(80))
+    upstream_updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
+    status: Mapped[str] = mapped_column(String(20), default="discovered")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+
+class UpstreamObservation(Base):
+    __tablename__ = "upstream_observations"
+    __table_args__ = (
+        UniqueConstraint(
+            "check_id",
+            "revision",
+            "representation",
+            name="uq_upstream_observation_target",
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    check_id: Mapped[UUID] = mapped_column(
+        ForeignKey("subscription_checks.id"), index=True
+    )
+    acquisition_task_id: Mapped[UUID] = mapped_column(
+        ForeignKey("acquisition_tasks.id"), index=True
+    )
+    revision: Mapped[str] = mapped_column(String(200))
+    representation: Mapped[str] = mapped_column(String(80))
+    upstream_updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
+    observed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )

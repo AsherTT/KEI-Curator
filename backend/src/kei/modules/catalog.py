@@ -3,7 +3,7 @@ import json
 import re
 from datetime import UTC
 from pathlib import Path
-from typing import cast
+from typing import Literal, cast
 from uuid import UUID
 
 from sqlalchemy import case, func, select
@@ -19,6 +19,7 @@ from kei.contracts.catalog import (
     AssetSummary,
     CatalogStatus,
     ImportMetadata,
+    PublicationEventRead,
     QualityReport,
     SourceApproval,
     SourceInput,
@@ -340,6 +341,25 @@ class Catalog:
         with self.sessions() as session:
             return self._view(session, self._version(session, version_id))
 
+    def publication_history(self, version_id: UUID) -> list[PublicationEventRead]:
+        with self.sessions() as session:
+            self._version(session, version_id)
+            return [
+                PublicationEventRead(
+                    id=row.id,
+                    version_id=row.version_id,
+                    action=cast(Literal["published", "withdrawn"], row.action),
+                    license_name=row.license_name,
+                    reason=row.reason,
+                    created_at=row.created_at.astimezone(UTC),
+                )
+                for row in session.scalars(
+                    select(PublicationEvent)
+                    .where(PublicationEvent.version_id == version_id)
+                    .order_by(PublicationEvent.id)
+                )
+            ]
+
     def list_versions(
         self, asset_id: UUID, limit: int, offset: int
     ) -> list[VersionRead]:
@@ -379,11 +399,13 @@ class Catalog:
 
     def publish(self, version_id: UUID) -> VersionRead:
         with self.sessions.begin() as session:
-            version = self._version(session, version_id, lock=True)
+            version = self._version(session, version_id)
             asset = self._asset(session, version.asset_id)
             source = session.scalar(
                 select(Source).where(Source.id == asset.source_id).with_for_update()
             )
+            # 原件与派生发布使用同一锁顺序：来源→输入版本。
+            version = self._version(session, version_id, lock=True)
             if source is None or not self._source_allowed(source):
                 raise CatalogError(409, "来源未批准使用或许可不明确，不能发布。")
             if version.quality_status != "passed":

@@ -4,6 +4,45 @@
 
 M2新增`GET /api/v1/catalog/assets`：按名称字面子串（忽略大小写）、资料类型和最新状态筛选，返回分页总数、来源、最新版本和当前可交付版本；坏新版不覆盖旧可用版。目录摘要不代替下载入口的实时许可与原件完整性校验。已有M1接口及门禁保留。
 
+M3.1加工任务、尝试与派生产物血缘已通过独立测试及GPT报告复核。HTTP只入队/读取/请求重试，独立worker执行处理器；`input-manifest`基线输出输入清单及完整性报告，语义质量为`not_evaluated`。具体契约和验收范围见[M3.1说明](../docs/development/stages/m3-1/spec.md)。
+
+[M3.2 PDF/OCR](../docs/development/stages/m3-2/spec.md)已接入真实Docling解析、结构表格、页/块位置与按需OCR，并通过独立测试及[GPT报告复核](../docs/development/stages/m3-2/codex-final-audit.md)。PDF解析成功只表示完整提取及产物登记，语义质量始终为`needs_review`，解析器不自动发布。M3.3～M3.5及[整个M3](../docs/development/stages/m3/codex-final-audit.md)已完成独立测试、审查及GPT报告复核；本轮ZIP单项替代接受及DSH边界见该报告。M4.1订阅与检查基础已完成开发自检，当前`awaiting_glm`，代码未提交。
+
+## 订阅与检查基础（M4.1待独立测试）
+
+迁移`0004_subscriptions`新增订阅、检查、尝试、上游观察和固定待获取任务五表。HTTP支持`POST/GET /api/v1/subscriptions`、`GET/PATCH /subscriptions/{id}`、`POST/GET /subscriptions/{id}/checks`、`GET /subscriptions/{id}/acquisition-tasks`、`GET /subscription-checks/{id}`及`POST /subscription-checks/{id}/retry`；这些路径均带`/api/v1`前缀。创建订阅和排队检查需要`Idempotency-Key`，PATCH仅更新`enabled`。
+
+独立入口为已配置环境中的`python -m kei.acquisition.worker run CHECK_ID`或`recover CHECK_ID`。HTTP只排队与读取，不能提交checker结果或执行/恢复任务。当前默认连接器未接通，run应记录`failed / connector_unavailable`并退出1；固定任务仅`discovered`，不会下载、加工或发布。`daily`只记录09:00计划，没有定时触发；暂停后仍可手动检查。
+
+本步迁移、回退和测试仅在第二实例55433的`kei_curator_test`运行；55432保留数据，不直接用读取原配置的`backend.ps1 check`复测本步。最新Spec、受保护的E盘复验入口、结果和待测哈希见[M4.1交接单](../docs/development/stages/m4-1/handoff.md)。旧运行中的API未重启，不声称已经加载新接口。真实来源适配器、Dagster及正式订阅页面在后续小阶段接入。
+
+## 加工运行入口
+
+先对固定原件版本调用`POST /api/v1/versions/{version_id}/processing-runs`，请求体可为`{}`，并传`Idempotency-Key`。取得实际运行ID后，在已配置环境中执行：
+
+```powershell
+.\scripts\backend.ps1 process -RunId <实际运行ID>
+.\scripts\backend.ps1 recover -RunId <需要恢复的实际运行ID>
+```
+
+执行入口等价于`python -m kei.processing.worker run <ID>`；恢复入口对应`recover <ID>`。先显式应用迁移再使用新表；本轮迁移只在`kei_curator_test`验证，没有操作业务库。脚本读取现有E盘配置并设置E盘缓存，不提供自动后台调度。
+
+用`GET /api/v1/processing-runs/{run_id}`查看输入快照、尝试历史及产物可用性。失败后调用`POST /api/v1/processing-runs/{run_id}/retry`新增排队尝试；若进程中断，先确认并恢复，再请求重试。活动worker持锁时恢复或并发执行返回409。成功任务重复执行/重试读取原结果；成功产物后来丢失时显示不可用，重建须用新幂等键建立新运行，避免篡改成功历史。
+
+加工输出保存在原有内容寻址对象目录，不开放文件路径或派生下载入口。写文件后数据库提交前中断可能留下未引用对象；本步不删除这些对象，也不将其当作已完成产物。既有原件下载仍须通过Catalog实时许可及发布门禁。
+
+## PDF/OCR独立运行环境
+
+真实PDF转换使用`backend/document-runtime/.venv`中的独立Docling CPU环境，API依赖环境保持独立。依赖、固定模型、样本、缓存与产物均保存E盘；运行时使用已校验本地模型。首次准备及核对入口为：
+
+```powershell
+.\scripts\documents.ps1 sync
+.\scripts\documents.ps1 prepare
+.\scripts\documents.ps1 check
+```
+
+`sync`按独立锁文件安装解析依赖；`prepare`准备固定模型和原创样本，这两步可联网。`check`实际核对PDF/OCR样本及HTTP→测试PostgreSQL→独立CLI→四类产物的加工链路，仅使用`kei_curator_test`，须与其它占用同库的测试错开。创建PDF运行时使用`processor_name=docling-pdf`，配置及预算见[M3.2 Spec](../docs/development/stages/m3-2/spec.md)，随后沿用上述`backend.ps1 process`入口。PDF原件可保持Catalog隔离状态供内部加工，既有原件发布/下载门禁继续生效。
+
 用户已确认当前仅本机使用。入口采用回环peer、受信Host及同源浏览器检查；脚本关闭Uvicorn代理头解析，本机CLI无Origin仍可调用。不提供账号身份、其它用户隔离或公网认证；未来Docker/K8s接入前须单独补齐，见[访问决策](../docs/decisions/0002-local-access-and-deployment.md)。
 
 本机响应保护以FastAPI调试模式关闭为前提，当前factory默认`debug=False`。不要在承载数据的服务上改为`app.debug=True`：框架的调试错误响应会绕过通用500处理并输出内部traceback。诊断时将服务日志写到E盘文件或持续消费输出；启动子进程后把日志留在无人读取的PIPE会阻塞服务，不能据此判定HTTP正文丢失。
@@ -106,9 +145,9 @@ E:\Codex存储\runtimes\pg18\pgsql\
 - 表格：单个 UTF-8 CSV，表头非空且不重复、列数一致、包含数据行；支持文件大小范围内的长字段，不自动推测类型或单位。
 - 图片：单帧静态 PNG/JPEG，能够完整解码，不超过 2,000 万像素；APNG（包括声明只有一帧的 APNG）和其它多帧图片隔离，不判断内容事实或标注语义。PNG 必须以完整 IEND 块结束，不接受尾部附加数据。
 
-新导入使用质量规则 `m1-basic-4`；按 PNG 数据块边界拒绝 `acTL`/`fcTL`/`fdAT`，不信任解码器降级后的帧数信息。首个 IEND 必须完整且位于文件末尾。JPEG 按段长度及扫描标记找到首个外层 EOI，拒绝其后的任何数据，包括多图、第二 EOI 和填充；合法段内的 Exif 缩略图、普通/渐进式 JPEG 与重启标记仍允许。通过容器边界和类型门禁后，才由 Pillow 验证及完整解码。既有版本保留原规则编号和检查报告，同一幂等键重试仍返回原版本，不自动重新判定旧质量报告。
+新文本/CSV导入仍使用 `m1-basic-4`，新图片导入使用 `m3-image-1`（区分JPEG容器结构与实际解码失败）；按 PNG 数据块边界拒绝 `acTL`/`fcTL`/`fdAT`，不信任解码器降级后的帧数信息。首个 IEND 必须完整且位于文件末尾。JPEG 按段长度及扫描标记找到首个外层 EOI，拒绝其后的任何数据，包括多图、第二 EOI 和填充；合法段内的 Exif 缩略图、普通/渐进式 JPEG 与重启标记仍允许。通过容器边界和类型门禁后，才由 Pillow 验证及完整解码。既有版本保留原规则编号和检查报告，同一幂等键重试仍返回原版本，不自动重新判定旧质量报告。
 
-Deepseek G1测试中误发布的两份合成APNG样本已由GPT核对哈希并通过现有撤回接口停止交付，保留原件和历史质量报告。历史处理见[G1复核](../docs/development/stages/m1/codex-deepseek-audit.md)。M1独立验收基线为candidate-05；当前未提交工作区包含M2目录摘要等增量，须单独验收。已知P3限制见[最终复核](../docs/development/stages/m1/codex-retest-05-audit.md)。
+Deepseek G1测试中误发布的两份合成APNG样本已由GPT核对哈希并通过现有撤回接口停止交付，保留原件和历史质量报告。历史处理见[G1复核](../docs/development/stages/m1/codex-deepseek-audit.md)。M1独立验收基线为candidate-05，后续M2增量也已完成验收；当前加工进度见[协作状态](../docs/collaboration/current-state.md)。已知P3限制见[最终复核](../docs/development/stages/m1/codex-retest-05-audit.md)。
 
 candidate-04 复测中新发现的合成 MPO 误发布样本同样已核对并撤回。本轮 JPEG 修复、证据纠正和新复测对象见 [候选04报告复核](../docs/development/stages/m1/codex-retest-04-audit.md)；旧报告与旧质量 JSON 保留。
 
@@ -120,6 +159,32 @@ candidate-04 复测中新发现的合成 MPO 误发布样本同样已核对并�
 
 ## 当前边界与验收
 
-**当前没有身份认证，只允许可信本机使用。** 不要暴露到局域网或公网。本阶段不包含用户系统、多租户、真实外部采集、周期更新、Roboflow 订阅、PDF/OCR、XLSX、ZIP、标注集、RAG 或 Agent；基础格式检查也不等于高质量行业数据已验收。
+**当前没有身份认证，只允许可信本机使用。** 不要暴露到局域网或公网。用户系统、多租户、真实外部采集、周期更新、Roboflow连接、通用ZIP导入、RAG或Agent尚未实现；M4.1持久订阅与检查基础开发自检完成，等待GLM。固定ZIP矩形标注检查、XLSX、PDF/OCR及M3.5正式前后端已随[M3最终验收](../docs/development/stages/m3/codex-final-audit.md)收口，语义结果仍需人工核对；基础格式检查也不等于高质量行业数据已验收。
 
 M1 范围和验收条件见 [M1 Spec](../docs/development/stages/m1/spec.md)，当前进度见 [协作状态](../docs/collaboration/current-state.md)。开发者自检与独立验收分开记录；大阶段完成后可交 GLM 或 Deepseek 全量测试和审查，再由 GPT 复核。
+
+## XLSX加工运行环境（M3.3小阶段已通过）
+
+API只入队，生产CLI执行固定`xlsx-semantic@3.1.5`；不重算公式、访问外链或自动发布。原始XML信息与库解释分开保留，输出`workbook.json`及`table-quality.json`，语义始终`needs_review`。细节与复验矩阵见[M3.3交接](../docs/development/stages/m3-3/handoff.md)。
+
+独立环境、运行清单、样本与E盘缓存已准备。需要重新准备时显式依次执行`./scripts/tables.ps1 sync`和`./scripts/tables.ps1 prepare`；前者可联网安装锁定依赖。`./scripts/tables.ps1 check`核对真实样本及HTTP/测试数据库/新CLI链路，数据库检查须与后端及文档检查串行，只用`kei_curator_test`。不要直接裸跑pytest而遗漏E盘TEMP/TMP。
+
+## 矩形标注加工（M3.4小阶段已通过）
+
+`detection-package@1`仅接收固定ZIP和显式COCO split/YOLO YAML声明，生产CLI执行两报告检查。运行succeeded表示检查完成；validation failed仍阻断质量，semantic needs_review/release_eligible=false。不改框/类别/split，不训练/联网下载或发布。具体配置/边界/复验见[M3.4交接](../docs/development/stages/m3-4/handoff.md)。
+
+## 人工核对与派生交付（M3.5）
+
+实现与测试状态以[M3.5 Spec](../docs/development/stages/m3-5/spec.md)及[当前状态](../docs/collaboration/current-state.md)为准。`Releases`集中处理人工决定、固定清单、派生ZIP和撤回，API不执行解析。迁移`0003_releases`新增两表，不将旧任务回填为人工通过；开发自检仅在`kei_curator_test`验证迁移。
+
+- `GET /api/v1/processing-runs/{id}/release-state`读取精确尝试的证据摘要、自动阻断、人工必需项与记录。
+- `POST /api/v1/processing-attempts/{id}/reviews`追加本机人工决定；`publish`创建固定派生交付。两者都要求`Idempotency-Key`及当前证据摘要，发布还绑定最新批准记录。核对者文本是本机填写值，不是已认证身份。
+- `GET /api/v1/processing-artifacts/{id}/review-content`仅用于内部证据核对；`GET /api/v1/derived-releases/{id}/download`获取已发布派生包。响应为attachment/nosniff，带`X-Content-SHA256`；内部读取另有`X-KEI-Content-Purpose: internal-review`。
+- `GET /api/v1/assets/{id}/derived-releases`保留旧可用发布及当前阻断；`POST /api/v1/derived-releases/{id}/withdraw`永久撤回并保存首次原因。
+- `GET /api/v1/versions/{id}/publication-history`读取原件发布时间、许可快照和撤回依据，完成M3-Q2；原件与派生历史分别记录。
+
+交付策略`m3-delivery-1`只接受当前三种已评估parser/规则和完整报告，input-manifest的not_evaluated、硬失败、缺字段/未知规则/截断不能人工覆盖。人工批准绑定输入、尝试、配置、报告及全部必要产物；改结果后旧批准失效。PDF/XLSX/ZIP原件可能仍隔离，派生发布不改变原件质量/下载规则。
+
+固定ZIP包含全部结构化结果、质量/定位文件及`manifest.json`，不包含输入原件或原始图片二进制，不是完整训练数据集。发布前与每次获取均核对当前来源许可、输入未撤回、输入/产物/ZIP完整性和固定人工依据；历史许可不授予永久获取权，已传出的字节无法追回。单次产物合计64MiB、manifest 1MiB、ZIP 66MiB，工作目录固定E盘。历史元数据和撤回原因保留可读，实际内容另执行门禁。
+
+独立环境和样本已准备；需重建才显式依次执行`./scripts/annotations.ps1 sync`与`./scripts/annotations.ps1 prepare`（sync可联网安装锁依赖）。`./scripts/annotations.ps1 check`新增真实样本轮次并跑HTTP/测试库/CLI链路；必须与后端/文档/表格数据库检查串行，仅用kei_curator_test。

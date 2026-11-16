@@ -12,6 +12,7 @@ from kei.contracts.catalog import (
     AssetRead,
     CatalogStatus,
     ImportMetadata,
+    PublicationEventRead,
     SourceApproval,
     SourceInput,
     SourceRead,
@@ -138,6 +139,16 @@ def get_version(version_id: UUID, catalog: CatalogDep) -> VersionRead:
 @router.post("/versions/{version_id}/publish", response_model=VersionRead)
 def publish(version_id: UUID, catalog: CatalogDep) -> VersionRead:
     return catalog.publish(version_id)
+
+
+@router.get(
+    "/versions/{version_id}/publication-history",
+    response_model=list[PublicationEventRead],
+)
+def publication_history(
+    version_id: UUID, catalog: CatalogDep
+) -> list[PublicationEventRead]:
+    return catalog.publication_history(version_id)
 
 
 @router.post("/versions/{version_id}/withdraw", response_model=VersionRead)

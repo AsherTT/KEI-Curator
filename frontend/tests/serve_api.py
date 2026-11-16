@@ -35,7 +35,11 @@ def main() -> None:
         with engine.begin() as connection:
             connection.execute(
                 text(
-                    "TRUNCATE publication_events, asset_versions, assets, sources RESTART IDENTITY"
+                    "TRUNCATE upstream_observations, acquisition_tasks, "
+                    "subscription_check_attempts, subscription_checks, subscriptions, "
+                    "derived_releases, processing_reviews, "
+                    "processing_artifacts, processing_attempts, processing_runs, "
+                    "publication_events, asset_versions, assets, sources RESTART IDENTITY"
                 )
             )
         engine.dispose()

@@ -1,13 +1,19 @@
 #Requires -Version 7.0
 param(
-    [ValidateSet('sync', 'check', 'serve', 'migrate')]
+    [ValidateSet('sync', 'check', 'serve', 'migrate', 'process', 'recover')]
     [string]$Action = 'check',
 
     [ValidateRange(1024, 65535)]
-    [int]$Port = 8000
+    [int]$Port = 8000,
+
+    [Guid]$RunId
 )
 
 $ErrorActionPreference = 'Stop'
+if ($Action -in @('process', 'recover') -and
+    (-not $PSBoundParameters.ContainsKey('RunId') -or $RunId -eq [Guid]::Empty)) {
+    throw '执行或恢复加工时需要 -RunId。'
+}
 $storageRoot = 'E:\Codex存储'
 $projectRoot = [System.IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 if (-not $projectRoot.StartsWith($storageRoot + '\', [StringComparison]::OrdinalIgnoreCase)) {
@@ -67,6 +73,12 @@ try {
                 'kei.bootstrap:create_app', '--factory',
                 '--host', '127.0.0.1', '--port', $Port.ToString(), '--no-proxy-headers'
             )
+        }
+        'process' {
+            Invoke-Uv -Arguments @('run', '--locked', '--no-sync', 'python', '-m', 'kei.processing.worker', 'run', $RunId.ToString())
+        }
+        'recover' {
+            Invoke-Uv -Arguments @('run', '--locked', '--no-sync', 'python', '-m', 'kei.processing.worker', 'recover', $RunId.ToString())
         }
     }
 }

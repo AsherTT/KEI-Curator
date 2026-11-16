@@ -124,3 +124,12 @@ class AssetPage(BaseModel):
 
 class Withdrawal(InputModel):
     reason: str = Field(min_length=1, max_length=2000)
+
+
+class PublicationEventRead(BaseModel):
+    id: int
+    version_id: UUID
+    action: Literal["published", "withdrawn"]
+    license_name: str | None
+    reason: str | None
+    created_at: datetime
