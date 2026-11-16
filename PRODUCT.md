@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-2026-11-12更新，依据用户访谈与现行平台规划整理。本文记录产品事实；业务边界与验收分别以[平台设计](docs/architecture/platform-design.md)、[功能地图](docs/development/feature-map.md)及[当前状态](docs/collaboration/current-state.md)为准。
+2026-11-15更新，依据用户访谈与现行平台规划整理。本文记录产品事实；业务边界与验收分别以[平台设计](docs/architecture/platform-design.md)、[功能地图](docs/development/feature-map.md)及[当前状态](docs/collaboration/current-state.md)为准。
 
 ## Platform
 
@@ -28,7 +28,7 @@ web
 - 平台职责包括来源订阅、持续获取、加工与质量发布、资产版本与权限、知识与数据服务、Curator、运行保障。Portal 是跨模块的统一入口。
 - M1～M7 是开发阶段，与业务模块不一一对应；界面模块应按业务职责命名。
 - M1、M2已验收：来源与许可、文本/CSV/静态图片导入、原件与固定版本、基础检查、隔离、发布/撤回及受控下载等已有业务基线。
-- M3加工服务尚未实现；持续订阅、知识服务、Curator与生产部署按后续阶段建设。设计示例和规划入口要与可用功能区分。
+- [M3最终验收](docs/development/stages/m3/codex-final-audit.md)已通过：加工任务/尝试/血缘、PDF/OCR、XLSX语义保全、COCO/YOLO检查及人工核对、固定派生交付已有独立测试和GPT报告复核。解析/获取成功不代表语义已核实或自动发布；人工范围记录不是全量正确保证。用户仅接受本次ZIP下载项的Chromium替代验收，DSH异常保留。M4原型已批准，[M4.1](docs/development/stages/m4-1/spec.md)持久订阅、检查/尝试/观察及固定待获取任务完成开发自检，等待GLM独立测试；默认连接器未接通，生产订阅UI、真实持续取数、知识服务、Curator与部署尚未实现。设计示例继续与真实可用功能区分。
 - 官方来源、Hugging Face、Roboflow等是规划的数据来源；来源公开与下载成功均不能直接证明许可适用或语义质量合格。
 - 原件及旧版本保留，加工可追溯；新批次不合格时隔离，保留上一可用版本。Agent复用平台许可与质量规则。
 - 现有 React + TypeScript + Vite 前端、FastAPI 后端及已确定业务规则沿用。用户曾要求舍弃旧页面与原型设计；旧稿保留审计用途，当前以用户批准的shadcn Portal布局为视觉与组件依据。

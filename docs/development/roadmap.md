@@ -1,6 +1,6 @@
 # 开发路线：七个大阶段
 
-更新日期：2026-11-13。详细实际交付与未实现能力见[整体开发进度](progress.md)。M1、M2已验收，M2固定candidate-03，见[最终复核](stages/m2/codex-final-audit.md)。用户已批准正式开发首页与Portal，[M3-UI迁移](stages/m3-ui/spec.md)作为M3.0前端交接节点已完成开发，**candidate-02已完成DS对GPT补丁的复测及GPT最终报告复核，UI节点收口**。历史接续开发、自测与补丁验收分别保留，见[最终报告复核](stages/m3-ui/codex-final-audit.md)。M3加工范围见[M3 Spec草案](stages/m3/spec.md)，M4～M7未启动。阶段进度以[current-state.md](../collaboration/current-state.md)为准。
+更新日期：2026-11-14。详细实际交付与未实现能力见[整体开发进度](progress.md)。M1、M2已验收，M2固定candidate-03，见[最终复核](stages/m2/codex-final-audit.md)。用户已批准正式开发首页与Portal，[M3-UI迁移](stages/m3-ui/spec.md)作为M3.0前端交接节点已完成开发，**candidate-02已完成DS对GPT补丁的复测及GPT最终报告复核，UI节点收口**。历史接续开发、自测与补丁验收分别保留，见[最终报告复核](stages/m3-ui/codex-final-audit.md)。M3加工范围见[M3 Spec](stages/m3/spec.md)；[M3.1](stages/m3-1/codex-final-audit.md)已通过独立测试及GPT报告复核，[M3.2 PDF/OCR](stages/m3-2/spec.md)已通过独立测试及[GPT报告复核](stages/m3-2/codex-final-audit.md)。M3.3 XLSX、M3.4已通过独立测试及GPT报告复核；M3.5开发自检完成，候选交接为`awaiting_glm`，整个M3仍待独立全量测试与Standards/Spec审查；M3.1～M3.5改动未提交，M4～M7未启动。阶段进度以[current-state.md](../collaboration/current-state.md)为准。
 
 本文件管理开发顺序；[平台设计](../architecture/platform-design.md) 管理产品模块与架构边界，[角色与交接](../collaboration/roles-and-workflow.md) 管理执行和验收。七个开发阶段与七个平台模块不一一对应，每个阶段可涉及多个模块。P0.1 运行底座作为已完成自检的准备工作归档，不另算大阶段。
 
@@ -18,11 +18,11 @@
 | **M6：Curator 数据 Agent** | 验证 Deep Agents harness；调用目录、检索、查询和补采工具；向人工和其它业务 Agent 提供数据或可追踪任务 | 需求→已有数据交付/补采→质量发布→带来源和版本返回的真实闭环；证据不足时报告缺口；项目隔离、取消、超时和预算限制有效；Agent 无法绕过许可与发布规则 |
 | **M7：生产部署与运行验收** | 按用户确定顺序完成Docker打包与容器验证，再部署Kubernetes；补齐网络身份认证/授权、监控、容量/费用、备份恢复及升级回归 | 在目标环境验证代理信任、权限、持久化和恢复、来源失败告警、索引重建与升级；依据实测和用户目标确定上线阈值，留下运行手册与证据 |
 
-M1在2026-11-10验收，M2在2026-11-11完成Deepseek独立复验和GPT最终复核。当前仍按[本机决策](../decisions/0002-local-access-and-deployment.md)使用，后续Docker再K8s；M3-UI迁移已完成本轮复测与最终报告复核，尚无M3正式加工实现。
+M1在2026-11-10验收，M2在2026-11-11完成Deepseek独立复验和GPT最终复核。当前仍按[本机决策](../decisions/0002-local-access-and-deployment.md)使用，后续Docker再K8s；M3-UI迁移已完成本轮复测与最终报告复核，M3.1任务与血缘基础已通过。M3.2的PDF/OCR、结构表格与来源定位已通过独立测试及[GPT报告复核](stages/m3-2/codex-final-audit.md)，语义质量仍为`needs_review`；M3.3 XLSX、M3.4已通过独立测试及GPT报告复核。完整加工发布闭环已完成[M3最终验收](stages/m3/codex-final-audit.md)，本次ZIP替代工具接受范围及证据边界保留。M4开始[范围与原型准备](stages/m4/spec.md)，正式持续采集与调度尚未开发。
 
-M3已知待办 **M3-Q1**：JPEG段间/扫描外容错变体的处理策略与结构/解码错误诊断细分，保留原件及旧规则。来源与裁定见[M1最终复核](stages/m1/codex-retest-05-audit.md)，不是M1未修复的多图逃逸。
+M3待办 **M3-Q1**已在M3.4通过独立测试及GPT复核：继续保守隔离JPEG段间/扫描外容错变体，细分结构/解码诊断，保留原件及旧规则。来源与裁定见[M1最终复核](stages/m1/codex-retest-05-audit.md)，不是M1未修复的多图逃逸。
 
-M3治理待办 **M3-Q2**：提供撤回原因及相关发布记录的读取/展示，使使用者能回看撤回依据。当前原因已保存；M2 未承诺完整事件历史，按 [M2 GPT复核](stages/m2/codex-deepseek-audit.md) 延后增强。
+M3治理待办 **M3-Q2**已在M3.5实现原件发布/撤回历史读取与前端展示，保留首次撤回原因，随M3最终验收收口。该项依据[M2 GPT复核](stages/m2/codex-deepseek-audit.md)延后增强，不改写M2历史承诺。
 
 ## 前端启动与用户决定
 
@@ -48,13 +48,13 @@ M3治理待办 **M3-Q2**：提供撤回原因及相关发布记录的读取/展�
 | 1. 收口M2 | GPT核对DS增量报告、对应候选、原始证据和修改影响；逐项裁定问题 | 独立增量验收及GPT复核通过；有真实缺陷则先修复并按影响复测，原有效覆盖复用 |
 | 2. 明确M3范围 | 复核活跃开源加工方案，明确代表性文档/表格/标注样本、处理结果、血缘及质量标准；细化M3 Spec并安排Q1/Q2 | 样本、依赖、包含/排除范围、接口数据与验收矩阵明确；不按格式清单盲目同时铺开 |
 | 3. 实施M3-UI | 按已批准shadcn + Three.js + GSAP迁移首页、Portal总览和七模块路由；保留来源/许可、导入、版本、预览、哈希、下载、发布及撤回 | 按M3-UI Spec完成响应、动效/回退、路由及示例隔离自检，真实9组浏览器链路和前端unit/type/build通过；未实现业务清楚显示建设态 |
-| 4. M3-UI独立交接 | 实现完成后冻结含未跟踪文件的候选，交GLM或Deepseek独立全量测试、DSH浏览器测试及双轴审查，再由GPT复核 | candidate-02（252文件）已完成DS复测和GPT最终报告复核；本节点收口，下一步M3.1加工/血缘，尚未实现 |
+| 4. M3-UI独立交接 | 实现完成后冻结含未跟踪文件的候选，交GLM或Deepseek独立全量测试、DSH浏览器测试及双轴审查，再由GPT复核 | candidate-02（252文件）已完成DS复测和GPT最终报告复核；本节点、M3.1及M3.2均已通过各自报告复核，当前M3.3已通过独立测试及GPT报告复核，M3.4已通过独立测试及GPT报告复核 |
 | 5. M3加工分小阶段实现 | 按已定Spec依次完成加工、派生产物/血缘、质量与发布链路，再将对应操作和结果接入已确认前端 | 每个小阶段自检后保留未提交代码，停下交GLM实际完成约定测试链路；测试及GPT报告复核通过后才进入下一小阶段，不为未实现模块填充虚假状态 |
 | 6. M3大阶段验收 | 加工能力闭环后另行冻结候选，交GLM或Deepseek独立全量测试、指定DSH浏览器测试及双轴审查，再由GPT复核 | 门禁通过后才进入M4；M3-UI验收不替代本次业务验收；随后依次M4持续获取→M5知识服务→M6 Curator→M7 Docker/K8s运行验收 |
 
 M3已准备[一手来源核查](../research/m3-processing-foundation-2026-11-11.md)和[范围/验收草案](stages/m3/spec.md)。当前顺序为M3.0范围与已批准设计落实（含M3-UI迁移及独立交接）→M3.1加工/血缘→M3.2 PDF/OCR→M3.3 XLSX→M3.4 COCO/YOLO图片标注→M3.5质量发布贯通。[旧加工审阅原型](../../design-demos/m3-platform/index.html)保留历史。底座版本和质量阈值经样本验证后冻结，不把调研候选当成已部署。
 
-前置设计和生产实现分开记录；用户参与边界以[前端简报](../design/frontend-brief.md)最新批准为准。首页和Portal正式迁移已获授权，M3.1正式加工代码尚未启动；M3-UI与M3加工分别保留独立验收证据。提交与推送仍按用户授权执行。
+前置设计和生产实现分开记录；用户参与边界以[前端简报](../design/frontend-brief.md)最新批准为准。首页、Portal与M3.5流程均已获正式开发授权；M3.1～M3.4已通过各自报告复核，M3.5及整个M3已验收；M4按[Spec](stages/m4/spec.md)先完成调研与新流程原型，批准后正式实现。M3-UI与M3加工分别保留独立验收证据。提交与推送仍按用户授权执行。
 
 ## 阶段依赖与贯穿要求
 

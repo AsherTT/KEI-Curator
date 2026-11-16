@@ -4,7 +4,7 @@
 
 平台持续获取、加工、检查和保存数据；Curator 为人工与其他业务 Agent 提供带来源、版本和质量说明的数据服务。
 
-当前阶段：M1、M2已验收。已批准的首页与shadcn Portal已实现；Deepseek在GPT额度中断后接续开发和测试，candidate-02已完成DS对GPT补丁的复测及GPT最终报告复核，M3-UI节点收口，下一步M3.1加工与血缘基础。实际周期取数、加工服务、Curator与部署尚未开始；本地技能不入Git。详情见[当前状态](docs/collaboration/current-state.md)。
+当前阶段：M1、M2、[M3均已验收](docs/development/stages/m3/codex-final-audit.md)。现有首页/Portal、来源许可与资产治理、多模态加工、人工核对及固定派生发布/获取/撤回具备已记录的业务基线。M3本轮ZIP下载由用户接受GLM Chromium替代指定DSH单项，DSH环境异常仍保留。M4原型已批准，[M4.1订阅与检查基础](docs/development/stages/m4-1/spec.md)开发自检完成，按[交接单](docs/development/stages/m4-1/handoff.md)等待GLM；尚无真实来源连接器、持续采集或调度服务。加工及本步改动仍未提交，本地技能不入Git；确切状态见[当前状态](docs/collaboration/current-state.md)。
 
 启动和自检见[后端说明](backend/README.md)与[前端说明](frontend/README.md)。每个小阶段自检后保留未提交代码，等待GLM实测及GPT报告复核通过再继续；大阶段仍须独立全量测试和双轴审查，细则见[角色规则](docs/collaboration/roles-and-workflow.md#大阶段与小阶段)。提交、推送分别按用户授权，提交说明遵循[中文约定式提交](docs/collaboration/commit-convention.md)。
 

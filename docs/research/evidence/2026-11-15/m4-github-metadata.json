@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-11-15T14:48:36Z",
+  "source": "GitHub REST repository metadata via connected GitHub read-only plugin",
+  "repositories": [
+    {
+      "full_name": "dagster-io/dagster",
+      "stargazers_count": 16425,
+      "pushed_at": "2026-11-13T20:25:55Z",
+      "archived": false,
+      "default_branch": "master",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "html_url": "https://github.com/dagster-io/dagster"
+    },
+    {
+      "full_name": "huggingface/huggingface_hub",
+      "stargazers_count": 4054,
+      "pushed_at": "2026-11-13T16:24:22Z",
+      "archived": false,
+      "default_branch": "main",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "html_url": "https://github.com/huggingface/huggingface_hub"
+    },
+    {
+      "full_name": "roboflow/roboflow-python",
+      "stargazers_count": 642,
+      "pushed_at": "2026-11-13T21:30:15Z",
+      "archived": false,
+      "default_branch": "main",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "html_url": "https://github.com/roboflow/roboflow-python"
+    }
+  ]
+}

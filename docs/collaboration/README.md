@@ -12,10 +12,13 @@
 | 七个大阶段的范围、顺序和完成条件 | [开发路线](../development/roadmap.md) |
 | 完整平台有哪些模块、哪些页面已经实现 | [平台功能地图](../development/feature-map.md) |
 | GPT、GLM、Deepseek 的职责和交接规则 | [角色与交接](roles-and-workflow.md) |
+| 新模块、关键流程与工作区重构先过原型 | [原型先行流程](../design/prototype-first-workflow.md) |
 | 中文提交格式、粒度及授权 | [提交规范](commit-convention.md) |
 | 文档分类、命名、索引及归档 | [文档管理约定](documentation-guide.md) |
 | 技能来源、固定版本和 DSH 加载边界 | [技能记录](skill-sources.md) |
+| Codex 子代理默认 High 与项目作用域 | [子代理设置](codex-subagents.md) |
 | 开发交接记录 | [交接模板](templates/handoff.md) |
+| 会话交接归档 | [2026-11-14 前端 demo 与角色接替](handoff/2026-11-14-frontend-demo-and-role-switch.md) |
 | 全量测试与浏览器测试报告 | [测试模板](templates/test-report.md) |
 | Standards / Spec 双轴审查报告 | [审查模板](templates/code-review.md) |
 | 历次阶段 Spec、交接和报告 | [阶段索引](../development/stages/README.md) |

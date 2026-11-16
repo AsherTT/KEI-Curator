@@ -10,11 +10,17 @@
 
 ## 每次接手
 
+2026-11-16。主工作区`E:/Codex存储/KEICurator`保持`codex/m3-processing`；`E:/Codex存储/KEICurator-demo`的`codex/frontend-demo-impeccable`由DSH并行试验，本任务不修改、切换或合并它。[M3已最终验收](docs/development/stages/m3/codex-final-audit.md)，用户接受仅本次ZIP项的GLM Chromium替代验证。M4原型已获“可以的，开发吧”批准，[M4.1已通过GLM独立测试及GPT报告复核](docs/development/stages/m4-1/codex-final-audit.md)并收口；下一小阶段M4.2a官方来源接入尚未开发，真实外部连接器、Dagster与生产订阅UI未接入；实验方案B不作为主分支整改前提。
+
 先读 [协作入口](docs/collaboration/README.md)、[当前交接状态](docs/collaboration/current-state.md) 和当前任务指向的 spec；再按 [角色与交接](docs/collaboration/roles-and-workflow.md) 执行。
+
+新增模块、关键流程或主要工作区重构先读[原型先行流程](docs/design/prototype-first-workflow.md)；沿用已确认方向，原型获明确批准后正式实现，已批准范围的细节与修复直接推进。
+
+当前视觉修订按[M3视觉还原Spec](docs/development/stages/m3-visual-fidelity/spec.md)执行：一比一复刻8898的Home/Portal实际样式，固定银墨灰`graphite`，首页也纳入修改。8899及旧工作区自检仅保留历史；同视口截图与几何对照完成后再按阶段门禁交独立验收。
 
 架构入口为 [当前平台设计](docs/architecture/platform-design.md)。涉及 harness、Roboflow 或 A 方案可靠性时，同时读取 [本轮复核](docs/decisions/0001-harness-and-platform-boundaries.md)。历史调研不覆盖当前设计。
 
-用户已授权开始分阶段开发。阶段顺序与启动条件见 [七阶段开发路线](docs/development/roadmap.md)，当前阶段范围以 current-state.md 指向的 spec 为准。M1、M2已验收；当前shadcn Portal布局已批准定版，可据此开发，模块范围已定；首页与Portal已获正式开发批准，M3-UI candidate-02已完成DS复测与GPT最终报告复核；多模态加工尚未启动。旧设计退出视觉依据。产品事实先读[PRODUCT.md](PRODUCT.md)，批准范围与当前设计入口见[前端简报](docs/design/frontend-brief.md)；实际采集和部署尚未开始。
+用户已授权开始分阶段开发。阶段顺序与启动条件见 [七阶段开发路线](docs/development/roadmap.md)，当前阶段范围以 current-state.md 指向的 spec 为准。M1、M2已验收；既有shadcn Portal布局与首页曾获开发批准，模块范围已定，历史M3-UI candidate-02已完成DS复测与GPT最终报告复核；最新视觉修订以本页M3视觉还原Spec指针为准。M3.1加工与血缘基础已通过独立测试及GPT报告复核。[M3.2 PDF/OCR](docs/development/stages/m3-2/spec.md)已通过独立测试及[GPT报告复核](docs/development/stages/m3-2/codex-final-audit.md)；M3.3 XLSX已通过独立测试及GPT报告复核，M3.4已通过独立测试及GPT报告复核，M3.5流程原型已获用户批准，正式前后端已完成开发自检、GLM全量矩阵已有实测及双轴报告；GPT已逐项复核并修复运行身份及测试分页问题，修复增量已通过GLM独立复测和GPT报告复核，M3按用户单项替代验收决定收口。M4.1已实现持久订阅、检查与恢复基础，尚待GLM；真实来源连接器、调度和生产订阅UI尚未接入。历史设计不覆盖最新8898 Home/Portal实际样式与graphite选择。产品事实先读[PRODUCT.md](PRODUCT.md)，批准范围与当前设计入口见[前端简报](docs/design/frontend-brief.md)；实际采集和部署尚未开始。
 
 ## 阶段验收与 Git
 
@@ -38,9 +44,13 @@
 
 当前架构设计与代码开发由 GPT 负责。M3-UI曾因GPT额度中断，由用户明确启用Deepseek备用开发完成剩余实现与自测，现已交回GPT复核；此历史例外不把开发自测自动改名为独立验收。GLM 限额时 Deepseek 可接手待验收任务，保持相同验收矩阵和证据要求；报告署名实际执行模型，不改写原 GLM 记录。
 
+**2026-11-14 历史切换（用户明确指定；2026-11-15已交回GPT）**：GPT 额度耗尽，用户要求由 Deepseek 暂时接替 GPT 承担**开发者**职责。切换期间 Deepseek 的开发产物一律记为开发自检，**不得兼任本阶段的独立验收**；小阶段测试/复核栏仍由 GLM 或用户另行指定、未参与该阶段开发的验收角色填写。原 GPT 开发的 M3.1～M3.5 与视觉还原仍交该独立角色实测，Deepseek 在其中的复核仍不得冒称独立验收。GPT 额度恢复或用户另行指定后，本切换即结束。
+
 角色按实际运行模型或用户明确指定的职责认领。同模型子代理不能冒充 GLM/Deepseek 完成跨模型验收。只在用户调用或授权调度后接棒，文档不会自动启动其它模型。
 
 ## Agent skills
+
+Codex 子代理默认使用 High 推理强度，不继承主代理强度；本项目配置及当前会话显式调度要求见[子代理设置](docs/collaboration/codex-subagents.md)。不因此改变 GLM/Deepseek 角色或独立验收规则。
 
 技能安装在项目级 `.agents/skills/`，来源、固定提交和使用范围见 [技能安装记录](docs/collaboration/skill-sources.md)。按任务读取对应 `SKILL.md`，不全量加载。
 
