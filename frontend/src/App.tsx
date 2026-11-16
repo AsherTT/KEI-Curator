@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { AppearanceProvider } from '@/features/appearance/Appearance'
 
 const HomePage = lazy(() => import('./features/home/HomePage'))
 const PortalLayout = lazy(() => import('./features/portal/PortalLayout').then(module => ({ default: module.PortalLayout })))
@@ -37,7 +38,7 @@ function MissingPage() {
 }
 
 export function App() {
-  return <BrowserRouter>
+  return <AppearanceProvider><BrowserRouter>
     <RoutePosition />
     <Suspense fallback={<LoadingPage />}>
       <Routes>
@@ -52,5 +53,5 @@ export function App() {
         <Route path="*" element={<MissingPage />} />
       </Routes>
     </Suspense>
-  </BrowserRouter>
+  </BrowserRouter></AppearanceProvider>
 }

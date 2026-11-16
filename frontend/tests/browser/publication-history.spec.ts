@@ -1,0 +1,34 @@
+import { expect, test } from '@playwright/test';
+
+test('原件撤回依据在桌面和窄屏可读，来源撤销后保留历史', async ({ page, request }) => {
+  if (process.env.KEI_E2E_ISOLATED !== '1') throw new Error('仅允许隔离测试库，需设置 KEI_E2E_ISOLATED=1。');
+  const source = await request.post('/api/v1/sources', { data: { name: `撤回历史自检来源-${crypto.randomUUID()}`, license_name: 'CC0-1.0', approved_for_use: true } });
+  expect(source.status()).toBe(201);
+  const sourceId = (await source.json()).id;
+  const assetName = `撤回历史自检资料-${Date.now()}`;
+  const asset = await request.post('/api/v1/assets', { data: { source_id: sourceId, name: assetName, kind: 'text' } });
+  expect(asset.status()).toBe(201);
+  const assetId = (await asset.json()).id;
+  const imported = await request.post(`/api/v1/assets/${assetId}/versions?filename=history.txt`, { headers: { 'Content-Type': 'application/octet-stream', 'Idempotency-Key': 'history' }, data: Buffer.from('保存撤回依据。') });
+  expect(imported.status()).toBe(201);
+  const versionId = (await imported.json()).id;
+  expect((await request.post(`/api/v1/versions/${versionId}/publish`)).status()).toBe(200);
+  const reason = '数字来源需要复核，停止本版本交付并保留核查依据。';
+  expect((await request.post(`/api/v1/versions/${versionId}/withdraw`, { data: { reason } })).status()).toBe(200);
+  await page.goto('/portal/assets');
+  await page.getByRole('searchbox', { name: '搜索资料名称', exact: true }).fill(assetName);
+  await page.getByRole('button', { name: `查看${assetName}`, exact: true }).click();
+  const detail = page.getByRole('complementary', { name: assetName, exact: true });
+  await detail.getByRole('tab', { name: '版本', exact: true }).click();
+  const history = detail.getByRole('region', { name: '原件 v1 的发布与撤回记录' });
+  await expect(history.getByText(`撤回原因：${reason}`, { exact: true })).toBeVisible();
+  await expect(history.getByRole('cell', { name: '发布', exact: false })).toHaveCount(1);
+  await expect(detail.getByRole('button', { name: '获取 v1', exact: true })).toBeDisabled();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(history.getByText(`撤回原因：${reason}`, { exact: true })).toBeVisible();
+  expect(await page.locator('body').evaluate(body => body.scrollWidth <= window.innerWidth)).toBe(true);
+  expect((await request.patch(`/api/v1/sources/${sourceId}/approval`, { data: { approved_for_use: false } })).status()).toBe(200);
+  await detail.getByRole('button', { name: '刷新资料状态', exact: true }).click();
+  await expect(history.getByText(`撤回原因：${reason}`, { exact: true })).toBeVisible();
+  await expect(history.getByText('CC0-1.0', { exact: true })).toHaveCount(2);
+});

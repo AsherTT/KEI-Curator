@@ -1,11 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: 'Geist Variable', 'Microsoft YaHei', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -84,6 +83,19 @@
 }
 
 /* Radix overlays render outside the page root, so respect motion preferences here. */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-reduce-transparency="true"] [data-slot="dialog-overlay"],
+html[data-reduce-transparency="true"] [data-slot="sheet-overlay"] {
+  backdrop-filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-slot="dialog-overlay"], [data-slot="dialog-content"],
   [data-slot="sheet-overlay"], [data-slot="sheet-content"] {

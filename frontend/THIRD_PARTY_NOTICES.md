@@ -2,6 +2,8 @@
 
 核对日期：2026-11-12。本文件记录M3-UI直接复用的组件、路由、动效与字体来源；各依赖及传递依赖随包携带的原始许可仍需保留，不能用本文件替换或删除它们。准确依赖版本以`package-lock.json`为准。
 
+2026-11-14视觉修订：当前首页与Portal按本仓库Apple玻璃v3原型的DOM、CSS与SVG还原，固定银墨灰；旧Three/GSAP模块及Three、GSAP、Geist依赖已移除。以下旧场景、字体及KeiDashboard主题描述属于M3-UI历史版本，许可原文继续保留供历史源码核对；当前图表为本项目SVG组件，未引入ECharts运行依赖。最新实现与范围见[前端说明](README.md)和[视觉还原Spec](../docs/development/stages/m3-visual-fidelity/spec.md)。
+
 ## 组件、布局与主题
 
 - [shadcn/ui](https://github.com/shadcn-ui/ui)：MIT，Copyright (c) 2023 shadcn。官方CLI 4.23.0将`new-york-v4` / Radix组件安装到`src/components/ui/`，记录见[COMPONENTS_PROVENANCE.json](COMPONENTS_PROVENANCE.json)。源码许可核对于固定上游[dd41d19e的LICENSE.md](https://github.com/shadcn-ui/ui/blob/dd41d19e2f80ff6891951f7ced74c2c9a650b065/LICENSE.md)。

@@ -5,7 +5,9 @@ import Papa from 'papaparse';
 import { api, errorMessage } from '../../api/client';
 import type { CatalogItem, SourceRead, VersionRead } from '../../api/client';
 import { DialogShell } from './DialogShell';
+import { AssetInspector } from './AssetInspector';
 import { ImportDialog } from './ImportDialog';
+import { PublicationHistory } from './PublicationHistory';
 import { formatBytes, formatDate, statusNames } from './format';
 import { readTextPreview, TEXT_PREVIEW_BYTES } from './text-preview';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -19,7 +21,7 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 
-type Props = { item: CatalogItem; onClose: () => void; initialSection?: Section };
+type Props = { item: CatalogItem; onClose: () => void; initialSection?: Section; presentation?: 'dialog' | 'inspector' };
 type Section = 'preview' | 'versions' | 'quality';
 
 function VersionState({ version }: { version: VersionRead }) {
@@ -96,6 +98,7 @@ function VersionActions({ version, source }: { version: VersionRead; source: Sou
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: ['catalog'] }),
       queryClient.invalidateQueries({ queryKey: ['versions', version.asset_id] }),
+      queryClient.invalidateQueries({ queryKey: ['publication-history', version.id] }),
     ]);
   };
   const publish = useMutation({
@@ -145,7 +148,7 @@ function VersionActions({ version, source }: { version: VersionRead; source: Sou
   );
 }
 
-export function AssetDetail({ item, onClose, initialSection = 'preview' }: Props) {
+export function AssetDetail({ item, onClose, initialSection = 'preview', presentation = 'dialog' }: Props) {
   const versionSelectId = useId();
   const queryClient = useQueryClient();
   const versions = useQuery({ queryKey: ['versions', item.asset.id], queryFn: () => api.versions(item.asset.id) });
@@ -164,10 +167,12 @@ export function AssetDetail({ item, onClose, initialSection = 'preview' }: Props
     versions.refetch(),
     sources.refetch(),
     queryClient.invalidateQueries({ queryKey: ['catalog'] }),
+    queryClient.invalidateQueries({ queryKey: ['publication-history'] }),
   ]);
 
+  const Container = presentation === 'inspector' ? AssetInspector : DialogShell;
   return (
-    <DialogShell title={item.asset.name} subtitle={<><span>{source.name}</span><span>{item.asset.kind === 'table' ? '表格' : item.asset.kind === 'image' ? '图片' : '文本'}</span></>} onClose={onClose} busy={busy}>
+    <Container title={item.asset.name} subtitle={<><span>{source.name}</span><span>{item.asset.kind === 'table' ? '表格' : item.asset.kind === 'image' ? '图片' : '文本'}</span></>} onClose={onClose} busy={busy}>
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <p>最新版本：{list[0] ? `v${list[0].number}（${statusNames[list[0].status]}）` : versions.isPending ? '正在读取…' : '尚未导入'}</p>
         <p>当前可获取：{deliverable ? `v${deliverable.number}` : versions.isPending ? '正在读取…' : '暂无'}</p>
@@ -183,7 +188,7 @@ export function AssetDetail({ item, onClose, initialSection = 'preview' }: Props
         <Tabs value={section} onValueChange={value => setSection(value as Section)}>
           <TabsList aria-label="资料详情内容"><TabsTrigger value="preview">内容</TabsTrigger><TabsTrigger value="versions">版本</TabsTrigger><TabsTrigger value="quality">质量</TabsTrigger></TabsList>
           <TabsContent value="preview" className="pt-3"><section aria-label="文件预览">{sourceAllowed ? <VersionPreview key={`${selected.id}:${selected.download_allowed}`} version={selected} /> : <Empty className="border"><EmptyHeader><EmptyTitle role="heading" aria-level={3}>来源暂未获准使用</EmptyTitle><EmptyDescription>请先在「来源与许可」中核对许可并批准使用，再预览资料。</EmptyDescription></EmptyHeader></Empty>}</section></TabsContent>
-          <TabsContent value="versions" className="pt-3"><section className="flex flex-col gap-3" aria-label="版本记录">{list.map(version => <Button variant="outline" className="h-auto justify-between gap-4 py-4 text-left whitespace-normal" key={version.id} type="button" aria-pressed={version.id === selected.id} onClick={() => { setSelectedId(version.id); setSection('preview'); }} disabled={busy}><span className="flex min-w-0 flex-col gap-1"><span className="break-all">v{version.number} {version.original_filename}</span><span className="text-xs text-muted-foreground">{formatDate(version.acquired_at)} 导入，{formatBytes(version.byte_size)}</span><span className="text-xs text-muted-foreground">{version.download_allowed ? '当前允许获取' : '当前不允许获取'}{version.upstream_version ? `，来源版本 ${version.upstream_version}` : ''}</span></span><VersionState version={version} /></Button>)}</section></TabsContent>
+          <TabsContent value="versions" className="pt-3"><section className="flex flex-col gap-3" aria-label="版本记录">{list.map(version => <Button variant="outline" className="h-auto justify-between gap-4 py-4 text-left whitespace-normal" key={version.id} type="button" aria-pressed={version.id === selected.id} onClick={() => { setSelectedId(version.id); setSection('preview'); }} disabled={busy}><span className="flex min-w-0 flex-col gap-1"><span className="break-all">v{version.number} {version.original_filename}</span><span className="text-xs text-muted-foreground">{formatDate(version.acquired_at)} 导入，{formatBytes(version.byte_size)}</span><span className="text-xs text-muted-foreground">{version.download_allowed ? '当前允许获取' : '当前不允许获取'}{version.upstream_version ? `，来源版本 ${version.upstream_version}` : ''}</span></span><VersionState version={version} /></Button>)}</section><PublicationHistory key={selected.id} versionId={selected.id} number={selected.number} /></TabsContent>
           <TabsContent value="quality" className="pt-3"><section className="flex flex-col gap-4" aria-label="基础质量报告"><h3 className="text-base font-semibold">{selected.quality.passed ? '通过基础完整性检查' : '基础完整性检查未通过'}</h3><p className="text-sm text-muted-foreground">{selected.quality.scope}</p><p className="text-sm text-muted-foreground">检查规则：{selected.quality.rule_version}</p>{selected.quality.checks.map((check, index) => <Alert key={`${check.code}-${index}`} variant={check.passed ? 'default' : 'destructive'}><AlertTitle><Badge variant="outline" aria-label={check.passed ? '通过' : '未通过'}>{check.passed ? '通过' : '未通过'}</Badge> {check.code}</AlertTitle><AlertDescription>{check.detail}</AlertDescription></Alert>)}</section></TabsContent>
         </Tabs>
         <Separator />
@@ -194,6 +199,6 @@ export function AssetDetail({ item, onClose, initialSection = 'preview' }: Props
       <details><summary className="cursor-pointer text-sm">来源与许可</summary><dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 [&_dt]:mb-1 [&_dt]:text-muted-foreground [&_dd]:break-all"><div><dt>来源</dt><dd>{source.name}</dd></div><div><dt>许可</dt><dd>{source.license_name || '尚未记录'}</dd></div><div><dt>使用状态</dt><dd>{source.approved_for_use ? '已批准使用' : '尚未批准使用'}</dd></div><div><dt>用途与限制</dt><dd>{source.usage_notes || '尚未记录'}</dd></div>{source.origin_url ? <div><dt>来源网址</dt><dd><a className="underline underline-offset-4" href={source.origin_url} target="_blank" rel="noreferrer">{source.origin_url}</a></dd></div> : null}</dl></details>
       {sources.isError ? <Alert variant="destructive"><AlertDescription><p>来源状态暂未刷新，显示最近记录；具体操作仍由服务器核对。</p><Button variant="outline" type="button" onClick={() => void refresh()} disabled={busy || refreshing}>重试刷新来源</Button></AlertDescription></Alert> : null}
       {importOpen ? <ImportDialog asset={item.asset} onClose={() => setImportOpen(false)} onImported={() => { setImportOpen(false); setSelectedId(null); setSection('quality'); }} /> : null}
-    </DialogShell>
+    </Container>
   );
 }

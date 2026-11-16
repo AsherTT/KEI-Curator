@@ -1,12 +1,20 @@
 # KEI-Curator 前端
 
-React + TypeScript + Vite。本轮[M3-UI](../docs/development/stages/m3-ui/spec.md)将用户批准的首页与Portal迁入正式前端：浅色shadcn/ui、Three.js资料场景、GSAP滚动交互，继续保留真实来源/许可、导入、版本、质量、预览、下载、发布与撤回。candidate-02已完成DS对GPT补丁的复测与GPT最终报告复核，见[当前状态](../docs/collaboration/current-state.md)；这不表示M3加工能力完成。
+React + TypeScript + Vite。当前按[M3视觉还原](../docs/development/stages/m3-visual-fidelity/spec.md)将8898的首页与Portal实际样式迁入正式前端，固定银墨灰；保留真实来源/许可、导入、版本、质量、预览、下载、发布与撤回。旧M3-UI candidate-02的DS复测与GPT报告复核只覆盖历史版本，最新阶段状态以[当前状态](../docs/collaboration/current-state.md)为准。
 
-shadcn组件由官方CLI 4.23.0按`new-york-v4` / Radix安装，来源和安装后摘要见[COMPONENTS_PROVENANCE.json](COMPONENTS_PROVENANCE.json)。Portal按已批准的`dashboard-01`结构适配真实业务，保留原样base CSS主题与布局依据；这不是把原样演示整页当成产品。统计使用可核实口径，不使用官方2024年示例曲线冒充业务数据。首页从`design-demos/home-motion-proposal`第二轮迁移，Three.js 0.186.1、GSAP 3.15.0和Geist字体由本地包加载，页面不依赖CDN。许可与版权见[第三方声明](THIRD_PARTY_NOTICES.md)。
+shadcn组件由官方CLI 4.23.0按`new-york-v4` / Radix安装，来源和安装后摘要见[COMPONENTS_PROVENANCE.json](COMPONENTS_PROVENANCE.json)。保留其交互行为，外观按[Apple玻璃v3](../design-demos/apple-glass-refinement-20261114/README.md)的真实CSS与DOM还原。首页采用CSS资料切片和SVG内容示例，以原生滚动联动三个章节；旧Three/GSAP模块和不再使用的依赖已移除。系统字体与玻璃材质在首页、Portal一致，减少动效/透明度偏好共享。总览事实来自真实API，趋势仅统计当前读取的最多六份资料，明确范围，不冒充全量加工或历史发布统计。页面不依赖CDN。许可与版权见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 目录分工：`features/home`负责首页与固定示例，`features/portal`负责工作台布局和页面，`features/catalog`保留来源/导入/版本业务，`components/ui`放CLI组件，`api/client.ts`负责请求与文件校验，`api/generated/schema.ts`从OpenAPI生成。首页示例明确标注为固定演示，不调用模型或业务API、不持久化；真实业务从Portal进入。
 
-React Router 8.5.1组织浏览器路由：`/`为首页，`/portal`为总览，`/portal/assets`、`sources`、`acquisition`、`quality`、`knowledge`、`curator`、`operations`为七模块。资产、来源与基础质量接现有真实接口；尚未实现的订阅、持续获取、加工、知识、Curator和运行能力显示建设态。`/portal/quality`按`quarantined`/`ready`/`published`展示真实最新版本状态计数与被隔离列表，并明确列出尚未接入的PDF/OCR、XLSX与标注集检查；完整质量报告仍可从资产详情查看。本轮不引入SSG或Next，也不增加账号/token系统。
+React Router 8.5.1组织浏览器路由：`/`为首页，`/portal`为总览，`/portal/assets`、`sources`、`acquisition`、`quality`、`knowledge`、`curator`、`operations`为七模块。资产、来源与质量接真实接口；尚未实现的订阅、持续获取、知识、Curator和运行保障显示建设态。`/portal/quality`保留原件最新状态计数与隔离列表，并接入M3.5加工记录、问题定位、血缘、人工核对及派生发布。M3.5开发自检已完成，候选交接为`awaiting_glm`，代码未提交；整个M3仍待独立全量测试与Standards/Spec审查，M4未启动，具体证据见[自检](../docs/development/stages/m3-5/self-check.md)与[交接](../docs/development/stages/m3-5/handoff.md)。本轮不引入SSG或Next，也不增加账号/token系统。
+
+## 加工、核对与派生获取
+
+用户已批准[M3.5流程原型](../design-demos/m3-review-flow/README.md)。在加工与质量页搜索资产，选择固定输入版本，新建PDF/XLSX/COCO/YOLO任务；请求仅加入队列，实际解析仍由现有后端CLI执行。界面明确显示排队/执行/失败与固定配置重试，不冒充后台调度已经存在。
+
+任务详情分别展示自动问题与位置、输入/配置、尝试、产物/血缘及核对/发布。内部证据完整核验大小和SHA后只显示前64KiB纯文本，JSON/Markdown不会执行HTML。人工填写具体范围与依据并确认全部必需项；一次最新决定完整通过才可核对发布清单，硬失败不能覆盖。填写核对者是本机记录，不是身份认证；抽检范围不代表全量正确。
+
+派生历史独立保留旧可用版本，获取的是固定结构结果、检查/定位及manifest组成的ZIP，不含输入原件或原始图片；下载验证响应、长度和SHA。撤回需填写原因且永久生效。原件发布/隔离/下载仍在资产详情，版本页可读取原件发布和撤回依据。实时许可、输入/产物完整性与发布状态最终以服务器为准。
 
 ## 本机开发
 
@@ -30,7 +38,7 @@ TypeScript固定5.9.3，因为当前`openapi-typescript`的peer约束为5.x；�
 
 ## 浏览器回归
 
-使用本机现有Edge，不安装浏览器。测试专用API明确拒绝连接业务库；`-ResetTestDatabase`会清空独立`kei_curator_test`，不能与后端pytest或其它测试并行使用。同一轮测试从空测试库开始：
+默认使用本机现有Edge；M3.5另在E盘准备隔离浏览器核查本机附件获取环境，实际使用版本、结果及限制见[M3.5自检](../docs/development/stages/m3-5/self-check.md)。测试专用API明确拒绝连接业务库；`-ResetTestDatabase`会清空独立`kei_curator_test`，不能与后端pytest或其它测试并行使用。同一轮测试从空测试库开始：
 
 ```powershell
 ./scripts/browser-api.ps1 -ResetTestDatabase
@@ -43,7 +51,7 @@ $env:KEI_E2E_ISOLATED='1'
 
 若5173已有开发服务，先确认其后端目标正确；不自动结束其它进程。保留原有9组浏览器业务链路，覆盖CSV/文本/PNG/JPEG实际附件保存、字节/SHA核对、来源/资产/上传响应丢失恢复、CSV多行预览、许可和版本门禁、分页、窄屏/键盘/503恢复、跨源表单与读取拒绝，以及外部状态刷新、来源重试和UTF-8边界。M3-UI另增6组首页与Portal测试，覆盖七模块导航、前进/后退/刷新、三维模型三阶段、1440/768/390、暂停/减少动态/WebGL回退及示例隔离。**新增的质量页测试会写入测试库，因此排在`lifecycle.spec.ts`末位**，重置测试库的顺序不能打乱。Deepseek接续执行的candidate-01为**16组浏览器回归与15个单元测试**。GPT复核后新增故障回退用例并修复质量筛选，当前结果见[GPT复核](../docs/development/stages/m3-ui/codex-review.md)，历史结果见[开发者自检](../docs/development/stages/m3-ui/self-check.md)；candidate-02的DS复测日志为18组浏览器一次通过、15个前端单元通过，最终结果见[最终报告复核](../docs/development/stages/m3-ui/codex-final-audit.md)。
 
-本轮证据统一位于仓库根目录`.tmp/m3-ui-browser/`：`evidence/`存截图和下载，`results/`存Playwright结果/trace，`objects/`存隔离测试原件；日志也保存在E盘，不入Git。实际结果、固定候选和未覆盖项按[M3-UI Spec](../docs/development/stages/m3-ui/spec.md)记录。开发者执行属于GPT自检；完整候选冻结后，由GLM或Deepseek独立测试/审查并经GPT复核，不能复用M2旧通过结论替代本轮验收。后端未改时按影响验证，不盲目扩大测试。
+M3-UI历史证据位于仓库根目录`.tmp/m3-ui-browser/`：`evidence/`存截图和下载，`results/`存Playwright结果/trace，`objects/`存隔离测试原件；日志也保存在E盘，不入Git。该轮实际结果、固定候选和未覆盖项按[M3-UI Spec](../docs/development/stages/m3-ui/spec.md)记录。M3.5新增加工/核对/派生交付与原件历史链路，证据位于`.tmp/m35-browser-results/`并按[M3.5自检](../docs/development/stages/m3-5/self-check.md)归档；开发者执行属于GPT自检，不能替代指定DSH浏览器测试及整个M3独立验收。
 
 预览只读取实时允许获取的已发布版本；文本最多64KiB，CSV最多前50行/24列/每格2000字符，图片原件不超过后端10MiB上限。内容作为数据渲染，不执行HTML或表格公式。每次获取先核对HTTP、长度和SHA-256；许可撤销与撤回由服务端再次判断。
 

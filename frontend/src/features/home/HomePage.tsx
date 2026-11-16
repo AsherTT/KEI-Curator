@@ -1,162 +1,109 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
-import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { DataScene } from './DataScene';
-import { FlowSteps } from './FlowSteps';
-import { ModuleExplorer } from './ModuleExplorer';
-import type { SceneHandle } from './scene';
-import { useHomeMotion } from './useHomeMotion';
-import { useMediaQuery } from './useMediaQuery';
-import portalPreview from './assets/portal-preview.png';
-import './home.css';
-
-const PHASES = [
-  { title: '收集资料', description: '文档、表格和图片在同一个地方管理。' },
-  { title: '核对内容', description: '查看来源、版本和检查结果，再决定怎么使用。' },
-  { title: '发布版本', description: '保留固定版本，按许可交给人或 Agent 使用。' },
-];
-const READING = '先把资料放进来。\n看清它来自哪里，\n哪一版可以使用。\n需要时，把选定的版本交出去。';
+import { useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent, MouseEvent } from 'react'
+import { useNavigate } from 'react-router'
+import { Sparkles } from 'lucide-react'
+import { useAppearance } from '@/features/appearance/Appearance'
+import { HomeMarkup } from './HomeMarkup'
+import type { MaterialKind } from './HomeExamples'
+import { useMediaQuery } from './useMediaQuery'
+import './home.css'
 
 export default function HomePage() {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<SceneHandle | null>(null);
-  const phaseRef = useRef(0);
-  const [phase, setPhase] = useState(0);
-  const [step, setStep] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [previewOpen, setPreviewOpen] = useState(false);
-  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const desktop = useMediaQuery('(min-width: 761px)');
-  const motionDisabled = paused || reduce;
-
-  const updatePhase = useCallback((value: number) => {
-    phaseRef.current = value;
-    sceneRef.current?.setPhase(value);
-    setPhase(Math.round(value));
-  }, []);
-  const updateFlow = useCallback((value: number) => setStep(value), []);
-  useHomeMotion({ rootRef, disabled: motionDisabled, onPhase: updatePhase, onFlow: updateFlow });
+  const navigate = useNavigate()
+  const root = useRef<HTMLDivElement>(null)
+  const [kind, setKind] = useState<MaterialKind>('pdf')
+  const [step, setStep] = useState(0)
+  const [location, setLocation] = useState(1)
+  const [version, setVersion] = useState<'current' | 'previous'>('current')
+  const [preferences, setPreferences] = useState(false)
+  const { reduceMotion, reduceTransparency, setReduceMotion, setReduceTransparency } = useAppearance()
+  const narrow = useMediaQuery('(max-width: 760px)')
+  const natural = reduceMotion || narrow
 
   useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'KEI-Curator · 数据管理工作台';
-    return () => { document.title = previousTitle; };
-  }, []);
+    const title = document.title
+    document.title = 'KEI-Curator · 个人资料工作台'
+    return () => { document.title = title }
+  }, [])
 
   useEffect(() => {
-    // The initial document has no anchors until this lazy page has mounted.
-    const target = ['#top', '#home-main', '#reading', '#data-path', '#modules', '#workspace'].includes(window.location.hash)
-      ? document.getElementById(window.location.hash.slice(1)) : null;
-    if (!target) return;
-    const frame = requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+    let frame = 0
+    function update() {
+      frame = 0
+      const sequence = root.current?.querySelector<HTMLElement>('#ph-sequence')
+      const stage = root.current?.querySelector<HTMLElement>('#ph-sticky-stage')
+      if (!sequence || !stage || natural) return
+      const top = sequence.getBoundingClientRect().top - 92
+      const travel = Math.max(1, sequence.offsetHeight - stage.offsetHeight)
+      const progress = Math.max(0, Math.min(1, -top / travel))
+      stage.style.setProperty('--story-progress', String(progress))
+      setStep(Math.min(2, Math.floor(progress * 3)))
+    }
+    function homeScroll() { if (!frame) frame = requestAnimationFrame(update) }
+    window.addEventListener('scroll', homeScroll, { passive: true })
+    window.addEventListener('resize', homeScroll, { passive: true })
+    homeScroll()
+    return () => {
+      window.removeEventListener('scroll', homeScroll)
+      window.removeEventListener('resize', homeScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [natural])
 
-  function selectPhase(value: string) {
-    if (!value) return;
-    const index = Number(value);
-    updatePhase(index);
-    if (!desktop || motionDisabled) return;
-    const story = rootRef.current?.querySelector<HTMLElement>('.home-story');
-    const stage = rootRef.current?.querySelector<HTMLElement>('.home-stage');
-    if (story && stage) window.scrollTo({
-      top: story.getBoundingClientRect().top + window.scrollY + (story.offsetHeight - stage.offsetHeight) * index / 2,
-      behavior: 'smooth',
-    });
+  useEffect(() => {
+    const anchor = window.location.hash.slice(1)
+    if (!anchor || anchor === 'home') return
+    const frame = requestAnimationFrame(() => root.current?.querySelector(`#${CSS.escape(anchor)}`)?.scrollIntoView({ behavior: 'instant' }))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  function jump(id: string) {
+    const element = root.current?.querySelector<HTMLElement>(`#${id}`)
+    if (element) window.scrollTo({ top: Math.max(0, window.scrollY + element.getBoundingClientRect().top - 92), behavior: natural ? 'instant' : 'smooth' })
   }
 
-  function selectStep(value: number) {
-    setStep(value);
-    if (!desktop || motionDisabled) return;
-    const track = rootRef.current?.querySelector<HTMLElement>('.home-flow-track');
-    const pin = rootRef.current?.querySelector<HTMLElement>('.home-flow-pin');
-    if (track && pin) window.scrollTo({
-      top: track.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.08 + Math.max(1, track.offsetHeight - pin.offsetHeight) * value / 3,
-      behavior: 'smooth',
-    });
+  function click(event: MouseEvent<HTMLDivElement>) {
+    if (!(event.target instanceof Element)) return
+    const button = event.target.closest<HTMLButtonElement>('button')
+    if (!button || button.disabled) return
+    const data = button.dataset
+    if (data.route) { navigate(data.route === 'home' ? '/' : data.route === 'portal' ? '/portal' : `/portal/${data.route}`); return }
+    if (data.homeKind) {
+      setKind(data.homeKind as MaterialKind)
+      if (button.closest('.ph-hero-space')) jump('ph-materials')
+    }
+    if (data.homeJump) jump(data.homeJump)
+    if (data.homeLocate) setLocation(Number(data.homeLocate))
+    if (data.homeVersion) setVersion(data.homeVersion as 'current' | 'previous')
+    if (data.homeStepButton !== undefined) {
+      const value = Number(data.homeStepButton)
+      if (natural) {
+        setStep(value)
+        const scene = root.current?.querySelector<HTMLElement>(`[data-home-scene="${value}"]`)
+        if (scene) window.scrollTo({ top: Math.max(0, window.scrollY + scene.getBoundingClientRect().top - 92), behavior: 'instant' })
+      } else {
+        const sequence = root.current?.querySelector<HTMLElement>('#ph-sequence')
+        const stage = root.current?.querySelector<HTMLElement>('#ph-sticky-stage')
+        if (sequence && stage) window.scrollTo({ top: window.scrollY + sequence.getBoundingClientRect().top - 92 + Math.max(1, sequence.offsetHeight - stage.offsetHeight) * (value / 3 + .03), behavior: 'smooth' })
+      }
+    }
   }
 
-  return <div ref={rootRef} className="kei-home" data-motion={motionDisabled ? 'paused' : 'active'}>
-    <a className="home-skip" href="#home-main">跳到首页内容</a>
-    <header className="home-header">
-      <a className="home-brand" href="#top" aria-label="KEI-Curator 首页"><span className="home-brand-mark" aria-hidden="true" />KEI-Curator</a>
-      <nav aria-label="首页导航"><a href="#reading">了解平台</a><a href="#modules">体验模块</a><a href="#workspace">查看工作台</a></nav>
-      <Button asChild size="sm"><Link to="/portal">进入 Portal <ArrowUpRight data-icon="inline-end" /></Link></Button>
-    </header>
-    <main id="home-main">
-      <div id="top" />
-      <section className="home-story" aria-labelledby="hero-title">
-        <div className="home-stage">
-          <div className="home-hero">
-            <div className="home-hero-copy">
-              <p className="home-product-label">数据管理工作台</p>
-              <h1 id="hero-title">管理你<br />收集的数据。</h1>
-              <p className="home-intro">文档、表格和图片，放在一起管理。<br />查来源、核对版本、查看检查结果，<br />需要时再取用。</p>
-              <div className="home-actions"><Button asChild size="lg"><Link to="/portal">进入 Portal <ArrowUpRight data-icon="inline-end" /></Link></Button><Button asChild variant="outline" size="lg"><a href="#modules">查看平台模块</a></Button></div>
-              <p className="home-small-note">示例用于说明界面，不代表自动加工已上线。</p>
-            </div>
-            <div className="home-visual-wrap">
-              <div className="home-visual-glow" aria-hidden="true" />
-              <DataScene apiRef={sceneRef} phaseRef={phaseRef} paused={motionDisabled} />
-              <div className="home-phase-caption" aria-live="polite"><span className="home-caption-rule" aria-hidden="true" /><div><strong>{PHASES[phase].title}</strong><p>{PHASES[phase].description}</p></div></div>
-            </div>
-          </div>
-          <div className="home-stage-footer">
-            <p className="home-scroll-hint"><ArrowDown aria-hidden="true" />向下滚动，看资料逐层展开</p>
-            <ToggleGroup type="single" value={String(phase)} onValueChange={selectPhase} spacing={2}
-              aria-label="查看动效阶段" className="home-phase-switch">
-              {PHASES.map((item, index) => <ToggleGroupItem key={item.title} value={String(index)} data-phase={index}><span className="home-phase-number">0{index + 1}</span>{item.title}</ToggleGroupItem>)}
-            </ToggleGroup>
-            <Button variant="outline" size="sm" className="home-pause" aria-pressed={motionDisabled} disabled={reduce} data-testid="home-pause"
-              onClick={() => setPaused(!paused)}>
-              {motionDisabled ? <Play data-icon="inline-start" /> : <Pause data-icon="inline-start" />}
-              {reduce ? '已减少动态' : paused ? '继续动态' : '暂停动态'}
-            </Button>
-          </div>
-        </div>
-      </section>
+  function keys(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'Escape') { setPreferences(false); return }
+    if (!(event.target instanceof Element) || !event.target.closest('.ph-material-tabs [role=tab]')) return
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return
+    const tabs = [...(root.current?.querySelectorAll<HTMLButtonElement>('.ph-material-tabs [role=tab]') ?? [])]
+    const current = tabs.indexOf(event.target as HTMLButtonElement)
+    const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1) + tabs.length) % tabs.length
+    event.preventDefault(); tabs[index]?.focus(); setKind(tabs[index]?.dataset.homeKind as MaterialKind)
+  }
 
-      <section id="reading" className="home-reading" aria-labelledby="reading-title">
-        <div className="home-reading-pin">
-          <p className="home-section-label" id="reading-title">从资料到可用版本</p>
-          <p className="home-reading-copy"><span className="sr-only">{READING.replaceAll('\n', '')}</span><span aria-hidden="true">
-            {[...READING].map((char, index) => char === '\n' ? <br key={index} /> : <span key={index} className="home-reveal-char">{char}</span>)}
-          </span></p>
-          <div className="home-reading-bottom"><p>向下滚动，文字随阅读进度逐句加深；向上滚动可以回看。</p><span className="home-reading-progress" aria-hidden="true"><i /></span></div>
-        </div>
-      </section>
-
-      <FlowSteps step={step} onSelect={selectStep} />
-
-      <section id="modules" className="home-feature-section" aria-labelledby="modules-title">
-        <div className="home-section-heading"><div><p className="home-section-label">在首页试一试</p><h2 id="modules-title">七个模块，各自做什么。</h2></div><p>选择模块，再操作里面的示例。<br />已有基础与后续能力分别标明。</p></div>
-        <ModuleExplorer />
-      </section>
-
-      <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
-        <section id="workspace" className="home-workspace" aria-labelledby="workspace-title">
-          <div className="home-section-heading"><div><p className="home-section-label">进入日常使用的界面</p><h2 id="workspace-title">回到工作台，接着处理资料。</h2></div><DialogTrigger asChild><Button variant="outline">放大查看工作台 <ArrowUpRight data-icon="inline-end" /></Button></DialogTrigger></div>
-          <div className="home-portal-perspective"><DialogTrigger asChild><button type="button" className="home-portal-stage" aria-label="放大已定版工作台预览" data-testid="home-portal-preview">
-            <img src={portalPreview} width={1440} height={1000} alt="已定版 Portal 工作台，图表和资料均为合成样例" loading="lazy" />
-            <span>点击放大，查看工作台示例 <ArrowUpRight aria-hidden="true" /></span>
-          </button></DialogTrigger></div>
-          <p className="home-section-footnote">上图沿用已定版 Portal。本页的全部操作仅作用于示例，不会修改你的数据。</p>
-        </section>
-        <DialogContent className="home-workspace-dialog max-h-[94svh] gap-4 overflow-y-auto sm:max-w-[min(1280px,94vw)]" showCloseButton={false}>
-          <DialogHeader><DialogTitle>工作台预览</DialogTitle><DialogDescription>合成样例截图，未连接业务服务。进入 Portal 后，可使用真实的资产与来源管理。</DialogDescription></DialogHeader>
-          <img src={portalPreview} width={1440} height={1000} alt="已定版 Portal 的合成样例全图" className="h-auto w-full" />
-          <DialogFooter><DialogClose asChild><Button variant="outline">关闭预览</Button></DialogClose><Button asChild><Link to="/portal">进入 Portal <ArrowUpRight data-icon="inline-end" /></Link></Button></DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <section className="home-closing" aria-labelledby="closing-title">
-        <p className="home-section-label">从这里进入</p><h2 id="closing-title">打开工作台，<br />看看已有的资料。</h2><p>管理来源，核对版本，再取用需要的数据。</p>
-        <div className="home-closing-actions"><Button asChild size="lg"><Link to="/portal">进入 Portal <ArrowUpRight data-icon="inline-end" /></Link></Button><Button asChild variant="link"><a href="#modules">查看平台模块</a></Button></div>
-      </section>
-    </main>
-    <footer className="home-footer">KEI-Curator · 数据管理工作台</footer>
-  </div>;
+  return <div ref={root} className={`exact-home${reduceMotion ? ' no-motion' : ''}${reduceTransparency ? ' no-transparency' : ''}`} data-palette="graphite" data-view="home" data-motion={reduceMotion ? 'off' : 'on'} onClick={click} onKeyDown={keys}>
+    <div className="glass-environment" aria-hidden="true" />
+    <a className="skip-link" href="#view-home">跳到主要内容</a>
+    <header className="topbar"><div className="top-left"><button className="brand" data-route="home" aria-label="KEI-Curator 首页"><span className="brand-mark"><svg width="30" height="34" viewBox="0 0 30 34" fill="none"><path d="M15 2 28 9.5v15L15 32 2 24.5v-15L15 2Z" stroke="currentColor" strokeWidth="1.7" /><path d="m2 9.5 13 7.7 13-7.7M15 17v15M8.5 6l13 7.5v15" stroke="currentColor" strokeWidth="1.4" /></svg></span>KEI-Curator</button><span className="proto-label">功能演示 · 示例数据</span></div><div className="top-actions"><div className="palette-picker" aria-label="固定配色"><button data-palette="graphite" aria-pressed="true" aria-label="银墨灰，固定配色" disabled><i className="swatch graphite" /><span className="palette-name">银墨灰</span></button></div><div className="preferences"><button id="motion-toggle" aria-pressed={reduceMotion} onClick={() => setReduceMotion(!reduceMotion)}>减少动效</button><button id="transparency-toggle" aria-pressed={reduceTransparency} onClick={() => setReduceTransparency(!reduceTransparency)}>减少透明度</button></div><button className="icon-button" id="appearance-toggle" aria-label="显示偏好" aria-expanded={preferences} onClick={() => setPreferences(value => !value)}><Sparkles size={18} /></button><button className="button" data-route="portal">进入工作台</button></div></header>
+    {preferences && <div className="home-preference-panel" role="group" aria-label="显示偏好"><button aria-pressed={reduceMotion} onClick={() => setReduceMotion(!reduceMotion)}>减少动效</button><button aria-pressed={reduceTransparency} onClick={() => setReduceTransparency(!reduceTransparency)}>减少透明度</button><button aria-label="关闭显示偏好" onClick={() => setPreferences(false)}>关闭</button></div>}
+    <HomeMarkup kind={kind} step={step} natural={natural} motionOff={reduceMotion} location={location} version={version} />
+  </div>
 }

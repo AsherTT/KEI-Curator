@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useIsMutating, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router'
 import { Database, Plus } from 'lucide-react'
 import { api, errorMessage } from '@/api/client'
@@ -33,11 +33,16 @@ export function AssetLibraryPage() {
   const [dialog, setDialog] = useState<'sources' | 'import' | null>(null)
   const [selected, setSelected] = useState<CatalogItem | null>(null)
   const [notice, setNotice] = useState('')
+  const selectionBusy = useIsMutating({ mutationKey: ['version-action'] }) > 0
   useEffect(() => {
-    if (params.get('import') !== '1') return
-    setDialog('import')
+    const openImport = params.get('import') === '1'
+    const focusSearch = params.get('focus') === 'search'
+    if (!openImport && !focusSearch) return
+    if (openImport) setDialog('import')
+    if (focusSearch) document.getElementById('asset-search')?.focus({ preventScroll: true })
     const next = new URLSearchParams(params)
-    next.delete('import')
+    if (openImport) next.delete('import')
+    if (focusSearch) next.delete('focus')
     setParams(next, { replace: true })
   }, [params, setParams])
   useEffect(() => {
@@ -79,26 +84,29 @@ export function AssetLibraryPage() {
     }
   }
 
-  return <div className="flex flex-col gap-6 p-4 lg:p-6">
-    <div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="text-xl font-semibold">全部资产</h2><p className="mt-1 text-sm text-muted-foreground">管理中台的数据资产，核对版本、质量与来源。</p></div><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => setDialog('sources')}>来源与许可</Button><Button onClick={() => setDialog('import')}><Plus data-icon="inline-start" />导入资料</Button></div></div>
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="flex flex-col gap-3"><Field className="max-w-md"><FieldLabel htmlFor="asset-search">搜索资料名称</FieldLabel><Input id="asset-search" type="search" maxLength={200} value={search} onChange={event => setSearch(event.target.value)} placeholder="搜索资料名称" autoComplete="off" /></Field>
-        <ToggleGroup type="single" value={kind ?? 'all'} onValueChange={value => { if (value) { setKind(value === 'all' ? undefined : value as AssetRead['kind']); setOffset(0) } }} variant="outline" aria-label="按资料类型筛选"><ToggleGroupItem value="all">全部</ToggleGroupItem>{Object.entries(kindNames).map(([value, label]) => <ToggleGroupItem key={value} value={value}>{label}</ToggleGroupItem>)}</ToggleGroup>
-      </div>
-      <Field className="w-auto min-w-40"><FieldLabel htmlFor="asset-status">最新状态</FieldLabel><NativeSelect id="asset-status" aria-label="按最新版本状态筛选" value={status ?? ''} onChange={event => setStatusFilter(event.target.value)}><NativeSelectOption value="">全部状态</NativeSelectOption>{Object.entries(statusNames).map(([value, label]) => <NativeSelectOption key={value} value={value}>{label}</NativeSelectOption>)}</NativeSelect></Field>
+  return <div className="workspace-page assets-page">
+    <header className="workspace-heading assets-heading"><div><h2>全部资产</h2><p className="workspace-muted">核对资料、版本与来源。</p></div><div className="assets-actions"><Button variant="outline" onClick={() => setDialog('sources')}>来源与许可</Button><Button onClick={() => setDialog('import')}><Plus data-icon="inline-start" />导入资料</Button></div></header>
+    <div className="assets-viewbar"><ToggleGroup type="single" value={kind ?? 'all'} onValueChange={value => { if (value) { setKind(value === 'all' ? undefined : value as AssetRead['kind']); setOffset(0) } }} className="assets-types" aria-label="按资料类型筛选"><ToggleGroupItem value="all">全部</ToggleGroupItem>{Object.entries(kindNames).map(([value, label]) => <ToggleGroupItem key={value} value={value}>{label}</ToggleGroupItem>)}</ToggleGroup></div>
+    <div className="assets-toolbar">
+      <Field className="assets-search"><FieldLabel htmlFor="asset-search" className="sr-only">搜索资料名称</FieldLabel><Input id="asset-search" type="search" maxLength={200} value={search} onChange={event => setSearch(event.target.value)} placeholder="搜索资料名称" autoComplete="off" /></Field>
+      <Field className="assets-status"><FieldLabel htmlFor="asset-status" className="sr-only">最新状态</FieldLabel><NativeSelect id="asset-status" aria-label="按最新版本状态筛选" value={status ?? ''} onChange={event => setStatusFilter(event.target.value)}><NativeSelectOption value="">全部状态</NativeSelectOption>{Object.entries(statusNames).map(([value, label]) => <NativeSelectOption key={value} value={value}>{label}</NativeSelectOption>)}</NativeSelect></Field>
+      <p className="assets-count" aria-live="polite">{catalog.data ? `${filtered ? '找到' : '共'} ${total} 份资料` : '正在读取资料'}</p>
     </div>
-    <p className="text-sm text-muted-foreground" aria-live="polite">{catalog.data ? `${filtered ? '找到' : '共'} ${total} 份资料` : '正在读取资料'}</p>
     {notice && <Alert role="status"><AlertTitle>导入提示</AlertTitle><AlertDescription><p>{notice}</p><Button variant="ghost" size="sm" onClick={() => setNotice('')}>关闭提示</Button></AlertDescription></Alert>}
+    <div className="assets-library-layout" data-inspector={Boolean(currentSelection)}>
+    <div className="assets-library-main">
     <div aria-busy={catalog.isFetching}>
       {catalog.isPending && <div className="flex flex-col gap-3" role="status"><span className="sr-only">正在整理资料列表</span><Skeleton className="h-10 w-full" /><Skeleton className="h-64 w-full" /></div>}
       {catalog.isError && <Alert variant="destructive"><AlertTitle role="heading" aria-level={2}>暂时读不到资料</AlertTitle><AlertDescription><p>{errorMessage(catalog.error)}</p><Button variant="outline" onClick={() => void catalog.refetch()}>重新读取</Button></AlertDescription></Alert>}
       {catalog.isSuccess && catalog.data.items.length === 0 && <Empty className="border"><EmptyHeader><EmptyMedia variant="icon"><Database /></EmptyMedia><EmptyTitle role="heading" aria-level={2}>{filtered ? '没有找到匹配的资料' : '把第一份资料放进来'}</EmptyTitle><EmptyDescription>{filtered ? '试试其他名称，或清除类型与状态筛选。' : '先登记来源与许可，再导入文本、表格或静态图片。'}</EmptyDescription></EmptyHeader><EmptyContent>{filtered ? <Button variant="outline" onClick={clearFilters}>清除筛选</Button> : <Button onClick={() => setDialog('import')}>导入第一份资料</Button>}</EmptyContent></Empty>}
-      {catalog.isSuccess && catalog.data.items.length > 0 && <AssetTable items={catalog.data.items} onOpen={setSelected} />}
+      {catalog.isSuccess && catalog.data.items.length > 0 && <AssetTable items={catalog.data.items} selectedId={currentSelection?.asset.id} disabled={selectionBusy} onOpen={setSelected} />}
     </div>
-    {total > PAGE_SIZE && <nav className="flex flex-wrap items-center justify-between gap-3" aria-label="资料分页"><Button variant="outline" disabled={offset === 0 || catalog.isFetching} onClick={() => setOffset(value => Math.max(0, value - PAGE_SIZE))}>上一页</Button><span className="text-sm text-muted-foreground">第 {Math.floor(offset / PAGE_SIZE) + 1} / {Math.ceil(total / PAGE_SIZE)} 页</span><Button variant="outline" disabled={offset + PAGE_SIZE >= total || catalog.isFetching} onClick={() => setOffset(value => value + PAGE_SIZE)}>下一页</Button></nav>}
-    <p className="text-sm text-muted-foreground">支持文本、CSV 与静态 PNG / JPEG。基础检查通过后，经来源许可批准方可发布。</p>
+    {catalog.isSuccess && <nav className="assets-list-footer" aria-label="资料分页"><span>{total ? `显示 ${offset + 1}–${Math.min(offset + PAGE_SIZE, total)} / ${total} 份资料` : '0 份资料'}</span><div className="assets-pagination"><Button variant="ghost" size="sm" disabled={offset === 0 || catalog.isFetching} onClick={() => setOffset(value => Math.max(0, value - PAGE_SIZE))}>上一页</Button><span>第 {total ? Math.floor(offset / PAGE_SIZE) + 1 : 0} / {Math.ceil(total / PAGE_SIZE)} 页</span><Button variant="ghost" size="sm" disabled={offset + PAGE_SIZE >= total || catalog.isFetching} onClick={() => setOffset(value => value + PAGE_SIZE)}>下一页</Button></div></nav>}
+    </div>
+    {currentSelection && <AssetDetail key={currentSelection.asset.id} item={currentSelection} presentation="inspector" onClose={() => setSelected(null)} />}
+    </div>
+    <p className="assets-footnote">基础检查通过后，经来源许可批准方可发布。获取操作始终核对服务器的最新状态。</p>
     {dialog === 'sources' && <SourceManager onClose={() => setDialog(null)} />}
     {dialog === 'import' && <ImportDialog onClose={() => setDialog(null)} onImported={imported} />}
-    {currentSelection && <AssetDetail key={currentSelection.asset.id} item={currentSelection} onClose={() => setSelected(null)} />}
   </div>
 }
