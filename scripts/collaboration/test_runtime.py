@@ -193,8 +193,47 @@ class Behaviour(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("H2 awaiting_glm", result.stdout)
         self.assertIn("glm:not run", result.stdout)
+        self.assertIn("项目 hooks 已停用", result.stdout)
         self.assertLess(len(result.stdout), 4500)
         self.assertEqual(self.command("check").returncode, 0)
+        self.write(".codex/hooks.json", {})
+        self.assertIn("项目 hooks 配置存在", self.command("context").stdout)
+
+    def test_accepted_archive_still_verifies_every_manifest_member(self):
+        accepted = self.accepted()
+        task = accepted["tasks"][0]
+        frozen = {task["candidate_id"]: (task["implementation"]["sha256"], "archive")}
+        self.write("archive/source.py", "RESULT = 1\n")
+        self.write("source.py", "RESULT = 2\n")
+        with patch.dict(app.ARCHIVED_IMPLEMENTATIONS, frozen):
+            self.validate(accepted)
+            with self.assertRaisesRegex(app.GateError, "实现漂移"):
+                self.validate(self.raw)
+            self.write("archive/source.py", "RESULT = 2\n")
+            with self.assertRaisesRegex(app.GateError, "实现漂移"):
+                self.validate(accepted)
+
+    @unittest.skipUnless(os.name == "nt", "Windows E-drive evidence")
+    def test_absolute_evidence_accepts_old_storage_outside_project_parent(self):
+        with tempfile.TemporaryDirectory(
+            prefix="kei-evidence-", dir=app.EVIDENCE_STORAGE
+        ) as dirname:
+            path = Path(dirname) / "evidence.log"
+            path.write_text("archived evidence\n", encoding="utf-8")
+            self.assertFalse(path.resolve().is_relative_to(self.root.parent))
+            proof = app.Ref(path=str(path), sha256=app.digest(path))
+            self.assertEqual(app.referenced(self.root, proof), path.resolve())
+            with (
+                patch.object(app, "EVIDENCE_STORAGE", self.root.parent),
+                patch.object(app, "RELOCATED_AUDITS", path.parent),
+            ):
+                self.assertEqual(app.referenced(self.root, proof), path.resolve())
+            path.write_text("changed\n", encoding="utf-8")
+            with self.assertRaisesRegex(app.GateError, "摘要不符"):
+                app.referenced(self.root, proof)
+        outside = app.Ref(path="C:/kei-evidence/outside.log", sha256="0" * 64)
+        with self.assertRaisesRegex(app.GateError, "外部证据须位于"):
+            app.referenced(self.root, outside)
 
     def test_unknown_schema_rejected(self):
         self.raw["schema_version"] = 2

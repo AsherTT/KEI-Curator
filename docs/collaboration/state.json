@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "state_revision": 171,
+  "state_revision": 172,
   "branch": "codex/m3-processing",
-  "head": "1fb98dba2812771faf459e42c50c5f1fb55cf6c4",
+  "head": "64d365b60b3ef132d29251663087a290380a09d7",
   "actors": {
     "gpt-codex": {
       "model_family": "gpt",
@@ -272,7 +272,7 @@
       "handoff": "docs/development/stages/m6/m6-1-final-review.md",
       "candidate_id": "M6.1/candidate-01",
       "base": "1fb98dba2812771faf459e42c50c5f1fb55cf6c4",
-      "head": "1fb98dba2812771faf459e42c50c5f1fb55cf6c4",
+      "head": "64d365b60b3ef132d29251663087a290380a09d7",
       "implementation": {
         "path": "docs/development/stages/m6/m6-1-implementation-01.json",
         "sha256": "6ea475cf46adbc31fb9711c4f7c8e9cfca8f6990e66068a7d869db0096854533"
@@ -332,7 +332,7 @@
       "handoff": "docs/development/stages/project-hardening/h2-codex-review-03.md",
       "candidate_id": "H2/candidate-02",
       "base": "1fb98dba2812771faf459e42c50c5f1fb55cf6c4",
-      "head": "1fb98dba2812771faf459e42c50c5f1fb55cf6c4",
+      "head": "64d365b60b3ef132d29251663087a290380a09d7",
       "implementation": {
         "path": "docs/development/stages/project-hardening/h2-implementation-02.json",
         "sha256": "66725b2654fb32329e2e4017cdd23d30dc0ecf4b45d636e2402d6f682e2a8a58"
@@ -419,7 +419,8 @@
         "2026-11-23 GPT 核实候选 07 的 DeepSeek 原生会话 2cd723e7-41b9-42d6-b718-6724b16ccb6a、34 个固定成员和原始实测。中文四探针、15 项环境恢复、16 表/2 CAS/110 成员、四项异常和正常停库证据均采纳。候选 07 仍处于指定独立验收门禁，详见 docs/development/stages/project-hardening/h6-storage-restore-07-codex-review.md，技术证据摘要 263a97b4cb1dfcfde7a44aef0484f0faedd8e8116b593fb84d1eaf8fbcbcc02e。",
         "2026-11-23 DeepSeek 核对 GPT 对 H6/07 的复核文档（h6-storage-restore-07-codex-review.md）：复核引用的 13 项证据（候选清单、原回执、四探针、补充生命周期、恢复生命周期/结果/归档、两 CAS、refusals）逐项 SHA+字节匹配 13/13；独立解压原生会话 2cd723e7 确认模型为 deepseek-v4.1-flash，引用序号 5173/5188/5200/5214/5268 均为 tool/call 且命令与声明一致；证据 mtime 落在北京 12:05:55–12:07:37，与文档所述 12:05:54–12:07:38 吻合。**发现门禁结构限制**：H6 仅在 H2 任务 notes 中记录、无独立 task/milestone 槽位，而 H2 自身 test.status 已是 glm 的 passed，runtime.update 又不允许增删任务或改 milestones，故即使获用户授权也无法把 H6/07 的 DeepSeek 验收登记为状态转换，只能留在 notes。记录 .tmp/m42b-c04-ds-20261118/h6-c07-review-check/review-verification.json。",
         "2026-11-23 H6/storage-restore-07 由 DeepSeek 替代 GLM 完成正式验收（用户明确指示\"直接代替glm使用ds测试\"，授权证据 user-authorization.json）：ds-c07-acceptance-01 全部重跑未复用旧结论——manifest 34/34；中文原生控制数据下四探针 exit0：c06误报身份不符(红相)、c07正确occupied拒绝、preflight拒绝、integration两入口exit0且start/drill/stop均0前后shut down；15项变量(含LC_ALL/LANG)四轮differences全空；恢复复算16表/2 CAS落盘SHA匹配/110 ZIP成员/迁移0006/恢复期上游0/两缺件snapshot_unavailable/补齐1版本/重复200指纹不变/legacy四表0行/public指纹不变；四项异常保留原实例PID155408且受控失败后正常停库；55433离线、55432未动；34/34零漂移。浏览器不适用。报告h6-storage-restore-07-ds-acceptance-2026-11-23.md，acceptance.json与test-receipt.json在h6-c07-ds-acceptance/。**GPT最终复核栏保留**。",
-        "2026-11-23 H6/storage-restore-07 最终验收通过。核对原生用户授权与 DeepSeek 正式轮 ds-c07-acceptance-01，34 项零漂移、四探针与真实占用等四负例、15 项调用环境、16 表、2 CAS、110 个 ZIP 成员及正常停库证据通过。复核 docs/development/stages/project-hardening/h6-storage-restore-07-final-review.md。验收回执 .tmp/project-hardening-h6/gpt-rf-07-final-review-2026-11-23/acceptance.json SHA-256 693c4849281e98ae63e7279c65607b0386efc0f5eb8a2fa729e4f436767a7ea2。"
+        "2026-11-23 H6/storage-restore-07 最终验收通过。核对原生用户授权与 DeepSeek 正式轮 ds-c07-acceptance-01，34 项零漂移、四探针与真实占用等四负例、15 项调用环境、16 表、2 CAS、110 个 ZIP 成员及正常停库证据通过。复核 docs/development/stages/project-hardening/h6-storage-restore-07-final-review.md。验收回执 .tmp/project-hardening-h6/gpt-rf-07-final-review-2026-11-23/acceptance.json SHA-256 693c4849281e98ae63e7279c65607b0386efc0f5eb8a2fa729e4f436767a7ea2。",
+        "2026-12-01 Wave 0.2 迁移 Git 基线。当前 Orca 工作区停用项目 .codex/hooks.json，通过显式派单或 context 接手。"
       ]
     }
   ],

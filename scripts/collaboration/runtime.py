@@ -23,6 +23,18 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 STATE = "docs/collaboration/state.json"
 PAGE = "docs/collaboration/current-state.md"
 SCHEMA = "docs/collaboration/state.schema.json"
+EVIDENCE_STORAGE = Path("E:/Codex存储")
+RELOCATED_AUDITS = Path("E:/通用Agent工作区/evidence/KEICurator-audits")
+ARCHIVED_IMPLEMENTATIONS = {
+    "M6.1/candidate-01": (
+        "6ea475cf46adbc31fb9711c4f7c8e9cfca8f6990e66068a7d869db0096854533",
+        ".tmp/m6-1-20261130/candidate-01/files",
+    ),
+    "H2/candidate-02": (
+        "66725b2654fb32329e2e4017cdd23d30dc0ecf4b45d636e2402d6f682e2a8a58",
+        ".tmp/project-hardening-h2/candidate-02-r2/source",
+    ),
+}
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 GitSha = Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")]
 Text = Annotated[str, Field(min_length=1, max_length=600)]
@@ -125,9 +137,16 @@ def local(root: Path, name: str) -> Path:
 def referenced(root: Path, ref: Ref) -> Path:
     path = Path(ref.path)
     if path.is_absolute():
+        supplied_drive = path.drive.removeprefix("\\\\?\\").casefold()
         path = path.resolve()
-        if not path.is_relative_to(root.parent):
-            raise GateError("外部证据须位于当前 E 盘项目的同级存储区")
+        allowed = path.is_relative_to(root.parent)
+        if os.name == "nt":
+            allowed = supplied_drive == path.drive.casefold() == "e:" and (
+                allowed or path.is_relative_to(EVIDENCE_STORAGE)
+                or path.is_relative_to(RELOCATED_AUDITS)
+            )
+        if not allowed:
+            raise GateError("外部证据须位于 E 盘项目同级目录或 E:/Codex存储")
     else:
         path = local(root, ref.path)
     if not path.is_file() or digest(path) != ref.sha256:
@@ -135,11 +154,26 @@ def referenced(root: Path, ref: Ref) -> Path:
     return path
 
 
-def manifest_check(root: Path, ref: Ref):
+def archived_source(task: Task) -> str | None:
+    entry = ARCHIVED_IMPLEMENTATIONS.get(task.candidate_id)
+    if (
+        entry
+        and task.state == "accepted"
+        and task.implementation
+        and task.implementation.sha256 == entry[0]
+    ):
+        return entry[1]
+    return None
+
+
+def manifest_check(root: Path, ref: Ref, snapshot: str | None = None):
     value = json_read(referenced(root, ref))
     members = value.get("files") if isinstance(value, dict) else None
     if not isinstance(members, list) or not members:
         raise GateError("实现清单需要非空 files")
+    source = local(root, snapshot) if snapshot else root
+    if not source.is_dir():
+        raise GateError(f"固定候选快照缺失：{snapshot}")
     seen = set()
     for member in members:
         if not isinstance(member, dict) or set(member) - {"path", "sha256", "bytes"}:
@@ -148,7 +182,7 @@ def manifest_check(root: Path, ref: Ref):
         if not isinstance(name, str) or name.casefold() in seen:
             raise GateError("重复或非法实现路径")
         seen.add(name.casefold())
-        path = local(root, name)
+        path = local(source, name)
         if expected is None:
             if path.exists():
                 raise GateError(f"预期删除的实现仍存在：{name}")
@@ -264,7 +298,7 @@ def validate(root: Path, state: State):
         if task.state != "in_progress" and task.implementation is None:
             raise GateError("待验收或通过状态须固定实现清单")
         if task.implementation:
-            manifest_check(root, task.implementation)
+            manifest_check(root, task.implementation, archived_source(task))
         if task.test.status == "blocked" and (
             not task.test.reason or not task.test.receipt
         ):
@@ -335,6 +369,8 @@ def render(state: State) -> str:
                 f"实现清单：`{task.implementation.path}`，SHA-256 `{task.implementation.sha256}`。",
                 "",
             ]
+        if snapshot := archived_source(task):
+            out += [f"历史实现核对目录为 `{snapshot}`。", ""]
         for note in task.notes:
             out += [f"- {line(note)}"]
         out.append("")
@@ -360,10 +396,17 @@ def render(state: State) -> str:
     return "\n".join(out)
 
 
-def context(state: State, limit: int) -> str:
+def hooks_status(root: Path) -> str:
+    if (root / ".codex/hooks.json").is_file():
+        return "项目 hooks 配置存在，生效由宿主审核。"
+    return "项目 hooks 已停用，通过 context 或 Orca 派单接手。"
+
+
+def context(root: Path, state: State, limit: int) -> str:
     out = [
         f"KEI 接手上下文 revision={state.state_revision}；{state.branch}；HEAD={state.head}",
         "当前事实：docs/collaboration/state.json；规则：docs/collaboration/roles-and-workflow.md。",
+        hooks_status(root),
     ]
     for task in state.tasks:
         out += [
@@ -378,6 +421,8 @@ def context(state: State, limit: int) -> str:
             out.append(
                 f"实现范围 {task.implementation.path}，SHA-256={task.implementation.sha256}。"
             )
+        if snapshot := archived_source(task):
+            out.append(f"历史实现核对目录 {snapshot}。")
     out += [
         "同模型子代理不替代 GLM；未执行记 not run，确认阻塞才记 blocked。",
         "所有产物 E 盘，保留 55432 与 demo；验收不授权 commit/push。",
@@ -527,6 +572,7 @@ def main():
             print(
                 f"passed revision={state.state_revision}; 候选及投影一致；不授予 Git 权限"
             )
+            print(hooks_status(root))
         elif args.command == "render":
             if args.write:
                 with lock(root):
@@ -535,7 +581,7 @@ def main():
             else:
                 print(render(state), end="")
         elif args.command == "context":
-            print(context(state, args.limit))
+            print(context(root, state, args.limit))
         else:
             event = json.load(sys.stdin)
             if event.get("hook_event_name") != "SessionStart":
@@ -545,7 +591,7 @@ def main():
                     {
                         "hookSpecificOutput": {
                             "hookEventName": "SessionStart",
-                            "additionalContext": context(state, 4500),
+                            "additionalContext": context(root, state, 4500),
                         }
                     },
                     ensure_ascii=False,

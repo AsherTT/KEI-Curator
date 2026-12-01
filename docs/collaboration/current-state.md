@@ -2,9 +2,9 @@
 
 <!-- generated: scripts/collaboration/runtime.py render; edit state.json -->
 
-状态版本：171。当前事实由 [state.json](state.json) 维护；本页为生成投影。
+状态版本：172。当前事实由 [state.json](state.json) 维护；本页为生成投影。
 
-分支 `codex/m3-processing`，HEAD `1fb98dba2812771faf459e42c50c5f1fb55cf6c4`。含既有未提交及未跟踪实现，按阶段清单确认范围。
+分支 `codex/m3-processing`，HEAD `64d365b60b3ef132d29251663087a290380a09d7`。含既有未提交及未跟踪实现，按阶段清单确认范围。
 
 ## 当前产品任务
 
@@ -21,6 +21,8 @@
 Spec：[M6.1 Spec](../development/stages/m6/m6-1-spec.md)；固定交接：[领取任务](../development/stages/m6/m6-1-final-review.md)。
 
 实现清单：`docs/development/stages/m6/m6-1-implementation-01.json`，SHA-256 `6ea475cf46adbc31fb9711c4f7c8e9cfca8f6990e66068a7d869db0096854533`。
+
+历史实现核对目录为 `.tmp/m6-1-20261130/candidate-01/files`。
 
 - 用户要求从已验收的 M-UX.3 继续。上一阶段 r166 原账本及投影保存在 .tmp/m6-1-20261130。
 - M-UX.3 的替代授权限定上一阶段。M6.1 的独立验收角色是原指定 GLM。
@@ -44,6 +46,8 @@ Spec：[M6.1 Spec](../development/stages/m6/m6-1-spec.md)；固定交接：[领�
 Spec：[H2 Spec](../development/stages/project-hardening/spec.md)；固定交接：[领取任务](../development/stages/project-hardening/h2-codex-review-03.md)。
 
 实现清单：`docs/development/stages/project-hardening/h2-implementation-02.json`，SHA-256 `66725b2654fb32329e2e4017cdd23d30dc0ecf4b45d636e2402d6f682e2a8a58`。
+
+历史实现核对目录为 `.tmp/project-hardening-h2/candidate-02-r2/source`。
 
 - H1 已按本次用户指定替代验收收口，GLM 未执行事实保留；此例外不适用于 H2 或产品阶段。
 - 交接容量监测/自动接续由另一候选维护；H2 只增加协作上下文 SessionStart handler，不改其核心或账本。
@@ -90,6 +94,7 @@ Spec：[H2 Spec](../development/stages/project-hardening/spec.md)；固定交接
 - 2026-11-23 DeepSeek 核对 GPT 对 H6/07 的复核文档（h6-storage-restore-07-codex-review.md）：复核引用的 13 项证据（候选清单、原回执、四探针、补充生命周期、恢复生命周期/结果/归档、两 CAS、refusals）逐项 SHA+字节匹配 13/13；独立解压原生会话 2cd723e7 确认模型为 deepseek-v4.1-flash，引用序号 5173/5188/5200/5214/5268 均为 tool/call 且命令与声明一致；证据 mtime 落在北京 12:05:55–12:07:37，与文档所述 12:05:54–12:07:38 吻合。**发现门禁结构限制**：H6 仅在 H2 任务 notes 中记录、无独立 task/milestone 槽位，而 H2 自身 test.status 已是 glm 的 passed，runtime.update 又不允许增删任务或改 milestones，故即使获用户授权也无法把 H6/07 的 DeepSeek 验收登记为状态转换，只能留在 notes。记录 .tmp/m42b-c04-ds-20261118/h6-c07-review-check/review-verification.json。
 - 2026-11-23 H6/storage-restore-07 由 DeepSeek 替代 GLM 完成正式验收（用户明确指示"直接代替glm使用ds测试"，授权证据 user-authorization.json）：ds-c07-acceptance-01 全部重跑未复用旧结论——manifest 34/34；中文原生控制数据下四探针 exit0：c06误报身份不符(红相)、c07正确occupied拒绝、preflight拒绝、integration两入口exit0且start/drill/stop均0前后shut down；15项变量(含LC_ALL/LANG)四轮differences全空；恢复复算16表/2 CAS落盘SHA匹配/110 ZIP成员/迁移0006/恢复期上游0/两缺件snapshot_unavailable/补齐1版本/重复200指纹不变/legacy四表0行/public指纹不变；四项异常保留原实例PID155408且受控失败后正常停库；55433离线、55432未动；34/34零漂移。浏览器不适用。报告h6-storage-restore-07-ds-acceptance-2026-11-23.md，acceptance.json与test-receipt.json在h6-c07-ds-acceptance/。**GPT最终复核栏保留**。
 - 2026-11-23 H6/storage-restore-07 最终验收通过。核对原生用户授权与 DeepSeek 正式轮 ds-c07-acceptance-01，34 项零漂移、四探针与真实占用等四负例、15 项调用环境、16 表、2 CAS、110 个 ZIP 成员及正常停库证据通过。复核 docs/development/stages/project-hardening/h6-storage-restore-07-final-review.md。验收回执 .tmp/project-hardening-h6/gpt-rf-07-final-review-2026-11-23/acceptance.json SHA-256 693c4849281e98ae63e7279c65607b0386efc0f5eb8a2fa729e4f436767a7ea2。
+- 2026-12-01 Wave 0.2 迁移 Git 基线。当前 Orca 工作区停用项目 .codex/hooks.json，通过显式派单或 context 接手。
 
 ## 已验收节点与后续范围
 
