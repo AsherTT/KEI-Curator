@@ -9,7 +9,10 @@ const PortalLayout = lazy(() => import('./features/portal/PortalLayout').then(mo
 const OverviewPage = lazy(() => import('./features/portal/OverviewPage').then(module => ({ default: module.OverviewPage })))
 const AssetLibraryPage = lazy(() => import('./features/portal/AssetLibraryPage').then(module => ({ default: module.AssetLibraryPage })))
 const SourcesPage = lazy(() => import('./features/portal/SourcesPage').then(module => ({ default: module.SourcesPage })))
+const AcquisitionPage = lazy(() => import('./features/subscriptions/SubscriptionWorkspace').then(module => ({ default: module.AcquisitionWorkspace })))
 const QualityPage = lazy(() => import('./features/portal/QualityPage').then(module => ({ default: module.QualityPage })))
+const KnowledgePage = lazy(() => import('./features/knowledge/KnowledgePage').then(module => ({ default: module.KnowledgePage })))
+const CuratorPage = lazy(() => import('./features/curator/CuratorPage').then(module => ({ default: module.CuratorPage })))
 const PlannedModulePage = lazy(() => import('./features/portal/PlannedModulePage').then(module => ({ default: module.PlannedModulePage })))
 
 function RoutePosition() {
@@ -47,8 +50,11 @@ export function App() {
           <Route index element={<OverviewPage />} />
           <Route path="assets" element={<AssetLibraryPage />} />
           <Route path="sources" element={<SourcesPage />} />
+          <Route path="acquisition" element={<AcquisitionPage />} />
           <Route path="quality" element={<QualityPage />} />
-          {['acquisition', 'knowledge', 'curator', 'operations'].map(path => <Route key={path} path={path} element={<PlannedModulePage />} />)}
+          <Route path="knowledge" element={<KnowledgePage />} />
+          <Route path="curator" element={<CuratorPage />} />
+          <Route path="operations" element={<PlannedModulePage />} />
         </Route>
         <Route path="*" element={<MissingPage />} />
       </Routes>

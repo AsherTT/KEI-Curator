@@ -1,6 +1,22 @@
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { useSearchParams } from 'react-router'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { SourceManagerContent } from '@/features/catalog/SourceManager'
+import { SubscriptionsWorkspace } from '@/features/subscriptions/SubscriptionWorkspace'
 
 export function SourcesPage() {
-  return <div className="flex flex-col gap-6 p-4 lg:p-6"><Alert><AlertTitle>来源登记与许可管理已接入</AlertTitle><AlertDescription>订阅周期、上游更新检查及自动获取仍在后续建设范围内。</AlertDescription></Alert><SourceManagerContent /></div>
+  const [params, setParams] = useSearchParams()
+  const view = params.get('view') === 'registry' ? 'registry' : 'subscriptions'
+  return <Tabs value={view} className="subscription-workspace" onValueChange={value => {
+    const next = new URLSearchParams(params)
+    if (value === 'registry') next.set('view', 'registry')
+    else next.delete('view')
+    setParams(next)
+  }}>
+    <TabsList aria-label="订阅与来源登记">
+      <TabsTrigger value="subscriptions">订阅</TabsTrigger>
+      <TabsTrigger value="registry">来源登记与许可</TabsTrigger>
+    </TabsList>
+    <TabsContent value="subscriptions" className="flex min-w-0 flex-col gap-4"><SubscriptionsWorkspace /></TabsContent>
+    <TabsContent value="registry"><SourceManagerContent /></TabsContent>
+  </Tabs>
 }

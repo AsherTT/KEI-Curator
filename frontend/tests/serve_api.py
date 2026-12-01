@@ -35,7 +35,9 @@ def main() -> None:
         with engine.begin() as connection:
             connection.execute(
                 text(
-                    "TRUNCATE upstream_observations, acquisition_tasks, "
+                "TRUNCATE document_citations, document_index, "
+                "acquisition_attempts, upstream_observations, "
+                "acquisition_tasks, "
                     "subscription_check_attempts, subscription_checks, subscriptions, "
                     "derived_releases, processing_reviews, "
                     "processing_artifacts, processing_attempts, processing_runs, "

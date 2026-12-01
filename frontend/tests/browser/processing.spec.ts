@@ -21,7 +21,7 @@ type JsonObject = Record<string, unknown>
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const evidenceRoot = path.join(project, '.tmp/m35-browser-results/evidence')
-const objects = path.join(project, '.tmp/m3-ui-browser/objects') // Same isolated CAS as tests/serve_api.py.
+const objects = path.resolve(process.env.KEI_TEST_STORAGE_ROOT ?? path.join(project, '.tmp/m3-ui-browser/objects'))
 const temporary = path.join(project, '.tmp/m35-browser-temp')
 const sampleRoot = 'E:/Codex存储/KEICurator-data/samples'
 const reviewer = 'GPT开发自检（原创真值自动化API记录，非真实人类语义核验）'
@@ -45,22 +45,25 @@ async function save(name: string, value: unknown) {
 test.beforeAll(async () => {
   if (process.env.KEI_E2E_ISOLATED !== '1') throw new Error('仅允许 tests/serve_api.py 的隔离测试服务，需显式设置 KEI_E2E_ISOLATED=1。')
   if (!project.replaceAll('\\', '/').toLowerCase().startsWith('e:/codex存储/')) throw new Error('项目与产物必须位于 E:/Codex存储。')
-  const values = new Map<string, string>()
-  const config = await readFile('E:/Codex存储/KEICurator-data/config/backend.env', 'utf8')
-  for (const line of config.replace(/^\uFEFF/, '').split(/\r?\n/)) {
-    if (!line.trim() || line.startsWith('#')) continue
-    const separator = line.indexOf('=')
-    const key = line.slice(0, separator)
-    if (separator < 1 || !['KEI_DATABASE_URL', 'KEI_TEST_DATABASE_URL', 'KEI_STORAGE_ROOT'].includes(key)) throw new Error('backend.env 含未约定字段。')
-    const value = line.slice(separator + 1)
-    values.set(key, value)
-    if (key.endsWith('DATABASE_URL')) secretValues.push(value)
+  testDatabaseUrl = process.env.KEI_TEST_DATABASE_URL ?? ''
+  if (!testDatabaseUrl) {
+    const config = await readFile('E:/Codex存储/KEICurator-data/config/backend.env', 'utf8')
+    for (const line of config.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+      if (!line.trim() || line.startsWith('#')) continue
+      const separator = line.indexOf('=')
+      const key = line.slice(0, separator)
+      if (separator < 1 || !['KEI_DATABASE_URL', 'KEI_TEST_DATABASE_URL', 'KEI_STORAGE_ROOT'].includes(key)) throw new Error('backend.env 含未约定字段。')
+      const value = line.slice(separator + 1)
+      if (key === 'KEI_TEST_DATABASE_URL') testDatabaseUrl = value
+      if (key.endsWith('DATABASE_URL')) secretValues.push(value)
+    }
   }
-  testDatabaseUrl = values.get('KEI_TEST_DATABASE_URL') || ''
+  secretValues.push(testDatabaseUrl)
   let parsed: URL
   try { parsed = new URL(testDatabaseUrl) }
   catch { throw new Error('测试库连接格式无效，未输出连接值。') }
-  if (parsed.protocol !== 'postgresql+psycopg:' || parsed.pathname !== '/kei_curator_test' || !['127.0.0.1', 'localhost', '[::1]'].includes(parsed.hostname)) throw new Error('worker 仅允许本机 kei_curator_test，禁止业务库。')
+  if (parsed.protocol !== 'postgresql+psycopg:' || parsed.port !== '55433' || parsed.pathname !== '/kei_curator_test' || !['127.0.0.1', 'localhost', '[::1]'].includes(parsed.hostname)) throw new Error('worker 仅允许本机 55433/kei_curator_test。')
+  if (!objects.replaceAll('\\', '/').toLowerCase().startsWith('e:/codex存储/')) throw new Error('测试对象库必须位于 E:/Codex存储。')
   if (parsed.password) secretValues.push(parsed.password, decodeURIComponent(parsed.password))
   await mkdir(evidenceRoot, { recursive: true })
   await mkdir(temporary, { recursive: true })
@@ -113,8 +116,10 @@ async function importVersion(request: APIRequestContext, asset: Asset, content: 
 
 async function worker(runId: string, label: string) {
   const environment = { ...process.env, KEI_DATABASE_URL: testDatabaseUrl, KEI_STORAGE_ROOT: objects, PYTHONPATH: path.join(project, 'backend/src'), PYTHONDONTWRITEBYTECODE: '1', PYTHONUTF8: '1', TEMP: temporary, TMP: temporary }
+  const isolatedWorker = process.env.KEI_E2E_PROCESSING_WORKER
+  const entry = isolatedWorker ? [isolatedWorker] : ['-m', 'kei.processing.worker']
   try {
-    const result = await execute(path.join(project, 'backend/.venv/Scripts/python.exe'), ['-m', 'kei.processing.worker', 'run', runId], { cwd: path.join(project, 'backend'), env: environment, windowsHide: true, timeout: 120_000, maxBuffer: 4 * 1024 * 1024, encoding: 'utf8' })
+    const result = await execute(path.join(project, 'backend/.venv/Scripts/python.exe'), [...entry, 'run', runId], { cwd: path.join(project, 'backend'), env: environment, windowsHide: true, timeout: 120_000, maxBuffer: 4 * 1024 * 1024, encoding: 'utf8' })
     await writeFile(path.join(evidence, `${label}-worker.log`), sanitize(result.stdout + result.stderr), 'utf8')
   } catch (error) {
     const message = error instanceof Error ? error.message : 'worker failed'
@@ -137,13 +142,24 @@ async function completed(request: APIRequestContext, runId: string, label: strin
 async function selectInput(page: Page, asset: Asset, version: Version) {
   await page.goto('/portal/quality')
   await expect(page.getByRole('heading', { name: '加工与质量', exact: true })).toBeVisible()
+  await openContext(page)
   await page.getByRole('searchbox', { name: '搜索加工资产', exact: true }).fill(asset.name)
   await page.getByRole('button', { name: '搜索资产', exact: true }).click()
-  await page.getByRole('combobox', { name: '选择加工资产', exact: true }).selectOption(asset.id)
+  const assets = page.getByRole('combobox', { name: '选择加工资产', exact: true, includeHidden: true })
+  await expect(assets.locator('option')).toHaveCount(1)
+  await expect(assets).toHaveValue(asset.id)
+  await openContext(page)
   await page.getByRole('combobox', { name: '固定输入版本', exact: true }).selectOption(version.id)
+  await openContext(page)
+}
+
+async function openContext(page: Page) {
+  const context = page.locator('details.processing-context')
+  if (!(await context.evaluate(node => node instanceof HTMLDetailsElement && node.open))) await context.locator('> summary').click()
 }
 
 async function openTask(page: Page, run: Run) {
+  await openContext(page)
   const trigger = page.getByRole('combobox', { name: '加工任务', exact: true })
   await expect(trigger).toBeVisible()
   await trigger.selectOption(run.id)
@@ -156,13 +172,16 @@ async function showHistory(page: Page) {
   const history = page.locator('.processing-release-history')
   if (!(await history.evaluate(element => (element as HTMLDetailsElement).open))) await history.locator('> summary').click()
 }
-async function form(dialog: Locator, artifact: Artifact, location: string, note: string) {
-  await dialog.getByRole('tab', { name: '核对与发布', exact: true }).click()
+async function form(page: Page, panel: Locator, artifact: Artifact, location: string, note: string) {
+  await panel.getByRole('tab', { name: '核对与发布', exact: true }).click()
+  await panel.getByRole('button', { name: '填写核对记录', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: '填写核对记录', exact: true })
   await dialog.getByLabel('核对人（本机填写）', { exact: true }).fill(reviewer)
   await dialog.getByRole('combobox', { name: '核对产物', exact: true }).selectOption(artifact.id)
   await dialog.getByLabel('核对位置与范围', { exact: true }).fill(location)
   await dialog.getByLabel('核对范围说明', { exact: true }).fill(note)
   await dialog.getByLabel('核对说明', { exact: true }).fill('原创固定真值自动化开发自检；仅核对列明范围和已知限制，不冒称真实人类语义验收。')
+  return dialog
 }
 
 async function artifactJson<T>(request: APIRequestContext, artifact: Artifact): Promise<T> {
@@ -202,6 +221,7 @@ test('XLSX真实UI入队、定位核对、固定ZIP获取、许可与503恢复�
   expect(cells?.find(cell => cell.address === 'A11')?.raw.formula).toBe('SUM(1,2)')
   expect(cells?.find(cell => cell.address === 'A11')?.cached.decoded).toEqual({ kind: 'integer', value: '3' })
   expect(cells?.find(cell => cell.address === 'A13')?.cached.status).toBe('missing')
+  await openContext(page)
   await page.getByRole('button', { name: '刷新加工记录', exact: true }).click()
   const { trigger, dialog } = await openTask(page, run)
   await dialog.getByRole('tab', { name: '问题与定位', exact: true }).click()
@@ -222,13 +242,15 @@ test('XLSX真实UI入队、定位核对、固定ZIP获取、许可与503恢复�
   await expect(textPreview.locator('script, img')).toHaveCount(0)
   await dialog.getByRole('button', { name: '关闭核对证据', exact: true }).click()
   const xlsxRange = 'Semantics!A1:A16；重点核对A11公式与已有缓存，以及A13缺缓存。'
-  await form(dialog, workbookArtifact, xlsxRange, '原创Semantics!A11公式/已有缓存为SUM(1,2)/3，A13缺缓存不补值；单位/期间和未解释对象按已声明局限交付。')
-  await expect(dialog.getByRole('button', { name: '通过全部必需项', exact: true })).toBeDisabled()
+  const editor = await form(page, dialog, workbookArtifact, xlsxRange, '原创Semantics!A11公式/已有缓存为SUM(1,2)/3，A13缺缓存不补值；单位/期间和未解释对象按已声明局限交付。')
+  await expect(editor.getByRole('button', { name: '通过全部必需项', exact: true })).toBeDisabled()
+  await editor.getByRole('button', { name: '返回对照', exact: true }).click()
   const checks = dialog.getByRole('checkbox')
   expect(await checks.count()).toBeGreaterThan(0)
   for (const checkbox of await checks.all()) await checkbox.check()
+  await dialog.getByRole('button', { name: '填写核对记录', exact: true }).click()
   const reviewResponse = page.waitForResponse(response => response.request().method() === 'POST' && response.url().endsWith(`/api/v1/processing-attempts/${attempt.id}/reviews`))
-  await dialog.getByRole('button', { name: '通过全部必需项', exact: true }).click()
+  await editor.getByRole('button', { name: '通过全部必需项', exact: true }).click()
   const approvedResponse = await reviewResponse
   expect(approvedResponse.status()).toBe(201)
   const approvedReview: Review = await approvedResponse.json()
@@ -249,6 +271,7 @@ test('XLSX真实UI入队、定位核对、固定ZIP获取、许可与503恢复�
   await expect(dialog.getByRole('status')).toContainText('派生结果已发布')
   await expect(dialog).toBeVisible()
   await showHistory(page)
+  await openContext(page)
   await trigger.focus()
   await expect(trigger).toBeFocused()
   const getZip = page.getByRole('button', { name: `获取派生包 ${release.id}`, exact: true })
@@ -280,6 +303,7 @@ test('XLSX真实UI入队、定位核对、固定ZIP获取、许可与503恢复�
   await page.route(stateUrl, route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ detail: 'M3.5自检：证据读取服务暂不可用。' }) }))
   await dialog.getByRole('button', { name: '刷新任务状态', exact: true }).click()
   await expect(dialog).toContainText('M3.5自检：证据读取服务暂不可用。')
+  await expect(dialog.getByText('自动门禁暂未读取', { exact: true })).toBeVisible()
   await page.unroute(stateUrl)
   await dialog.getByRole('button', { name: '刷新任务状态', exact: true }).click()
   await expect(dialog).toContainText('已发布固定清单，人工核对决定已冻结。')
@@ -299,8 +323,8 @@ test('XLSX真实UI入队、定位核对、固定ZIP获取、许可与503恢复�
   await page.setViewportSize({ width: 390, height: 844 })
   await trigger.focus()
   await expect(dialog).toBeVisible()
-  await dialog.getByRole('radio', { name: '问题与核对', exact: true }).click()
-  await expect(dialog.getByRole('radio', { name: '问题与核对', exact: true })).toBeChecked()
+  await dialog.getByRole('radio', { name: '核对项', exact: true }).click()
+  await expect(dialog.getByRole('radio', { name: '核对项', exact: true })).toBeChecked()
   await expect(dialog.getByRole('tab', { name: '核对与发布', exact: true })).toBeVisible()
   expect(await page.locator('body').evaluate(body => body.scrollWidth <= window.innerWidth)).toBe(true)
   await page.screenshot({ path: path.join(evidence, 'xlsx-review-mobile.png'), fullPage: true })
@@ -315,6 +339,7 @@ test('XLSX真实UI入队、定位核对、固定ZIP获取、许可与503恢复�
   await withdraw.getByRole('button', { name: '确认撤回派生发布', exact: true }).click()
   await expect(page.getByRole('status').filter({ hasText: '派生发布已撤回' })).toBeVisible()
   await expect(getZip).toBeDisabled()
+  await dialog.getByText('发布状态与固定证据', { exact: true }).click()
   await expect(dialog.getByText(reason, { exact: false })).toBeVisible()
   const history = await apiJson<Release[]>(request, 'GET', `/api/v1/assets/${data.asset.id}/derived-releases`, 200)
   expect(history.find(item => item.id === release.id)?.withdrawal_reason).toBe(reason)
@@ -359,17 +384,17 @@ test('COCO真实缺图硬失败不可批准、可以记录驳回，坏新版本�
   await expect(dialog).toContainText('image.missing')
   await expect(dialog).toContainText('images/train/')
   const imageRange = 'train分组，images/train/scene.png图片范围；缺失图片，仅按原报告定位记录驳回。'
-  await form(dialog, report, imageRange, '真实COCO缺图片，按原报告位置记录驳回；不得用人工决定覆盖缺图错误。')
-  await expect(dialog.getByRole('button', { name: '通过全部必需项', exact: true })).toBeDisabled()
+  const editor = await form(page, dialog, report, imageRange, '真实COCO缺图片，按原报告位置记录驳回；不得用人工决定覆盖缺图错误。')
+  await expect(editor.getByRole('button', { name: '通过全部必需项', exact: true })).toBeDisabled()
   const rejected = page.waitForResponse(response => response.request().method() === 'POST' && response.url().endsWith(`/api/v1/processing-attempts/${current.attempt.id}/reviews`))
-  await dialog.getByRole('button', { name: '驳回本次范围', exact: true }).click()
+  await editor.getByRole('button', { name: '驳回本次范围', exact: true }).click()
   const rejectedResponse = await rejected
   expect(rejectedResponse.status()).toBe(201)
   const rejectedReview: Review = await rejectedResponse.json()
   expect(rejectedReview.scope[0].artifact_id).toBe(report.id)
   expect(rejectedReview.scope[0].locator).toEqual({ description: imageRange })
   await expect(dialog.getByRole('status')).toContainText('驳回决定已记录')
-  await expect(dialog.getByRole('button', { name: '核对发布清单', exact: true })).toBeDisabled()
+  await expect(dialog.getByRole('button', { name: '核对发布清单', exact: true })).toHaveCount(0)
   await page.screenshot({ path: path.join(evidence, 'coco-hard-failed-rejected.png'), fullPage: true })
   await expect(dialog).toBeVisible()
   await showHistory(page)
@@ -382,6 +407,11 @@ test('COCO真实缺图硬失败不可批准、可以记录驳回，坏新版本�
   const old = await request.get(`/api/v1/derived-releases/${release.id}/download`)
   expect(old.status()).toBe(200)
   expect(sha256(await old.body())).toBe(release.zip_sha256)
+  await page.getByRole('link', { name: '查看发布任务', exact: true }).click()
+  const fixed = page.getByRole('region', { name: `加工任务 ${prior.run.id}`, exact: true })
+  await expect(fixed.getByRole('heading', { name: 'coco-truth.zip', exact: true })).toBeVisible()
+  await openContext(page)
+  await expect(fixed.getByRole('combobox', { name: '当前运行尝试', exact: true })).toHaveValue(prior.attempt.id)
   await save('coco-negative-history.json', { prior_release: release, newer_input: version.id, failed_quality_attempt: current.attempt.id, current_releases: history })
 })
 

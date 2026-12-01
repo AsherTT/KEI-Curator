@@ -1,4 +1,5 @@
 import type { CatalogItem } from '@/api/client'
+import { DeliverySummary } from '@/features/catalog/DeliverySummary'
 import { FileImage, FileSpreadsheet, FileText } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -14,8 +15,8 @@ export function AssetTable({ items, onOpen, selectedId, disabled = false }: { it
     <Table aria-label="资料列表" className="assets-table">
       <colgroup><col className="assets-name-col" /><col className="assets-kind-col" /><col className="assets-state-col" /><col className="assets-version-col" /><col className="assets-source-col" /><col className="assets-date-col" /></colgroup>
       <TableHeader><TableRow>
-        <TableHead>资产名称</TableHead><TableHead>类型</TableHead><TableHead>最新状态</TableHead>
-        <TableHead>可获取版本</TableHead><TableHead>来源与许可</TableHead><TableHead>登记 / 导入时间</TableHead>
+        <TableHead>资产名称</TableHead><TableHead>类型</TableHead><TableHead>最新原件</TableHead>
+        <TableHead>已发布交付</TableHead><TableHead>来源与许可</TableHead><TableHead>登记 / 导入时间</TableHead>
       </TableRow></TableHeader>
       <TableBody>{items.map(item => {
         const Icon = kindIcons[item.asset.kind]
@@ -25,7 +26,7 @@ export function AssetTable({ items, onOpen, selectedId, disabled = false }: { it
         </TableCell>
         <TableCell>{kindNames[item.asset.kind]}</TableCell>
         <TableCell><Badge variant={item.latest_version?.status === 'quarantined' ? 'destructive' : 'outline'}>{item.latest_version ? statusNames[item.latest_version.status] : '待导入'}</Badge></TableCell>
-        <TableCell>{item.deliverable_version ? `v${item.deliverable_version.number}` : '暂无'}</TableCell>
+        <TableCell><DeliverySummary item={item} /></TableCell>
         <TableCell><p className="assets-truncate" title={item.source.name}>{item.source.name}</p><p className="assets-secondary assets-truncate" title={item.source.license_name ?? undefined}>{item.source.license_name || '许可待确认'}</p></TableCell>
         <TableCell className="assets-date">{formatDate(item.latest_version?.acquired_at ?? item.asset.created_at)}</TableCell>
       </TableRow>})}</TableBody>

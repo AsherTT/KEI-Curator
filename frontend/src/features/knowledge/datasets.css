@@ -1,0 +1,27 @@
+.knowledge-dataset-select, .knowledge-dataset-form, .knowledge-dataset-workspace { min-width: 0; }
+.knowledge-dataset-select [data-slot="native-select-wrapper"],
+.knowledge-dataset-form [data-slot="native-select-wrapper"] { width: 100%; }
+.knowledge-dataset-form {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 16px 18px;
+  border: 1px solid var(--portal-line);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f9fbfc, #f4f7fa);
+}
+.knowledge-dataset-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 12px; }
+.knowledge-dataset-workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.knowledge-dataset-cards, .knowledge-dataset-list { display: grid; min-width: 0; gap: 12px; }
+.knowledge-dataset-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); }
+.knowledge-dataset-member { display: grid; min-width: 0; border: 1px solid var(--portal-line); border-radius: 10px; overflow: hidden; }
+.knowledge-dataset-image { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--muted); }
+.knowledge-dataset-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.knowledge-dataset-member-details { display: grid; gap: 6px; padding: 12px; justify-items: start; min-width: 0; }
+.knowledge-dataset-pages { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 820px) {
+  .knowledge-dataset-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  .knowledge-dataset-filter { grid-template-columns: minmax(0, 1fr); }
+}

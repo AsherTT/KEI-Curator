@@ -32,6 +32,9 @@ function SourceEditor({ source }: { source: SourceRead }) {
         queryClient.invalidateQueries({ queryKey: ['sources'] }),
         queryClient.invalidateQueries({ queryKey: ['catalog'] }),
         queryClient.invalidateQueries({ queryKey: ['versions'] }),
+        queryClient.invalidateQueries({ queryKey: ['subscriptions'] }),
+        queryClient.invalidateQueries({ queryKey: ['subscription'] }),
+        queryClient.invalidateQueries({ queryKey: ['derived-releases'] }),
       ]);
     },
   });

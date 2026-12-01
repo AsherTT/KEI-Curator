@@ -97,9 +97,9 @@ test('资料章节锚点刷新可用且首页无旧Three画布', async ({ page }
 })
 test('Portal七模块可导航，手机菜单选择后关闭', async ({ page }) => {
   const modules = [
-    ['来源与订阅', 'sources'], ['获取与更新 规划', 'acquisition'],
+    ['来源与订阅', 'sources'], ['获取与更新', 'acquisition'],
     ['加工与质量', 'quality'], ['运行保障 规划', 'operations'],
-    ['资产库', 'assets'], ['知识与数据服务 规划', 'knowledge'], ['Curator 规划', 'curator'],
+    ['资产库', 'assets'], ['知识与数据服务', 'knowledge'], ['Curator 规划', 'curator'],
   ]
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 })

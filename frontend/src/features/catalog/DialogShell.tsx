@@ -9,16 +9,17 @@ type Props = {
   title: string;
   subtitle?: ReactNode;
   onClose: () => void;
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
   busy?: boolean;
   className?: string;
   children: ReactNode;
 };
 
-export function DialogShell({ title, subtitle, onClose, busy = false, className = '', children }: Props) {
+export function DialogShell({ title, subtitle, onClose, onEscapeKeyDown, busy = false, className = '', children }: Props) {
   const [opener] = useState(() => document.activeElement);
   return <Dialog open onOpenChange={open => { if (!open && !busy) onClose(); }}>
     <DialogContent showCloseButton={false} aria-busy={busy} className={cn('max-h-[90svh] overflow-y-auto sm:max-w-4xl', className)}
-      onEscapeKeyDown={event => { if (busy) event.preventDefault(); }}
+      onEscapeKeyDown={event => { if (busy) event.preventDefault(); else onEscapeKeyDown?.(event); }}
       onInteractOutside={event => { if (busy) event.preventDefault(); }}
       onCloseAutoFocus={event => {
         event.preventDefault();

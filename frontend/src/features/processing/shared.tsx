@@ -43,7 +43,7 @@ export function useRequestKey() {
 }
 
 export async function refreshProcessing(client: QueryClient) {
-  await Promise.all(['processing-runs', 'processing-run', 'release-state', 'derived-releases', 'catalog', 'versions', 'sources'].map(key => client.invalidateQueries({ queryKey: [key] })))
+  await Promise.all(['processing-runs', 'processing-run', 'release-state', 'pending-reviews', 'derived-releases', 'catalog', 'versions', 'sources'].map(key => client.invalidateQueries({ queryKey: [key] })))
   client.removeQueries({ queryKey: ['review-content'] })
 }
 

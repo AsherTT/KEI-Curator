@@ -21,14 +21,40 @@ export type ReviewRequirement = Schemas['ReviewRequirement']
 export type ReviewScope = Schemas['ReviewScope']
 export type ReviewRequest = Schemas['ReviewRequest']
 export type ReviewRead = Schemas['ReviewRead']
+export type ReviewTodo = Schemas['ReviewTodo']
 export type PublishRequest = Schemas['PublishRequest']
 export type ReleaseRead = Schemas['ReleaseRead']
 export type CatalogItem = Schemas['AssetSummary']
 export type CatalogPage = Schemas['AssetPage']
+export type Subscription = Schemas['SubscriptionRead']
+export type SubscriptionCreate = Schemas['SubscriptionCreate']
+export type SubscriptionCheck = Schemas['SubscriptionCheckRead']
+export type Acquisition = Schemas['AcquisitionRead']
+export type AcquisitionSummary = Schemas['AcquisitionSummary']
+export type SubscriptionOptions = Schemas['SubscriptionOptionsRead']
+export type CitationRead = Schemas['CitationRead']
+export type DocumentSearch = Schemas['DocumentSearch']
+export type IndexBuild = Schemas['IndexBuild']
+export type PublishedTable = Schemas['PublishedTable']
+export type TableQuery = Schemas['TableQuery']
+export type TableFilter = Schemas['TableFilter']
+export type TableResult = Schemas['TableResult']
+export type TableCell = Schemas['TableCell']
+export type PublishedDataset = Schemas['PublishedDataset']
+export type DatasetMember = Schemas['DatasetMember']
+export type DatasetFilter = Schemas['DatasetFilter']
+export type DatasetQuery = Schemas['DatasetQuery']
+export type DatasetDelivery = Schemas['DatasetDelivery']
+export type DatasetResult = Schemas['DatasetResult']
+export type CuratorRequest = Schemas['CuratorRequest']
+export type CuratorTask = Schemas['CuratorTask']
+export type CuratorEvidence = NonNullable<Schemas['CuratorResult']['evidence']>[number]
 export type CatalogFilters = {
   q?: string
   kind?: AssetRead['kind']
   status?: VersionRead['status'] | 'empty'
+  asset_id?: string
+  source_id?: string
   limit?: number
   offset?: number
 }
@@ -148,15 +174,139 @@ function saveBlob(blob: Blob, filename: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
+export async function downloadCuratorEvidence(task: CuratorTask): Promise<void> {
+  const path = `/api/v1/curator/tasks/${encodeURIComponent(task.id)}/evidence/${encodeURIComponent(task.step_id)}`
+  const response = await checked(await fetch(path, { cache: 'no-store' }))
+  const digest = response.headers.get('X-Content-SHA256') ?? ''
+  const length = response.headers.get('Content-Length') ?? ''
+  const byteSize = Number(length)
+  if (
+    !/^[0-9a-f]{64}$/.test(digest) || !/^\d+$/.test(length) || !Number.isSafeInteger(byteSize) || byteSize < 1 ||
+    response.headers.get('Content-Type')?.split(';', 1)[0] !== 'application/json' ||
+    !/^attachment(?:;|$)/i.test(response.headers.get('Content-Disposition') ?? '')
+  ) {
+    await response.body?.cancel()
+    throw new ApiError(503, '固定证据响应无效，已停止下载。')
+  }
+  saveBlob(await verifyBlob(await response.blob(), digest, byteSize), `kei-curator-${task.step_id}.json`)
+}
+
+export async function downloadCitation(id: string): Promise<void> {
+  const response = await checked(await fetch(`/api/v1/knowledge/citations/${encodeURIComponent(id)}/download`, { cache: 'no-store' }))
+  const digest = response.headers.get('X-Content-SHA256') ?? ''
+  const length = response.headers.get('Content-Length') ?? ''
+  const byteSize = Number(length)
+  if (
+    !/^[0-9a-f]{64}$/.test(digest) || !/^\d+$/.test(length) || byteSize < 1 || byteSize > 64 * 1024 ||
+    response.headers.get('Content-Type')?.split(';', 1)[0] !== 'application/json' ||
+    !/^attachment(?:;|$)/i.test(response.headers.get('Content-Disposition') ?? '')
+  ) {
+    await response.body?.cancel()
+    throw new ApiError(503, '引用清单响应无效，已停止下载。')
+  }
+  saveBlob(await verifyBlob(await response.blob(), digest, byteSize), `kei-citation-${id}.json`)
+}
+
+export async function downloadTable(target: string, query: TableQuery, format: 'csv' | 'json'): Promise<void> {
+  const path = `/api/v1/knowledge/tables/${encodeURIComponent(target)}/download?format=${format}`
+  const response = await checked(await fetch(path, { cache: 'no-store', ...json('POST', query) }))
+  const digest = response.headers.get('X-Content-SHA256') ?? ''
+  const length = response.headers.get('Content-Length') ?? ''
+  const byteSize = Number(length)
+  const media = format === 'csv' ? 'text/csv' : 'application/json'
+  if (
+    !/^[0-9a-f]{64}$/.test(digest) || !/^\d+$/.test(length) || !Number.isSafeInteger(byteSize) || byteSize < 1 ||
+    response.headers.get('Content-Type')?.split(';', 1)[0] !== media ||
+    !/^attachment(?:;|$)/i.test(response.headers.get('Content-Disposition') ?? '')
+  ) {
+    await response.body?.cancel()
+    throw new ApiError(503, '表格交付响应无效，已停止下载。')
+  }
+  saveBlob(await verifyBlob(await response.blob(), digest, byteSize), `kei-table-${target}.${format}`)
+}
+
+export function datasetMemberUrl(target: string, member: string): string {
+  return `/api/v1/knowledge/datasets/${encodeURIComponent(target)}/members/${encodeURIComponent(member)}`
+}
+
+export async function downloadDatasetMember(target: string, member: DatasetMember): Promise<void> {
+  const response = await checked(await fetch(datasetMemberUrl(target, member.id) + '?download=true', { cache: 'no-store' }))
+  const media = response.headers.get('Content-Type')?.split(';', 1)[0]
+  if (
+    response.headers.get('X-Content-SHA256') !== member.content_sha256 ||
+    response.headers.get('Content-Length') !== String(member.byte_size) ||
+    !/^attachment(?:;|$)/i.test(response.headers.get('Content-Disposition') ?? '') ||
+    (media !== 'image/png' && media !== 'image/jpeg')
+  ) {
+    await response.body?.cancel()
+    throw new ApiError(503, '图片响应与发布记录不一致，已停止下载。')
+  }
+  const filename = member.path.split('/').at(-1) || `kei-image-${member.id}`
+  saveBlob(await verifyBlob(await response.blob(), member.content_sha256, member.byte_size), filename)
+}
+
+export async function downloadDataset(target: string, selection: DatasetDelivery): Promise<void> {
+  const path = `/api/v1/knowledge/datasets/${encodeURIComponent(target)}/download`
+  const response = await checked(await fetch(path, { cache: 'no-store', ...json('POST', selection) }))
+  const digest = response.headers.get('X-Content-SHA256') ?? ''
+  const length = response.headers.get('Content-Length') ?? ''
+  const byteSize = Number(length)
+  if (
+    !/^[0-9a-f]{64}$/.test(digest) || !/^\d+$/.test(length) || byteSize < 1 || byteSize > 66 * 1024 ** 2 ||
+    response.headers.get('Content-Type')?.split(';', 1)[0] !== 'application/json' ||
+    !/^attachment(?:;|$)/i.test(response.headers.get('Content-Disposition') ?? '')
+  ) {
+    await response.body?.cancel()
+    throw new ApiError(503, '数据集清单响应无效，已停止下载。')
+  }
+  saveBlob(await verifyBlob(await response.blob(), digest, byteSize), `kei-dataset-${target}.json`)
+}
+
 export const api = {
+  openCuratorSession: async () => { await checked(await fetch('/api/v1/curator/session', { method: 'POST', cache: 'no-store' })) },
+  requestData: (body: CuratorRequest) => request<CuratorTask>('/curator/tasks', json('POST', body)),
+  getDataTask: (id: string, signal?: AbortSignal) => request<CuratorTask>(`/curator/tasks/${encodeURIComponent(id)}`, { signal }),
+  cancelDataTask: (task: CuratorTask) => request<CuratorTask>(`/curator/tasks/${encodeURIComponent(task.id)}/cancel/${encodeURIComponent(task.step_id)}`, { method: 'POST' }),
+  publishedTables: (signal?: AbortSignal) => request<PublishedTable[]>('/knowledge/tables', { signal }),
+  tableQuery: (target: string, query: TableQuery, signal?: AbortSignal) =>
+    request<TableResult>(`/knowledge/tables/${encodeURIComponent(target)}/query`, { ...json('POST', query), signal }),
+  publishedDatasets: (signal?: AbortSignal) => request<PublishedDataset[]>('/knowledge/datasets', { signal }),
+  datasetQuery: (target: string, query: DatasetQuery, signal?: AbortSignal) =>
+    request<DatasetResult>(`/knowledge/datasets/${encodeURIComponent(target)}/query`, { ...json('POST', query), signal }),
   catalog(filters: CatalogFilters, signal?: AbortSignal): Promise<CatalogPage> {
     const params = new URLSearchParams()
     for (const [key, value] of Object.entries(filters)) if (value !== undefined && value !== '') params.set(key, String(value))
     return request(`/catalog/assets?${params}`, { signal })
   },
   sources: () => allPages<SourceRead>('/sources'),
+  searchDocuments: (q: string, signal?: AbortSignal) =>
+    request<DocumentSearch>(`/knowledge/documents?${new URLSearchParams({ q })}`, { signal }),
+  citation: (id: string, signal?: AbortSignal) =>
+    request<CitationRead>(`/knowledge/citations/${encodeURIComponent(id)}`, { signal }),
+  rebuildDocumentIndex: () => request<IndexBuild>('/knowledge/index/rebuild', { method: 'POST' }),
   createSource: (input: SourceInput) => request<SourceRead>('/sources', json('POST', input)),
   updateApproval: (id: string, input: SourceApproval) => request<SourceRead>(`/sources/${id}/approval`, json('PATCH', input)),
+  subscriptionOptions: (signal?: AbortSignal) => request<SubscriptionOptions>('/subscriptions/options', { signal }),
+  subscriptions: (offset: number, limit: number, signal?: AbortSignal) => request<Subscription[]>(`/subscriptions?limit=${limit}&offset=${offset}`, { signal }),
+  subscription: (id: string, signal?: AbortSignal) => request<Subscription>(`/subscriptions/${encodeURIComponent(id)}`, { signal }),
+  createSubscription: (input: SubscriptionCreate, key: string) => request<Subscription>('/subscriptions', json('POST', input, key)),
+  updateSubscription: (id: string, enabled: boolean) => request<Subscription>(`/subscriptions/${encodeURIComponent(id)}`, json('PATCH', { enabled })),
+  checks: (id: string, offset: number, limit: number, signal?: AbortSignal) =>
+    request<SubscriptionCheck[]>(`/subscriptions/${encodeURIComponent(id)}/checks?limit=${limit}&offset=${offset}`, { signal }),
+  requestCheck: (id: string, key: string) => request<SubscriptionCheck>(`/subscriptions/${encodeURIComponent(id)}/checks`, json('POST', {}, key)),
+  retryCheck: (id: string) => request<SubscriptionCheck>(`/subscription-checks/${encodeURIComponent(id)}/retry`, { method: 'POST' }),
+  acquisitions(offset: number, limit: number, subscriptionId?: string, signal?: AbortSignal) {
+    const params = new URLSearchParams({ offset: String(offset), limit: String(limit) })
+    if (subscriptionId) params.set('subscription_id', subscriptionId)
+    return request<AcquisitionSummary[]>(`/acquisition-tasks?${params}`, { signal })
+  },
+  recoverableAcquisitions: (limit: number, signal?: AbortSignal) =>
+    request<AcquisitionSummary[]>('/acquisition-tasks?' + new URLSearchParams({ limit: String(limit), needs_recovery: 'true' }), { signal }),
+  pendingReviews: (limit: number, signal?: AbortSignal) =>
+    request<ReviewTodo[]>('/processing-reviews/pending?' + new URLSearchParams({ limit: String(limit) }), { signal }),
+  acquisition: (id: string, signal?: AbortSignal) => request<Acquisition>(`/acquisition-tasks/${encodeURIComponent(id)}`, { signal }),
+  requestAcquisition: (id: string) => request<Acquisition>(`/acquisition-tasks/${encodeURIComponent(id)}/acquire`, { method: 'POST' }),
+  version: (id: string, signal?: AbortSignal) => request<VersionRead>(`/versions/${encodeURIComponent(id)}`, { signal }),
   createAsset: (input: AssetInput) => request<AssetRead>('/assets', json('POST', input)),
   versions: (id: string) => allPages<VersionRead>(`/assets/${id}/versions`),
   publicationHistory: (id: string) => request<PublicationEventRead[]>(`/versions/${id}/publication-history`),

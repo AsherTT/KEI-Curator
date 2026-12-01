@@ -42,10 +42,21 @@ export function EvidenceCanvas({ artifact, target }: { artifact: ProcessingArtif
   const bytes = new TextEncoder().encode(content)
   const limited = bytes.length > 64 * 1024
   const text = new TextDecoder().decode(bytes.subarray(0, 64 * 1024), { stream: limited })
-  useEffect(() => { if (target && !query.isFetching && located?.found) focus.current?.focus() }, [target, query.isFetching, located?.found])
+  useEffect(() => {
+    const node = focus.current
+    if (!target || query.isFetching || !located?.found || !node) return
+    node.focus({ preventScroll: true })
+    const pane = node.closest<HTMLElement>('[data-evidence-scroll]')
+    if (!pane) return
+    const position = node.getBoundingClientRect()
+    const viewport = pane.getBoundingClientRect()
+    if (position.top < viewport.top || position.bottom > viewport.bottom) {
+      pane.scrollTop += position.top - viewport.top - 12
+    }
+  }, [target, query.isFetching, located?.found])
   return <section className="processing-evidence" aria-label="内部核对证据">
-    <div className="processing-evidence-note">内部受控证据 · 已校验完整响应的大小与 SHA-256。只呈现文本与结构数据，不执行 HTML；原件需另行对照。</div>
-    {query.isFetching ? <Skeleton className="h-72 w-full" /> : query.isError ? <ReadError error={query.error} retry={() => void query.refetch()} /> : <>
+    {query.isPending || query.isFetching ? <div role="status" aria-label="正在读取核对证据"><Skeleton className="h-72 w-full" /></div> : query.isError ? <ReadError error={query.error} retry={() => void query.refetch()} /> : <>
+      <div className="processing-evidence-note">受控核对证据 · 大小与 SHA-256 校验通过。原件在资产详情对照。</div>
       {target && <div className="processing-location-result" role="status"><p>{target.label} · JSON 指针 {target.pointer}</p>{located?.found ? <pre ref={focus} tabIndex={-1} aria-label="已定位的结构化证据" className="processing-located-node">{JSON.stringify(located.value, null, 2).slice(0, 64 * 1024)}</pre> : <p>当前产物没有此节点。请查看完整定位与原始检查报告，不将此范围视为已核实。</p>}</div>}
       {isJson && <WorkbookTable value={parsed} />}
       <pre aria-label={`${artifact.name} 核对原文`} className="processing-source-text">{text}</pre>

@@ -43,7 +43,7 @@ export function PortalImportTrend({ items }: { items: CatalogItem[] }) {
       <path d={`${line} L ${right} ${bottom} L ${left} ${bottom} Z`} fill={`url(#${gradientId})`} />
       <path d={smoothPath(coordinates(available))} fill="none" stroke="var(--portal-chart-secondary)" strokeWidth="1.6" strokeDasharray="6 4" />
       <path d={line} fill="none" stroke="var(--portal-accent-strong)" strokeWidth="2.5" />
-      {points.map(([x, y], index) => <g key={index}><circle cx={x} cy={y} r="2.5" fill="var(--portal-accent-strong)" stroke="#fff" strokeWidth="2" /><text x={x} y={size.height - 6} textAnchor="middle">{dates[index].getMonth() + 1}/{dates[index].getDate()}</text></g>)}
+      {points.map(([x, y], index) => <g key={index}><circle cx={x} cy={y} r="2.5" fill="var(--portal-accent-strong)" stroke="#fff" strokeWidth="2" /><text x={x} y={size.height - 6} textAnchor={index === points.length - 1 ? "end" : "middle"}>{dates[index].getMonth() + 1}/{dates[index].getDate()}</text></g>)}
     </svg>
   </div>
 }

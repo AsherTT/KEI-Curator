@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Papa from 'papaparse';
+import { DeliverySummary } from './DeliverySummary';
 import { api, errorMessage } from '../../api/client';
 import type { CatalogItem, SourceRead, VersionRead } from '../../api/client';
 import { DialogShell } from './DialogShell';
@@ -21,7 +22,7 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 
-type Props = { item: CatalogItem; onClose: () => void; initialSection?: Section; presentation?: 'dialog' | 'inspector' };
+type Props = { item: CatalogItem; onClose: () => void; initialSection?: Section; initialVersionId?: string; presentation?: 'dialog' | 'inspector' };
 type Section = 'preview' | 'versions' | 'quality';
 
 function VersionState({ version }: { version: VersionRead }) {
@@ -148,17 +149,17 @@ function VersionActions({ version, source }: { version: VersionRead; source: Sou
   );
 }
 
-export function AssetDetail({ item, onClose, initialSection = 'preview', presentation = 'dialog' }: Props) {
+export function AssetDetail({ item, onClose, initialSection = 'preview', initialVersionId, presentation = 'dialog' }: Props) {
   const versionSelectId = useId();
   const queryClient = useQueryClient();
   const versions = useQuery({ queryKey: ['versions', item.asset.id], queryFn: () => api.versions(item.asset.id) });
   const sources = useQuery({ queryKey: ['sources'], queryFn: () => api.sources() });
   const busy = useIsMutating({ mutationKey: ['version-action', item.asset.id] }) > 0;
   const [section, setSection] = useState<Section>(initialSection);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialVersionId ?? null);
   const [importOpen, setImportOpen] = useState(false);
   const list = [...(versions.data ?? [])].sort((a, b) => b.number - a.number);
-  const selected = list.find((version) => version.id === selectedId) ?? list[0];
+  const selected = selectedId ? list.find((version) => version.id === selectedId) : list[0];
   const source = sources.data?.find((candidate) => candidate.id === item.asset.source_id) ?? item.source;
   const sourceAllowed = source.approved_for_use && Boolean(source.license_name?.trim());
   const deliverable = sourceAllowed ? list.find((version) => version.download_allowed) : undefined;
@@ -174,14 +175,16 @@ export function AssetDetail({ item, onClose, initialSection = 'preview', present
   return (
     <Container title={item.asset.name} subtitle={<><span>{source.name}</span><span>{item.asset.kind === 'table' ? '表格' : item.asset.kind === 'image' ? '图片' : '文本'}</span></>} onClose={onClose} busy={busy}>
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <p>最新版本：{list[0] ? `v${list[0].number}（${statusNames[list[0].status]}）` : versions.isPending ? '正在读取…' : '尚未导入'}</p>
-        <p>当前可获取：{deliverable ? `v${deliverable.number}` : versions.isPending ? '正在读取…' : '暂无'}</p>
+        <p>最新原件：{list[0] ? `v${list[0].number}（${statusNames[list[0].status]}）` : versions.isPending ? '正在读取…' : '尚未导入'}</p>
+        <p>可获取原件：{versions.isError || sources.isError ? '暂时无法核实' : deliverable ? `v${deliverable.number}` : versions.isPending ? '正在读取…' : '暂无'}</p>
+        {item.derived_delivery && sourceAllowed && <DeliverySummary item={{ ...item, source, deliverable_version: null }} />}
         <Button variant="outline" size="sm" type="button" onClick={() => setImportOpen(true)} disabled={busy}>导入新版本</Button>
         <Button variant="ghost" size="sm" type="button" onClick={() => void refresh()} disabled={busy || refreshing}>{refreshing ? '正在刷新…' : '刷新资料状态'}</Button>
       </div>
       <p className="text-sm text-muted-foreground">在其它页面或接口更新了许可与版本？刷新后查看最新状态。</p>
       {versions.isPending ? <p role="status">正在读取版本…</p> : null}
       {versions.isError ? <Alert variant="destructive"><AlertDescription><p>{errorMessage(versions.error)}</p><Button variant="outline" type="button" onClick={() => void versions.refetch()} disabled={versions.isFetching}>重试读取版本</Button></AlertDescription></Alert> : null}
+      {versions.isSuccess && list.length > 0 && selectedId && !selected ? <Alert><AlertDescription><p>此资产没有指定的版本。</p><Button type="button" size="sm" variant="outline" onClick={() => setSelectedId(null)}>查看最新版本</Button></AlertDescription></Alert> : null}
       {!versions.isPending && !versions.isError && list.length === 0 ? <Empty className="border"><EmptyHeader><EmptyTitle role="heading" aria-level={3}>还没有导入版本</EmptyTitle><EmptyDescription>导入文件后，这里会显示原件、质量检查和版本记录。</EmptyDescription></EmptyHeader><EmptyContent><Button type="button" onClick={() => setImportOpen(true)}>导入第一个版本</Button></EmptyContent></Empty> : null}
       {selected ? <>
         <div className="flex flex-wrap items-end justify-between gap-3"><Field className="w-auto min-w-52"><FieldLabel htmlFor={versionSelectId}>当前查看版本</FieldLabel><NativeSelect id={versionSelectId} value={selected.id} disabled={busy} onChange={event => setSelectedId(event.target.value)}>{list.map(version => <NativeSelectOption key={version.id} value={version.id}>v{version.number}，{statusNames[version.status]}{version.download_allowed ? '，可获取' : ''}</NativeSelectOption>)}</NativeSelect></Field><VersionState version={selected} /></div>
