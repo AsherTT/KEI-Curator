@@ -72,8 +72,12 @@ def asset_catalog(
     status: CatalogStatus | None = None,
     limit: PageLimit = 24,
     offset: PageOffset = 0,
+    asset_id: UUID | None = None,
+    source_id: UUID | None = None,
 ) -> AssetPage:
-    return catalog.asset_catalog(q, kind, status, limit, offset)
+    return catalog.asset_catalog(
+        q, kind, status, limit, offset, asset_id=asset_id, source_id=source_id
+    )
 
 
 @router.get("/assets/{asset_id}", response_model=AssetRead)

@@ -3,8 +3,10 @@
 import hashlib
 import io
 import json
+import tempfile
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from uuid import UUID
 
 import pytest
@@ -34,14 +36,22 @@ def registered_attempt(
     asset: str | None = None,
     key: str = "first",
     raw_kind: str = "image",
+    workbook: dict | None = None,
+    annotation_package: bytes | None = None,
+    annotation_dataset: dict | None = None,
 ) -> dict:
     """独立构造当前真实报告schema；这些是领域测试数据，不是parser实测结果。"""
     if asset is None:
         source, asset = prepare(client, kind=raw_kind)
     else:
         source = client.get(f"/api/v1/assets/{asset}").json()["source_id"]
-    original = f"固定输入-{key}".encode()
-    version = upload(client, asset, original, key=key).json()
+    original = (
+        annotation_package
+        if annotation_package is not None
+        else f"固定输入-{key}".encode()
+    )
+    metadata = {"filename": "sample.zip"} if annotation_package is not None else {}
+    version = upload(client, asset, original, key=key, **metadata).json()
     if parser == "detection-package":
         version_name, rule = "1", "m3-detection-1"
         config = {
@@ -95,6 +105,8 @@ def registered_attempt(
             ),
             "annotation-quality.json": ("annotation_quality", report),
         }
+        if annotation_dataset is not None:
+            files["detection-dataset.json"] = ("detection_dataset", annotation_dataset)
     elif parser == "xlsx-semantic":
         version_name, rule = "3.1.5", "m3-xlsx-1"
         config = {
@@ -155,6 +167,11 @@ def registered_attempt(
             ),
             "table-quality.json": ("table_quality", report),
         }
+        if workbook is not None:
+            files["workbook.json"] = (
+                "workbook_cells",
+                {**workbook, "source": {"sha256": version["content_sha256"]}},
+            )
     else:
         version_name, rule = "2.150.0", "m3-pdf-1"
         config = {"ocr_mode": "off", "max_pages": 10, "timeout_seconds": 180}
@@ -312,6 +329,36 @@ def publish(client: TestClient, item: dict, review: dict | None = None) -> dict:
     return response.json()
 
 
+def test_pending_reviews_track_decision_publish_and_source_permission(
+    client: TestClient, database: Engine
+) -> None:
+    item = registered_attempt(client, database, "xlsx-semantic")
+
+    def todos() -> list:
+        response = client.get("/api/v1/processing-reviews/pending", params={"limit": 1})
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    (row,) = todos()
+    assert row["run_id"] == item["run_id"]
+    assert row["version_id"] == item["version"]["id"]
+    assert row["attempt_id"] == item["attempt_id"]
+    assert row["action"] == "review"
+    review = approve(client, item)
+    assert todos()[0]["action"] == "publish"
+    publish(client, item, review)
+    assert todos() == []
+
+    later = registered_attempt(client, database, "xlsx-semantic", key="later")
+    assert todos()[0]["attempt_id"] == later["attempt_id"]
+    response = client.patch(
+        f"/api/v1/sources/{later['source_id']}/approval",
+        json={"approved_for_use": False},
+    )
+    assert response.status_code == 200
+    assert todos() == []
+
+
 def alter_report(client: TestClient, database: Engine, item: dict, change) -> None:
     with Session(database) as session, session.begin():
         attempt = session.get(ProcessingAttempt, UUID(item["attempt_id"]))
@@ -347,6 +394,12 @@ def test_fixed_release_bundle_keeps_raw_quarantined_and_preserves_reports(
     assert current["automatic_status"] == "passed", current
     released = publish(client, item)
     assert released["download_allowed"]
+    (summary,) = client.get(
+        "/api/v1/catalog/assets", params={"asset_id": item["asset_id"]}
+    ).json()["items"]
+    assert summary["deliverable_version"] is None
+    assert summary["derived_delivery"]["release_id"] == released["id"]
+    assert summary["derived_delivery"]["version_id"] == item["version"]["id"]
     response = client.get(f"/api/v1/derived-releases/{released['id']}/download")
     assert response.status_code == 200
     assert hashlib.sha256(response.content).hexdigest() == released["zip_sha256"]
@@ -374,6 +427,30 @@ def test_fixed_release_bundle_keeps_raw_quarantined_and_preserves_reports(
         client.get(f"/api/v1/versions/{item['version']['id']}").json()["status"]
         == "quarantined"
     )
+
+
+def test_release_work_stays_in_configured_storage(
+    client: TestClient, database: Engine, monkeypatch
+) -> None:
+    item = registered_attempt(client, database)
+    storage = client.app.state.catalog.blobs.root
+    temporary_directory = tempfile.TemporaryDirectory
+    used = []
+
+    def isolated_work(*args, **kwargs):
+        directory = Path(kwargs["dir"]).resolve()
+        if not directory.is_relative_to(storage):
+            raise PermissionError("打包不能写入配置存储之外的共享目录。")
+        used.append(directory)
+        return temporary_directory(*args, **kwargs)
+
+    monkeypatch.setattr(tempfile, "TemporaryDirectory", isolated_work)
+    released = publish(client, item)
+    assert released["download_allowed"]
+    response = client.get(f"/api/v1/derived-releases/{released['id']}/download")
+    assert response.status_code == 200
+    assert hashlib.sha256(response.content).hexdigest() == released["zip_sha256"]
+    assert used and all(not any(directory.iterdir()) for directory in used)
 
 
 @pytest.mark.parametrize(
@@ -553,6 +630,10 @@ def test_revoke_source_blocks_both_review_content_and_published_zip_but_history_
     )
     history = client.get(f"/api/v1/assets/{item['asset_id']}/derived-releases").json()
     assert history[0]["id"] == released["id"] and not history[0]["download_allowed"]
+    (summary,) = client.get(
+        "/api/v1/catalog/assets", params={"asset_id": item["asset_id"]}
+    ).json()["items"]
+    assert summary["derived_delivery"] is None
 
 
 @pytest.mark.parametrize("damage", ["input", "artifact", "zip", "review"])
@@ -621,6 +702,10 @@ def test_withdrawal_keeps_first_reason_and_bad_new_run_does_not_hide_old(
     assert (
         client.get(f"/api/v1/derived-releases/{old['id']}/download").status_code == 409
     )
+    (summary,) = client.get(
+        "/api/v1/catalog/assets", params={"asset_id": first["asset_id"]}
+    ).json()["items"]
+    assert summary["derived_delivery"] is None
 
 
 def test_concurrent_publish_same_key_keeps_one_fixed_release(

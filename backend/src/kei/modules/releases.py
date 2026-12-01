@@ -10,11 +10,11 @@ import zipfile
 from dataclasses import dataclass
 from datetime import UTC
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Literal, cast
 from uuid import UUID, uuid4
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy import Select, func, select
+from sqlalchemy.orm import Session, aliased, sessionmaker
 
 from kei.adapters.blobs import BlobIntegrityError, BlobStore
 from kei.adapters.database import (
@@ -37,6 +37,7 @@ from kei.contracts.releases import (
     ReviewRequest,
     ReviewRequirement,
     ReviewScope,
+    ReviewTodo,
     RunReleaseState,
 )
 from kei.modules.catalog import Catalog
@@ -560,6 +561,85 @@ class Releases:
             blocked_reasons=blockers,
         )
 
+    def pending(self, limit: int) -> list[ReviewTodo]:
+        current = aliased(ProcessingAttempt)
+        last_attempt = (
+            select(ProcessingAttempt.id)
+            .where(ProcessingAttempt.run_id == ProcessingRun.id)
+            .order_by(ProcessingAttempt.number.desc())
+            .limit(1)
+            .correlate(ProcessingRun)
+            .scalar_subquery()
+        )
+        ranked = (
+            select(
+                current.id.label("attempt_id"),
+                Asset.name.label("asset_name"),
+                current.finished_at,
+                func.row_number()
+                .over(
+                    partition_by=AssetVersion.id,
+                    order_by=(current.finished_at.desc().nulls_last(), current.id),
+                )
+                .label("rank"),
+            )
+            .join(ProcessingRun, ProcessingRun.id == current.run_id)
+            .join(AssetVersion, AssetVersion.id == ProcessingRun.version_id)
+            .join(Asset, Asset.id == AssetVersion.asset_id)
+            .join(Source, Source.id == Asset.source_id)
+            .where(
+                current.id == last_attempt,
+                current.status == "succeeded",
+                Source.approved_for_use.is_(True),
+                func.length(func.btrim(Source.license_name)) > 0,
+            )
+            .subquery()
+        )
+        has_release = (
+            select(DerivedRelease.id)
+            .where(DerivedRelease.attempt_id == ranked.c.attempt_id)
+            .exists()
+        )
+        candidates = cast(
+            Select[UUID, str],
+            select(ranked.c.attempt_id, ranked.c.asset_name)
+            .where(ranked.c.rank == 1, ~has_release)
+            .order_by(ranked.c.finished_at.desc().nulls_last(), ranked.c.attempt_id),
+        )
+        todos: list[ReviewTodo] = []
+        with self.sessions() as session:
+            for attempt_id, asset_name in session.execute(
+                candidates.execution_options(yield_per=32)
+            ):
+                context = self._context(session, attempt_id)
+                if self._release(session, attempt_id):
+                    continue
+                problems, requirements = self._assessment(context)
+                if problems or self._access_blockers(session, context):
+                    continue
+                latest = self._reviews(session, attempt_id)
+                decision = latest[-1] if latest else None
+                action: Literal["review", "publish"] = "review"
+                if decision and decision.evidence_sha256 == digest(
+                    self._snapshot(context, requirements)
+                ):
+                    if decision.decision == "rejected":
+                        continue
+                    action = "publish"
+                todos.append(
+                    ReviewTodo(
+                        asset_id=context.version.asset_id,
+                        asset_name=asset_name,
+                        version_id=context.version.id,
+                        run_id=context.run.id,
+                        attempt_id=attempt_id,
+                        action=action,
+                    )
+                )
+                if len(todos) == limit:
+                    break
+        return todos
+
     def state(self, run_id: UUID) -> RunReleaseState:
         with self.sessions() as session:
             if session.get(ProcessingRun, run_id) is None:
@@ -653,7 +733,7 @@ class Releases:
         content = encoded(manifest) + b"\n"
         if len(content) > MAX_MANIFEST:
             raise ReleaseError(413, "发布清单超过1MiB。")
-        root = Path("E:/Codex存储/KEICurator-data/release-work")
+        root = self.blobs.root / "release-work"
         root.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=root, prefix="release-") as work:
             path = Path(work) / "delivery.zip"

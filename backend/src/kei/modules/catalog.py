@@ -6,11 +6,21 @@ from pathlib import Path
 from typing import Literal, cast
 from uuid import UUID
 
-from sqlalchemy import case, func, select
+from sqlalchemy import Connection, Select, case, func, select
 from sqlalchemy.orm import Session, aliased, sessionmaker
 
 from kei.adapters.blobs import BlobStore
-from kei.adapters.database import Asset, AssetVersion, PublicationEvent, Source
+from kei.adapters.database import (
+    Asset,
+    AssetVersion,
+    DerivedRelease,
+    DocumentCitation,
+    ProcessingAttempt,
+    ProcessingRun,
+    PublicationEvent,
+    Source,
+)
+from kei.adapters.leases import require_lease
 from kei.contracts.catalog import (
     AssetInput,
     AssetKind,
@@ -18,6 +28,7 @@ from kei.contracts.catalog import (
     AssetRead,
     AssetSummary,
     CatalogStatus,
+    DerivedDeliverySummary,
     ImportMetadata,
     PublicationEventRead,
     QualityReport,
@@ -108,6 +119,9 @@ class Catalog:
         status: CatalogStatus | None,
         limit: int,
         offset: int,
+        *,
+        asset_id: UUID | None = None,
+        source_id: UUID | None = None,
     ) -> AssetPage:
         latest = aliased(AssetVersion)
         deliverable = aliased(AssetVersion)
@@ -175,10 +189,19 @@ class Catalog:
         if status is not None:
             query = query.where(latest_status == status)
             count = count.where(latest_status == status)
+        if asset_id is not None:
+            query = query.where(Asset.id == asset_id)
+            count = count.where(Asset.id == asset_id)
+        if source_id is not None:
+            query = query.where(Asset.source_id == source_id)
+            count = count.where(Asset.source_id == source_id)
         with self.sessions() as session:
             total = session.scalar(count) or 0
             rows = session.execute(
                 query.order_by(Asset.created_at, Asset.id).limit(limit).offset(offset)
+            ).all()
+            derived = self._derived_deliveries(
+                session, [row[0].id for row in rows if self._source_allowed(row[1])]
             )
             items = []
             for row in rows:
@@ -195,6 +218,7 @@ class Catalog:
                 items.append(
                     AssetSummary(
                         asset=AssetRead.model_validate(asset),
+                        derived_delivery=derived.get(asset.id),
                         source=SourceRead.model_validate(source),
                         latest_version=(
                             self._version_read(last, source, action)
@@ -209,6 +233,89 @@ class Catalog:
                     )
                 )
             return AssetPage(items=items, total=total, limit=limit, offset=offset)
+
+    @staticmethod
+    def _derived_deliveries(
+        session: Session, asset_ids: list[UUID]
+    ) -> dict[UUID, DerivedDeliverySummary]:
+        """Select publication metadata; opening a result rechecks access and bytes."""
+        if not asset_ids:
+            return {}
+        last_action = (
+            select(PublicationEvent.action)
+            .where(PublicationEvent.version_id == AssetVersion.id)
+            .order_by(PublicationEvent.id.desc())
+            .limit(1)
+            .correlate(AssetVersion)
+            .scalar_subquery()
+        )
+        citation = (
+            select(DocumentCitation.id)
+            .where(
+                DocumentCitation.release_id == DerivedRelease.id,
+                DocumentCitation.input_sha256 == DerivedRelease.manifest_sha256,
+            )
+            .order_by(DocumentCitation.position, DocumentCitation.id)
+            .limit(1)
+            .correlate(DerivedRelease)
+            .scalar_subquery()
+        )
+        query = (
+            select(
+                AssetVersion.asset_id,
+                AssetVersion.id.label("version_id"),
+                AssetVersion.number,
+                DerivedRelease.id.label("release_id"),
+                citation.label("citation_id"),
+                func.row_number()
+                .over(
+                    partition_by=AssetVersion.asset_id,
+                    order_by=(
+                        AssetVersion.number.desc(),
+                        DerivedRelease.published_at.desc(),
+                        DerivedRelease.id,
+                    ),
+                )
+                .label("rank"),
+            )
+            .join_from(
+                AssetVersion, ProcessingRun, ProcessingRun.version_id == AssetVersion.id
+            )
+            .join(ProcessingAttempt, ProcessingAttempt.run_id == ProcessingRun.id)
+            .join(DerivedRelease, DerivedRelease.attempt_id == ProcessingAttempt.id)
+            .join(Asset, Asset.id == AssetVersion.asset_id)
+            .join(Source, Source.id == Asset.source_id)
+            .where(
+                AssetVersion.asset_id.in_(asset_ids),
+                Source.approved_for_use.is_(True),
+                func.length(func.btrim(Source.license_name)) > 0,
+                ProcessingAttempt.status == "succeeded",
+                DerivedRelease.withdrawn_at.is_(None),
+                last_action.is_distinct_from("withdrawn"),
+            )
+            .subquery()
+        )
+        fields = query.c
+        # SQLAlchemy loses the column types at the ranked subquery boundary.
+        latest = cast(
+            Select[UUID, UUID, int, UUID, UUID | None],
+            select(
+                fields.asset_id,
+                fields.version_id,
+                fields.number,
+                fields.release_id,
+                fields.citation_id,
+            ).where(fields.rank == 1),
+        )
+        return {
+            asset: DerivedDeliverySummary(
+                version_id=version,
+                version_number=number,
+                release_id=release,
+                citation_id=citation_id,
+            )
+            for asset, version, number, release, citation_id in session.execute(latest)
+        }
 
     def get_asset(self, asset_id: UUID) -> AssetRead:
         with self.sessions() as session:
@@ -279,13 +386,24 @@ class Catalog:
         )
 
     def import_version(
-        self, asset_id: UUID, content: bytes, key: str, metadata: ImportMetadata
+        self,
+        asset_id: UUID,
+        content: bytes,
+        key: str,
+        metadata: ImportMetadata,
+        *,
+        require_source_allowed: bool = False,
+        connection: Connection | None = None,
     ) -> VersionRead:
         if not re.fullmatch(r"[A-Za-z0-9._:-]{1,128}", key):
             raise CatalogError(422, "幂等键格式无效。")
         if len(content) > self.max_upload_bytes:
             raise CatalogError(413, "文件超过上传大小限制。")
-        with self.sessions() as session:
+        sessions = self.sessions
+        if connection is not None:
+            require_lease(connection)
+            sessions = sessionmaker(connection, expire_on_commit=False)
+        with sessions() as session:
             kind = cast(AssetKind, self._asset(session, asset_id).kind)
         digest = self.blobs.write(content)
         published_at = metadata.source_published_at
@@ -299,8 +417,16 @@ class Catalog:
             json.dumps({"hash": digest, **fields}, sort_keys=True).encode("utf-8")
         ).hexdigest()
         media_type, quality = inspect_content(content, kind)
-        with self.sessions.begin() as session:
-            self._asset(session, asset_id, lock=True)
+        if connection is not None:
+            require_lease(connection)
+        with sessions.begin() as session:
+            asset = self._asset(session, asset_id, lock=True)
+            if require_source_allowed:
+                source = session.scalar(
+                    select(Source).where(Source.id == asset.source_id).with_for_update()
+                )
+                if source is None or not self._source_allowed(source):
+                    raise CatalogError(403, "来源许可不允许获取原件。")
             existing = session.scalar(
                 select(AssetVersion).where(
                     AssetVersion.asset_id == asset_id,

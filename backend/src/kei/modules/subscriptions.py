@@ -6,14 +6,17 @@ import json
 import re
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
+from datetime import date, datetime
 from typing import Any, Literal, cast
 from uuid import UUID
 
 from pydantic import TypeAdapter, ValidationError
-from sqlalchemy import Connection, Engine, create_engine, select, text
+from sqlalchemy import Connection, Engine, select
 from sqlalchemy.orm import Session, sessionmaker
-from sqlalchemy.pool import NullPool
 
+from kei.acquisition.backoff import cooling_down, defer_source
+from kei.acquisition.official import RESOURCES
+from kei.acquisition.roboflow import ERRORS as ROBOFLOW_ERRORS
 from kei.adapters.database import (
     AcquisitionTask,
     Asset,
@@ -24,12 +27,18 @@ from kei.adapters.database import (
     UpstreamObservation,
     utc_now,
 )
+from kei.adapters.leases import advisory_lease, lease_key, require_lease
 from kei.contracts.subscriptions import (
     AcquisitionTaskRead,
     CheckAttemptRead,
     CheckResult,
     CheckStatus,
+    HttpSnapshot,
     ObservationRead,
+    RoboflowSnapshot,
+    RoboflowTarget,
+    Snapshot,
+    SnapshotStatus,
     SubscriptionCheckRead,
     SubscriptionCreate,
     SubscriptionRead,
@@ -44,6 +53,7 @@ FailureCode = Literal[
     "connector_unavailable", "upstream_unavailable", "rate_limited", "invalid_result"
 ]
 MESSAGES = {
+    **ROBOFLOW_ERRORS,
     "connector_unavailable": "来源连接器尚未接入，本次未完成外部检查。",
     "upstream_unavailable": "上游暂不可用，检查点未推进，可请求重试。",
     "rate_limited": "上游限制请求，本步不自动调度重试，检查点保持不变。",
@@ -51,6 +61,12 @@ MESSAGES = {
     "checker_failed": "来源检查失败，未保存部分结果，检查点保持不变。",
     "source_not_allowed": "来源许可或资产归属不允许本次检查。",
     "checkpoint_changed": "订阅检查点已推进，不能提交旧检查的结果。",
+    "access_denied": "官方来源拒绝访问，本步不会自动重试。",
+    "upstream_not_found": "受控官方资源暂不存在。",
+    "invalid_response": "官方响应未通过完整性、表示或大小检查。",
+    "unsafe_redirect": "重定向超出受控官方来源范围。",
+    "request_timeout": "官方请求超时，检查点未推进。",
+    "file_too_large": "上游目标文件超过本连接器大小限制，未获取原件，检查点保持不变。",
 }
 
 
@@ -61,9 +77,10 @@ class SubscriptionError(Exception):
 
 
 class CheckFailure(Exception):
-    def __init__(self, code: FailureCode) -> None:
+    def __init__(self, code: str, retry_not_before: datetime | None = None) -> None:
         super().__init__(code)
         self.code = code
+        self.retry_not_before = retry_not_before
 
 
 def _digest(value: dict[str, Any]) -> str:
@@ -77,15 +94,72 @@ def _key(value: str) -> None:
         raise SubscriptionError(422, "幂等键格式无效。")
 
 
+def daily_check_key(day: date) -> str:
+    return f"daily/{day.isoformat()}"
+
+
 def _page(limit: int, offset: int) -> None:
     if not 1 <= limit <= 100 or offset < 0:
         raise SubscriptionError(422, "分页范围无效。")
 
 
+def _snapshot_view(
+    raw: dict[str, Any] | None,
+    target: SubscriptionTarget,
+    revision: str,
+    representation: str,
+    *,
+    observation: bool = False,
+) -> tuple[Snapshot | None, SnapshotStatus]:
+    if raw is None:
+        return None, "invalid" if isinstance(target, RoboflowTarget) else "not_saved"
+    try:
+        if isinstance(target, RoboflowTarget):
+            rf = RoboflowSnapshot.model_validate(raw)
+            if not rf.matches(target, revision, representation) or (
+                observation and rf.package is not None
+            ):
+                return None, "invalid"
+            return rf, "pending" if rf.package is None else "available"
+        snapshot = HttpSnapshot.model_validate(raw)
+        if not observation and (
+            revision != "sha256-" + snapshot.content_sha256
+            or representation != "original"
+        ):
+            return None, "invalid"
+        return snapshot, "available"
+    except ValueError:
+        return None, "invalid"
+
+
+def _observation_view(
+    observation: UpstreamObservation, target: dict[str, Any]
+) -> ObservationRead:
+    snapshot, status = _snapshot_view(
+        observation.snapshot,
+        TARGET.validate_python(target),
+        observation.revision,
+        observation.representation,
+        observation=True,
+    )
+    return ObservationRead(
+        id=observation.id,
+        check_id=observation.check_id,
+        acquisition_task_id=observation.acquisition_task_id,
+        revision=observation.revision,
+        representation=observation.representation,
+        snapshot=snapshot,
+        snapshot_status=status,
+        upstream_updated_at=observation.upstream_updated_at,
+        observed_at=observation.observed_at,
+    )
+
+
 class Subscriptions:
-    def __init__(self, engine: Engine) -> None:
+    def __init__(self, engine: Engine, *, roboflow_configured: bool = False) -> None:
         self.engine = engine
         self.sessions = sessionmaker(engine, expire_on_commit=False)
+        self.roboflow_configured = roboflow_configured
 
     @staticmethod
     def _sub(session: Session, identity: UUID, lock: bool = False) -> Subscription:
@@ -135,9 +209,69 @@ class Subscriptions:
         if not cls._allowed(session, sub, lock=True):
             raise SubscriptionError(403, MESSAGES["source_not_allowed"])
 
+    @staticmethod
+    def _hf_target_configured(session: Session, sub: Subscription) -> bool:
+        """HF 目标是否已可执行：来源绑定 HF、契约合法、资产种类相容。
+
+        与 OfficialAcquisitions._hf_target 使用同一组判据；此处不查网络，
+        只表示配置自洽，不代表上游健康。
+        """
+        from kei.acquisition import huggingface
+        from kei.contracts.subscriptions import HuggingFaceTarget
+
+        source = session.get(Source, sub.source_id)
+        asset = session.get(Asset, sub.asset_id)
+        if source is None or asset is None or asset.source_id != source.id:
+            return False
+        if not huggingface.origin_matches(source.origin_url):
+            return False
+        try:
+            target = HuggingFaceTarget.model_validate(sub.target)
+        except ValueError:
+            return False
+        return asset.kind == huggingface.asset_kind_for(target.path)
+
+    @staticmethod
+    def _roboflow_target(session: Session, sub: Subscription) -> RoboflowTarget | None:
+        try:
+            target = RoboflowTarget.model_validate(sub.target)
+        except ValueError:
+            return None
+        source = session.get(Source, sub.source_id)
+        asset = session.get(Asset, sub.asset_id)
+        origin = f"https://universe.roboflow.com/{target.workspace}/{target.project}"
+        if (
+            source is None
+            or source.origin_url not in (origin, origin + "/")
+            or asset is None
+            or asset.source_id != source.id
+            or asset.kind != "image"
+        ):
+            return None
+        return target
+
     def _subscription_view(
         self, session: Session, sub: Subscription
     ) -> SubscriptionRead:
+        source = session.get(Source, sub.source_id)
+        asset = session.get(Asset, sub.asset_id)
+        resource = RESOURCES.get(str(sub.target.get("resource", "")))
+        configured = bool(
+            sub.target.get("kind") == "official_http"
+            and resource is not None
+            and source is not None
+            and source.origin_url == resource.origin_url
+            and asset is not None
+            and asset.kind == resource.asset_kind
+        )
+        if not configured and sub.target.get("kind") == "huggingface":
+            # HF 是否就绪跟随与获取侧同一判定，避免读模型与实际能力不一致。
+            configured = self._hf_target_configured(session, sub)
+        if not configured and sub.target.get("kind") == "roboflow":
+            configured = (
+                self.roboflow_configured
+                and self._roboflow_target(session, sub) is not None
+            )
         return SubscriptionRead(
             id=sub.id,
             source_id=sub.source_id,
@@ -151,20 +285,31 @@ class Subscriptions:
             last_checked_at=sub.last_checked_at,
             created_at=sub.created_at,
             source_allowed=self._allowed(session, sub),
-            connector_status="not_connected",
+            connector_status="ready" if configured else "not_connected",
+            source_name=source.name if source is not None else None,
+            asset_name=asset.name if asset is not None else None,
+            source_retry_not_before=(
+                source.acquisition_retry_not_before if source is not None else None
+            ),
         )
 
     @staticmethod
     def _task_view(task: AcquisitionTask) -> AcquisitionTaskRead:
+        target = TARGET.validate_python(task.target)
+        snapshot, snapshot_status = _snapshot_view(
+            task.snapshot, target, task.revision, task.representation
+        )
         return AcquisitionTaskRead(
             id=task.id,
             subscription_id=task.subscription_id,
-            target=TARGET.validate_python(task.target),
+            target=target,
             revision=task.revision,
             representation=task.representation,
             upstream_updated_at=task.upstream_updated_at,
             status=cast(Literal["discovered"], task.status),
             created_at=task.created_at,
+            snapshot=snapshot,
+            snapshot_status=snapshot_status,
         )
 
     def _check_view(
@@ -179,8 +324,12 @@ class Subscriptions:
         )
         if not attempts:
             raise SubscriptionError(409, "检查任务缺少尝试记录。")
-        observations = session.scalars(
-            select(UpstreamObservation)
+        observations = session.execute(
+            select(UpstreamObservation, AcquisitionTask.target)
+            .join(
+                AcquisitionTask,
+                AcquisitionTask.id == UpstreamObservation.acquisition_task_id,
+            )
             .where(UpstreamObservation.check_id == check.id)
             .order_by(UpstreamObservation.observed_at, UpstreamObservation.id)
         )
@@ -201,26 +350,18 @@ class Subscriptions:
                     finished_at=a.finished_at,
                     error_code=a.error_code,
                     error_message=a.error_message,
+                    retry_not_before=a.retry_not_before,
+                    scheduler_run_id=a.scheduler_run_id,
                 )
                 for a in attempts
             ],
-            observations=[
-                ObservationRead(
-                    id=o.id,
-                    check_id=o.check_id,
-                    acquisition_task_id=o.acquisition_task_id,
-                    revision=o.revision,
-                    representation=o.representation,
-                    upstream_updated_at=o.upstream_updated_at,
-                    observed_at=o.observed_at,
-                )
-                for o in observations
-            ],
+            observations=[_observation_view(row[0], row[1]) for row in observations],
         )
 
     def create(self, data: SubscriptionCreate, key: str) -> SubscriptionRead:
         _key(key)
-        fingerprint = _digest(data.model_dump(mode="json"))
+        # Keep legacy fingerprints for requests binding an existing asset.
+        fingerprint = _digest(data.model_dump(mode="json", exclude_none=True))
         target = data.target.model_dump(mode="json")
         target_sha = _digest(target)
         with self.sessions.begin() as session:
@@ -229,11 +370,6 @@ class Subscriptions:
             )
             if source is None:
                 raise SubscriptionError(404, "来源不存在。")
-            asset = session.get(Asset, data.asset_id)
-            if asset is None:
-                raise SubscriptionError(404, "目标资产不存在。")
-            if asset.source_id != source.id:
-                raise SubscriptionError(409, "订阅和目标资产必须属于同一来源。")
             if not Catalog._source_allowed(source):
                 raise SubscriptionError(403, MESSAGES["source_not_allowed"])
             existing = session.scalar(
@@ -246,6 +382,21 @@ class Subscriptions:
                 if existing.request_digest != fingerprint:
                     raise SubscriptionError(409, "幂等键已用于不同的订阅请求。")
                 return self._subscription_view(session, existing)
+            if data.asset_id is None:
+                asset = Asset(
+                    source_id=source.id,
+                    name=data.new_asset_name,
+                    kind=self._new_asset_kind(source, data.target),
+                )
+                session.add(asset)
+                session.flush()
+            else:
+                existing_asset = session.get(Asset, data.asset_id)
+                if existing_asset is None:
+                    raise SubscriptionError(404, "目标资产不存在。")
+                if existing_asset.source_id != source.id:
+                    raise SubscriptionError(409, "订阅和目标资产必须属于同一来源。")
+                asset = existing_asset
             if (
                 session.scalar(
                     select(Subscription.id).where(
@@ -272,6 +423,25 @@ class Subscriptions:
             session.add(sub)
             session.flush()
             return self._subscription_view(session, sub)
+
+    @staticmethod
+    def _new_asset_kind(source: Source, target: SubscriptionTarget) -> str:
+        if target.kind == "official_http":
+            resource = RESOURCES.get(target.resource)
+            if resource and resource.origin_url == source.origin_url:
+                return resource.asset_kind
+        elif target.kind == "huggingface":
+            from kei.acquisition import huggingface
+
+            if huggingface.origin_matches(source.origin_url):
+                return huggingface.asset_kind_for(target.path)
+        else:
+            origin = (
+                f"https://universe.roboflow.com/{target.workspace}/{target.project}"
+            )
+            if source.origin_url in (origin, origin + "/"):
+                return "image"
+        raise SubscriptionError(422, "来源与目标资源不相容，请重新选择。")
 
     def list(self, limit: int = 50, offset: int = 0) -> builtins.list[SubscriptionRead]:
         _page(limit, offset)
@@ -301,9 +471,21 @@ class Subscriptions:
 
     def create_check(self, subscription_id: UUID, key: str) -> SubscriptionCheckRead:
         _key(key)
+        return self._create_check(subscription_id, key, daily=False)
+
+    def create_daily_check(
+        self, subscription_id: UUID, day: date
+    ) -> SubscriptionCheckRead:
+        return self._create_check(subscription_id, daily_check_key(day), daily=True)
+
+    def _create_check(
+        self, subscription_id: UUID, key: str, *, daily: bool
+    ) -> SubscriptionCheckRead:
         with self.sessions.begin() as session:
             sub = self._sub(session, subscription_id, lock=True)
             self._require_allowed(session, sub)
+            if daily and (sub.schedule != "daily" or not sub.enabled):
+                raise SubscriptionError(409, "订阅当前没有启用每日检查。")
             existing = session.scalar(
                 select(SubscriptionCheck).where(
                     SubscriptionCheck.subscription_id == sub.id,
@@ -386,6 +568,8 @@ class Subscriptions:
             sub = self._sub(session, check.subscription_id, lock=True)
             self._require_allowed(session, sub)
             latest = self._latest(session, check.id)
+            if latest.retry_not_before and utc_now() < latest.retry_not_before:
+                raise SubscriptionError(409, "尚未到上游允许的重试时间。")
             if check.checkpoint_revision != sub.checkpoint_revision:
                 raise SubscriptionError(409, MESSAGES["checkpoint_changed"])
             if latest.status == "queued":
@@ -417,37 +601,12 @@ class Subscriptions:
 
     @contextmanager
     def _execution_lock(self, subscription_id: UUID) -> Iterator[Connection]:
-        key = int.from_bytes(
-            hashlib.blake2b(
-                b"subscription-check:" + subscription_id.bytes, digest_size=8
-            ).digest(),
-            signed=True,
-        )
-        engine = create_engine(
-            self.engine.url,
-            poolclass=NullPool,
-            hide_parameters=True,
-            connect_args={"connect_timeout": 3},
-        )
-        try:
-            with engine.connect() as connection:
-                acquired = connection.scalar(
-                    text("SELECT pg_try_advisory_lock(:key)"), {"key": key}
-                )
-                connection.commit()
-                if not acquired:
-                    raise SubscriptionError(409, "已有执行者持有该订阅检查。")
-                try:
-                    yield connection
-                finally:
-                    if not connection.invalidated:
-                        connection.rollback()
-                        connection.execute(
-                            text("SELECT pg_advisory_unlock(:key)"), {"key": key}
-                        )
-                        connection.commit()
-        finally:
-            engine.dispose()
+        with advisory_lease(
+            self.engine, lease_key(b"subscription-check:", subscription_id)
+        ) as connection:
+            if connection is None:
+                raise SubscriptionError(409, "已有执行者持有该订阅检查。")
+            yield connection
 
     def _subscription_id(self, check_id: UUID) -> UUID:
         with self.sessions() as session:
@@ -471,7 +630,11 @@ class Subscriptions:
                 return self._check_view(session, check)
 
     def execute(
-        self, check_id: UUID, checker: Checker | None = None
+        self,
+        check_id: UUID,
+        checker: Checker | None = None,
+        *,
+        scheduler_run_id: UUID | None = None,
     ) -> SubscriptionCheckRead:
         with self._execution_lock(self._subscription_id(check_id)) as connection:
             with Session(connection, expire_on_commit=False) as session:
@@ -483,13 +646,21 @@ class Subscriptions:
                         return self._check_view(session, check)
                     if attempt.status != "queued":
                         raise SubscriptionError(409, "检查未排队，请先恢复或请求重试。")
-                    attempt.status, attempt.started_at = "running", utc_now()
                     permitted = self._allowed(session, sub, lock=True)
                     current = sub.checkpoint_revision == check.checkpoint_revision
+                    if permitted and current and cooling_down(session, sub.source_id):
+                        raise SubscriptionError(429, MESSAGES["rate_limited"])
+                    attempt.status, attempt.started_at = "running", utc_now()
+                    attempt.scheduler_run_id = scheduler_run_id
                     target = TARGET.validate_python(sub.target)
+                    if isinstance(target, RoboflowTarget):
+                        permitted = (
+                            permitted and self._roboflow_target(session, sub) == target
+                        )
                     frozen_target = target.model_dump(mode="json")
                     checkpoint = check.checkpoint_before
                 failure: str | None = None
+                retry_not_before: datetime | None = None
                 result: CheckResult | None = None
                 if not permitted:
                     failure = "source_not_allowed"
@@ -500,18 +671,34 @@ class Subscriptions:
                         if checker is None:
                             raise CheckFailure("connector_unavailable")
                         result = CheckResult.model_validate(checker(target, checkpoint))
+                        for version in result.versions:
+                            snapshot = version.snapshot
+                            if isinstance(target, RoboflowTarget):
+                                if not isinstance(
+                                    snapshot, RoboflowSnapshot
+                                ) or not snapshot.matches(
+                                    target, version.revision, version.representation
+                                ):
+                                    raise CheckFailure("invalid_result")
+                            elif isinstance(snapshot, RoboflowSnapshot):
+                                raise CheckFailure("invalid_result")
                     except CheckFailure as error:
                         failure = (
                             error.code if error.code in MESSAGES else "checker_failed"
                         )
+                        retry_not_before = error.retry_not_before
                     except (ValidationError, ValueError, TypeError):
                         failure = "invalid_result"
                     except Exception:
                         failure = "checker_failed"
+                require_lease(connection)
                 session.expire_all()
                 with session.begin():
                     sub = self._sub(session, check.subscription_id, lock=True)
-                    if not self._allowed(session, sub, lock=True):
+                    if not self._allowed(session, sub, lock=True) or (
+                        isinstance(target, RoboflowTarget)
+                        and self._roboflow_target(session, sub) != target
+                    ):
                         failure = "source_not_allowed"
                     elif sub.checkpoint_revision != check.checkpoint_revision:
                         failure = "checkpoint_changed"
@@ -519,6 +706,9 @@ class Subscriptions:
                     if failure is not None:
                         attempt.status, attempt.error_code = "failed", failure
                         attempt.error_message = MESSAGES[failure]
+                        attempt.retry_not_before = retry_not_before
+                        if retry_not_before is not None:
+                            defer_source(session, sub.source_id, retry_not_before)
                     else:
                         assert result is not None
                         added = 0
@@ -539,6 +729,11 @@ class Subscriptions:
                                     representation=version.representation,
                                     upstream_updated_at=version.upstream_updated_at,
                                     status="discovered",
+                                    snapshot=(
+                                        version.snapshot.model_dump(mode="json")
+                                        if version.snapshot
+                                        else None
+                                    ),
                                 )
                                 session.add(task)
                                 session.flush()
@@ -551,6 +746,11 @@ class Subscriptions:
                                     representation=version.representation,
                                     upstream_updated_at=version.upstream_updated_at,
                                     observed_at=finished,
+                                    snapshot=(
+                                        version.snapshot.model_dump(mode="json")
+                                        if version.snapshot
+                                        else None
+                                    ),
                                 )
                             )
                         sub.checkpoint, sub.checkpoint_revision = (

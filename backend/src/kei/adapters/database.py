@@ -8,12 +8,13 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
     UniqueConstraint,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -23,6 +24,27 @@ def utc_now() -> datetime:
 
 class Base(DeclarativeBase):
     pass
+
+
+class CuratorTaskRecord(Base):
+    __tablename__ = "curator_tasks"
+    __table_args__ = (
+        UniqueConstraint("project", "caller", "first_step", name="uq_curator_start"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    project: Mapped[str] = mapped_column(String(80))
+    caller: Mapped[str] = mapped_column(String(96))
+    first_step: Mapped[UUID]
+    step_id: Mapped[UUID]
+    submissions: Mapped[dict[str, str]] = mapped_column(JSONB)
+    model_calls: Mapped[int] = mapped_column(Integer)
+    deadline: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    state: Mapped[str] = mapped_column(String(16))
+    need: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    result: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    reason: Mapped[str | None] = mapped_column(Text)
+    usage: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
 
 
 class Source(Base):
@@ -39,6 +61,9 @@ class Source(Base):
     license_name: Mapped[str | None] = mapped_column(String(200))
     usage_notes: Mapped[str | None] = mapped_column(Text)
     approved_for_use: Mapped[bool] = mapped_column(Boolean, default=False)
+    acquisition_retry_not_before: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now
     )
@@ -238,6 +263,34 @@ class DerivedRelease(Base):
     withdrawal_reason: Mapped[str | None] = mapped_column(Text)
 
 
+class DocumentIndex(Base):
+    __tablename__ = "document_index"
+    __table_args__ = (CheckConstraint("slot = 1", name="document_index_singleton"),)
+
+    slot: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    generation: Mapped[UUID] = mapped_column()
+    indexer_version: Mapped[str] = mapped_column(String(40))
+    built_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class DocumentCitation(Base):
+    __tablename__ = "document_citations"
+    __table_args__ = (
+        Index("ix_document_citations_grams", "grams", postgresql_using="gin"),
+        Index("ix_document_citations_target", "version_id", "release_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    version_id: Mapped[UUID] = mapped_column(ForeignKey("asset_versions.id"))
+    release_id: Mapped[UUID | None] = mapped_column(ForeignKey("derived_releases.id"))
+    input_sha256: Mapped[str] = mapped_column(String(64))
+    position: Mapped[int] = mapped_column(Integer)
+    locator: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    excerpt: Mapped[str] = mapped_column(Text)
+    searchable: Mapped[str] = mapped_column(Text)
+    grams: Mapped[list[str]] = mapped_column(ARRAY(Text))
+
+
 class Subscription(Base):
     __tablename__ = "subscriptions"
     __table_args__ = (
@@ -322,6 +375,8 @@ class SubscriptionCheckAttempt(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     error_code: Mapped[str | None] = mapped_column(String(80))
     error_message: Mapped[str | None] = mapped_column(Text)
+    retry_not_before: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    scheduler_run_id: Mapped[UUID | None] = mapped_column()
 
 
 class AcquisitionTask(Base):
@@ -340,6 +395,7 @@ class AcquisitionTask(Base):
         ForeignKey("subscriptions.id"), index=True
     )
     target: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    snapshot: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     revision: Mapped[str] = mapped_column(String(200))
     representation: Mapped[str] = mapped_column(String(80))
     upstream_updated_at: Mapped[datetime | None] = mapped_column(
@@ -370,9 +426,40 @@ class UpstreamObservation(Base):
     )
     revision: Mapped[str] = mapped_column(String(200))
     representation: Mapped[str] = mapped_column(String(80))
+    snapshot: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     upstream_updated_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True)
     )
     observed_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now
     )
+
+
+class AcquisitionAttempt(Base):
+    __tablename__ = "acquisition_attempts"
+    __table_args__ = (
+        UniqueConstraint("task_id", "number", name="uq_acquisition_attempt_number"),
+        CheckConstraint("number > 0", name="acquisition_attempt_number"),
+        CheckConstraint(
+            "status IN ('queued','running','succeeded','failed','interrupted')",
+            name="acquisition_attempt_status",
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    task_id: Mapped[UUID] = mapped_column(
+        ForeignKey("acquisition_tasks.id"), index=True
+    )
+    number: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    error_message: Mapped[str | None] = mapped_column(Text)
+    asset_version_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("asset_versions.id")
+    )
+    roboflow_export_state: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    scheduler_run_id: Mapped[UUID | None] = mapped_column()

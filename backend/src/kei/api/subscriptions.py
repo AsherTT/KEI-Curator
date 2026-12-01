@@ -4,10 +4,13 @@ from uuid import UUID
 from fastapi import APIRouter, Body, Depends, Header, Query, Request
 from pydantic import BaseModel, ConfigDict
 
+from kei.acquisition.official import RESOURCES
 from kei.contracts.subscriptions import (
     AcquisitionTaskRead,
+    OfficialResourceRead,
     SubscriptionCheckRead,
     SubscriptionCreate,
+    SubscriptionOptionsRead,
     SubscriptionRead,
     SubscriptionUpdate,
 )
@@ -46,6 +49,22 @@ def list_subscriptions(
     subscriptions: SubscriptionDep, limit: Limit = 50, offset: Offset = 0
 ) -> list[SubscriptionRead]:
     return subscriptions.list(limit, offset)
+
+
+@router.get("/subscriptions/options", response_model=SubscriptionOptionsRead)
+def subscription_options(subscriptions: SubscriptionDep) -> SubscriptionOptionsRead:
+    return SubscriptionOptionsRead(
+        official_resources=[
+            OfficialResourceRead(
+                key=resource.key,
+                origin_url=resource.origin_url,
+                filename=resource.filename,
+                asset_kind=resource.asset_kind,
+            )
+            for resource in RESOURCES.values()
+        ],
+        roboflow_configured=subscriptions.roboflow_configured,
+    )
 
 
 @router.get("/subscriptions/{subscription_id}", response_model=SubscriptionRead)

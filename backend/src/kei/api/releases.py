@@ -12,6 +12,7 @@ from kei.contracts.releases import (
     ReleaseRead,
     ReviewRead,
     ReviewRequest,
+    ReviewTodo,
     RunReleaseState,
 )
 from kei.modules.releases import Releases
@@ -27,6 +28,14 @@ ReleasesDep = Annotated[Releases, Depends(releases_for)]
 IdempotencyKey = Annotated[
     str, Header(min_length=1, max_length=128, pattern=r"^[A-Za-z0-9._:-]+$")
 ]
+
+
+@router.get("/processing-reviews/pending", response_model=list[ReviewTodo])
+def pending_reviews(
+    releases: ReleasesDep,
+    limit: Annotated[int, Query(ge=1, le=20)] = 6,
+) -> list[ReviewTodo]:
+    return releases.pending(limit)
 
 
 @router.get("/processing-runs/{run_id}/release-state", response_model=RunReleaseState)

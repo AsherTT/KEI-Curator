@@ -57,6 +57,8 @@ def converted_files(
     work_root: Path,
     request: dict[str, Any],
     timeout_seconds: int,
+    *,
+    entrypoint: str = "convert.py",
 ) -> Iterator[tuple[Path, dict[str, Any], dict[str, Any]]]:
     """监督两个实际解析器共用的本地进程生命周期，返回尚未清理的结果目录。"""
     work_root.mkdir(parents=True, exist_ok=True)
@@ -91,7 +93,7 @@ def converted_files(
         )
         with (folder / "worker.log").open("wb") as log:
             process = subprocess.Popen(
-                [str(python), str(runtime_root / "convert.py"), work],
+                [str(python), str(runtime_root / entrypoint), work],
                 cwd=folder,
                 env=env,
                 stdout=log,

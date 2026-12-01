@@ -76,6 +76,15 @@ class AttemptReleaseState(BaseModel):
     release: ReleaseRead | None
 
 
+class ReviewTodo(BaseModel):
+    asset_id: UUID
+    asset_name: str
+    version_id: UUID
+    run_id: UUID
+    attempt_id: UUID
+    action: Literal["review", "publish"]
+
+
 class RunReleaseState(BaseModel):
     run_id: UUID
     attempts: list[AttemptReleaseState]

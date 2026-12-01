@@ -108,11 +108,19 @@ class VersionRead(BaseModel):
     download_allowed: bool
 
 
+class DerivedDeliverySummary(BaseModel):
+    release_id: UUID
+    version_id: UUID
+    version_number: int
+    citation_id: UUID | None
+
+
 class AssetSummary(BaseModel):
     asset: AssetRead
     source: SourceRead
     latest_version: VersionRead | None
     deliverable_version: VersionRead | None
+    derived_delivery: DerivedDeliverySummary | None = None
 
 
 class AssetPage(BaseModel):

@@ -1,0 +1,8 @@
+[project]
+name = "kei-dagster-runtime"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["dagster==1.13.31", "kei-curator"]
+
+[tool.uv.sources]
+kei-curator = { path = "..", editable = true }

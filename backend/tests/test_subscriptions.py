@@ -66,6 +66,71 @@ def create_check(
     return response.json()
 
 
+def test_first_subscription_creates_one_asset_under_concurrent_retry(
+    client: TestClient, database: Engine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = client.post(
+        "/api/v1/sources",
+        json={
+            "name": "首次订阅",
+            "origin_url": "https://huggingface.co",
+            "license_name": "样例许可",
+            "approved_for_use": True,
+        },
+    ).json()
+    body = {
+        "source_id": source["id"],
+        "new_asset_name": "月报",
+        "name": "检查月报",
+        "target": {"kind": "huggingface", "repo_id": "sample/monthly", "path": "a.csv"},
+    }
+
+    def save(payload: dict):
+        return client.post(
+            "/api/v1/subscriptions",
+            json=payload,
+            headers={"Idempotency-Key": "same-plan"},
+        )
+
+    def assets():
+        return client.get(
+            "/api/v1/catalog/assets", params={"source_id": source["id"]}
+        ).json()
+
+    wrong = {**body, "target": {"kind": "official_http", "resource": "bpe-2025-table"}}
+    assert save(wrong).status_code == 422
+    assert assets()["total"] == 0
+
+    def fail_after_insert(session, subscription):
+        assert subscription.id is not None and subscription.asset_id is not None
+        raise SubscriptionError(503, "模拟写入后失败")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            client.app.state.subscriptions, "_subscription_view", fail_after_insert
+        )
+        assert save(body).status_code == 503
+    assert assets()["total"] == 0
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        responses = list(pool.map(save, [body, body]))
+    assert [r.status_code for r in responses] == [201, 201]
+    assert responses[0].json() == responses[1].json()
+    assert save({**body, "new_asset_name": "另一份"}).status_code == 409
+    page = assets()
+    assert page["total"] == 1
+    assert page["items"][0]["asset"]["kind"] == "table"
+    assert page["items"][0]["latest_version"] is None
+    assert page["items"][0]["asset"]["id"] == responses[0].json()["asset_id"]
+    assert (
+        save({**body, "asset_id": responses[0].json()["asset_id"]}).status_code == 422
+    )
+    client.patch(
+        f"/api/v1/sources/{source['id']}/approval", json={"approved_for_use": False}
+    )
+    assert save(body).status_code == 403
+    assert_no_originals(database)
+
+
 def read_check(client: TestClient, check_id: str) -> dict:
     response = client.get(f"/api/v1/subscription-checks/{check_id}")
     assert response.status_code == 200, response.text

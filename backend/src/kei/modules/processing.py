@@ -131,7 +131,12 @@ class Processing:
                 if not version.original_filename.lower().endswith(".zip"):
                     raise ProcessingError(415, "标注加工需要文件名以.zip结尾的原件。")
                 try:
-                    runtime_revision = self.annotations.identity()
+                    runtime_revision = (
+                        self.annotations.roboflow_identity()
+                        if isinstance(data.config, AnnotationConfig)
+                        and data.config.roboflow_yolo_layout
+                        else self.annotations.identity()
+                    )
                 except DocumentError as exc:
                     raise ProcessingError(503, exc.detail) from exc
                 rule_version = ANNOTATION_RULE_VERSION

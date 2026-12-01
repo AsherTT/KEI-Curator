@@ -43,6 +43,9 @@ class AnnotationConfig(InputModel):
     timeout_seconds: StrictInt = Field(default=60, ge=1, le=120)
     coco_splits: dict[str, CocoSplit] = Field(default_factory=dict, max_length=10)
     yolo_yaml: str | None = Field(default=None, min_length=1, max_length=512)
+    roboflow_yolo_layout: Literal[True] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
     @model_validator(mode="after")
     def select_format(self) -> "AnnotationConfig":
@@ -52,6 +55,10 @@ class AnnotationConfig(InputModel):
             raise ValueError("COCO需要声明split与标注/图片位置，不混用YOLO配置。")
         if self.format == "yolo" and (self.coco_splits or self.yolo_yaml is None):
             raise ValueError("YOLO需要声明包内YAML位置，不混用COCO配置。")
+        if self.roboflow_yolo_layout and (
+            self.format != "yolo" or self.yolo_yaml != "data.yaml"
+        ):
+            raise ValueError("Roboflow路径适配仅用于根目录data.yaml的YOLO包。")
         return self
 
 
