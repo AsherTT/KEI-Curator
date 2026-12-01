@@ -1,6 +1,6 @@
 # 整体开发进度
 
-更新：2026-11-15。M1、M2及[M3已验收](stages/m3/codex-final-audit.md)。GLM全量/增量和双轴报告已由GPT复核；用户接受本次ZIP条目的Chromium替代验证，DSH环境问题保留。M4原型已获批准，[M4.1持久订阅与检查基础](stages/m4-1/spec.md)开发自检完成，当前`awaiting_glm`；真实连接器、持续取数和调度尚未接通，代码仍未提交。知识库、Curator与生产部署尚未建设，不按阶段数量计算百分比。
+本页记录已交付能力和验收证据索引（2026-11-17 整理）；当前候选、实际角色、门禁及下一合法动作统一维护于[当前状态](../collaboration/current-state.md)，不从历史节点推断当前可启动下一阶段。并行维护记录见 [H2 最终复核](stages/project-hardening/h2-codex-review-03.md)与 [H3 隔离修复交接](stages/project-hardening/h3-handoff.md)，不据此改变产品阶段门禁。
 
 ## 阶段进度
 
@@ -17,27 +17,30 @@
 | M3.3 XLSX | 独立测试及GPT报告复核通过 | 单元格原始XML与库解释、公式/已有缓存、格式/日期/合并/空值、单位/期间/外链线索；后端197、真实表格29及CLI链路通过 | 已完成报告复核；语义needs_review，未新增派生发布 |
 | M3.4 图片与标注集 | 小阶段已通过 | COCO/YOLO保真/引用/坐标/类别/split/重复检查，质量失败证据，JPEG诊断与历史规则保留 | 已通过报告复核；无派生发布 |
 | M3.5 质量发布贯通 | 随M3全量及增量验收通过 | 加工结果与问题、人工核对依据、固定派生清单发布/获取/撤回；原件发布及撤回历史 | 保留人工抽样与语义边界；DSH原始blocked不改写 |
-| M4 持续取数与订阅 | 原型已批准；M4.1 `awaiting_glm` | 持久订阅、检查/尝试/观察、固定待获取任务及CLI恢复；后端324项/前端15项开发自检通过 | GLM本步实测及GPT报告复核；再逐来源接入官方/HF/Roboflow，完成Dagster和正式UI，尚无真实持续采集服务 |
-| M5 知识库与数据服务 | 未开发 | 带引用检索、表格查询、图片/数据集筛选、固定版本交付 | 建索引、质量评估、重建和统一权限；当前没有生产知识库 |
-| M6 Curator数据Agent | 未开发 | 面向人工和其它Agent的数据工具；检索、查询与补采任务闭环 | 验证Deep Agents/LangGraph底座，接真实服务；取消、超时、预算与许可门禁 |
+| M4 持续取数与订阅 | 独立验收、技术复核和用户人审通过 | 官方来源、HF 与 Roboflow 的固定获取、日计划、限流恢复和订阅获取工作台 | 既有维护按阶段规则处理。[M4 最终复核](stages/m4-4/m4-final-review-2026-11-27.md) |
+| M5 知识库与数据服务 | 整阶段独立验收与技术复核通过，用户已授权继续 | 已发布文本和 PDF 的检索与固定引用、CSV 和 XLSX 查询交付、COCO 筛选、原图和固定清单 | [M5 人审材料](stages/m5/m5-human-review-2026-11-29.md) |
+| M6 Curator 对话取数 Agent | M6.1 独立验收和技术复核通过 | Portal 与业务 Agent 对话续答、检索已发布数据及固定证据交付 | M6.2 外部调查及受控获取。[M6.1 最终复核](stages/m6/m6-1-final-review.md) |
 | M7 部署与运行 | 未开发 | 先Docker，再K8s；身份授权、监控告警、备份恢复及升级验证 | 当前仅本机运行，尚未容器化或上线 |
 
 ## 七个产品模块的实际可用范围
 
 | 产品模块 | 现在真实具备 | 仍待实现 |
 |---|---|---|
-| 来源与订阅 | 来源、许可登记及批准/撤销；M4.1持久订阅/暂停/手动检查排队API已开发待验 | 真实来源检查、定期触发与正式订阅页面 |
-| 采集与更新 | 手工上传原件；M4.1检查尝试/固定发现任务及恢复基础已开发待验 | 官方/HF/Roboflow实际自动获取和版本更新 |
-| 加工与质量 | 基础完整性、隔离、运行/产物/血缘与PDF/XLSX/标注检查；M3.5人工核对及派生发布闭环已完成开发自检 | 后续扩展不覆盖本轮语义与浏览器边界，见[最终验收](stages/m3/codex-final-audit.md) |
+| 来源与订阅 | 来源许可、批准与撤销，持久订阅、暂停和检查，官方来源、HF 与 Roboflow 接入已验收 | 周期触发的独立验收、正式订阅页面 |
+| 采集与更新 | 手工导入、固定获取与恢复，Roboflow COCO/YOLO 原包及成员清单 | 持续调度的独立验收 |
+| 加工与质量 | 基础完整性、隔离、运行/产物/血缘与PDF/XLSX/标注检查；M3.5人工核对及派生发布闭环已完成开发自检 | [A「并排核对」前端布局](roadmap.md#加工与质量并排核对)已选定，待排期。现有语义与浏览器验收边界见[最终验收](stages/m3/codex-final-audit.md) |
 | 资产、版本与权限 | 固定原件/版本、坏新版保留旧可交付版、发布/撤回、许可门禁与下载 | 网络身份、多用户及更细权限 |
-| 知识库与数据服务 | 原件预览和受控下载 | 检索引用、查询、数据集筛选与交付 |
-| Curator数据Agent | 规划入口、首页固定演示 | 真实模型、工具和任务；首页演示不调用LLM |
+| 知识库与数据服务 | 文档检索与固定引用、已发布表格查询和交付、COCO 筛选与固定交付 | [整阶段技术复核](stages/m5/codex-review-candidate-02-2026-11-29.md) |
+| Curator数据Agent | 配置本机模型与授权后，从 Portal 或 Agent 工具发起、续答并交付固定证据 | 独立验收、外部来源调查和受控获取 |
 | 运维治理 | 本机脚本、基本健康检查与自检工具 | 调度监控、成本/告警、备份恢复及生产运维 |
 
-## 当前验收与下一步
+## 验收依据与当前入口
 
-M1、M2已验收。M3-UI对应candidate-02，DS复测日志为前端15、后端128、浏览器18；GPT核对报告、候选及必要证据后收口，详见[最终报告复核](stages/m3-ui/codex-final-audit.md)。历史DS接续开发、自测与本次对GPT补丁的复测分别保留，不外推全阶段独立性。
+[M1 最终复核](stages/m1/codex-retest-05-audit.md)、[M2 最终复核](stages/m2/codex-final-audit.md)、[M3 最终验收](stages/m3/codex-final-audit.md)、[M4.1 最终复核](stages/m4-1/codex-final-audit.md)及[M4.2a 授权代理复核](stages/m4-2a/deepseek-final-audit-03.md)记录各自真实对象、执行者和证据边界。原 GLM 署名与用户指定 DS 的历史差异按原报告说明，不回写身份。
 
-M3.2已完成独立测试及[GPT最终报告复核](stages/m3-2/codex-final-audit.md)；M3.1的[最终报告复核](stages/m3-1/codex-final-audit.md)记录采纳、驳回和定向验证依据，以及用户指定DS执行、原报告沿用GLM署名的情况。按用户2026-11-13最新要求，每个小阶段自检后保留未提交代码并停下，交GLM实际完成约定测试链路，测试及GPT报告复核通过后再继续。M3.3、M3.4已通过独立测试及GPT报告复核；M3.5及整个M3的GLM全量/增量实测、双轴审查和GPT报告复核已有记录，已按[最终验收](stages/m3/codex-final-audit.md)收口，DSH原始异常保留；具体门禁与替代验收者要求见[角色规则](../collaboration/roles-and-workflow.md#大阶段与小阶段)。涉及新增关键页面/流程，仍按已批准设计与用户参与边界执行。
+M4.2b/candidate-04 与 M4.2c/candidate-02 已通过独立实测及 GPT 复核。2026-11-24，M4.3/candidate-01 按用户指定的独立轮完成正式验收及 GPT 复核。M4.4/candidate-02 的三类真实上游均已有开发侧证据，正式独立验收见任务卡。[M4.2b 最终复核](stages/m4-2b/codex-final-audit-04.md) · [M4.2c 最终复核](stages/m4-2c/codex-final-audit-02.md) · [M4.3 最终复核](stages/m4-3/codex-final-review-2026-11-24.md) · [产品任务卡](../collaboration/current-state.md#当前产品任务)
 
-已有积累已按用户授权保存4条中文本地提交，未推送；M3.1～M3.5加工改动保持未提交。M4原型已批准，本步开发在[交接](stages/m4-1/handoff.md)后停止等待GLM；固定发现任务不表示下载已入队。正式采集/调度服务、Docker和K8s尚未实现。详细阶段顺序见[路线图](roadmap.md)。
+
+维护任务 H3、H4 已验收。H4/candidate-03 的正式入口 516 项、HF/CAS、XLSX 原生下载及同资产 COCO 新旧版本在独立测试与复核中通过。H5 量测已通过 GLM 独立复验及 GPT 复核，发布列表与发布事务改造暂缓。[H3 复核](stages/project-hardening/h3-codex-review-01.md) · [H4 最终复核](stages/project-hardening/h4-codex-review-06.md) · [H5 最终复核](stages/project-hardening/h5-codex-final-review-02.md)
+
+2026-11-18 H4 [GLM报告复核](stages/project-hardening/h4-codex-review-01.md)：采纳497后端/15前端/Chromium21及保护负例覆盖；正式PowerShell整入口、指定插件调用与实际视觉仍须按[增量交接](stages/project-hardening/h4-incremental-handoff-01.md)补验。原生会话已暴露bcdp工具，“插件缺失”结论不成立；保持awaiting_glm，不进入H5。

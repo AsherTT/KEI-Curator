@@ -1,15 +1,15 @@
 # 双轴代码审查报告（M3大阶段，未提交快照审查）
 
-> 依据 [.agents/skills/code-review/SKILL.md](../../../.agents/skills/code-review/SKILL.md)。审查结论不替代运行测试；两个轴线分别报告，不混排问题。
+> 依据 [.agents/skills/code-review/SKILL.md](../../../../.agents/skills/code-review/SKILL.md)。审查结论不替代运行测试；两个轴线分别报告，不混排问题。
 
-用户要求先验收未提交代码时，按 [项目未提交验收规则](../roles-and-workflow.md#未提交代码验收) 执行。无 HEAD 时下面 Git 固定点字段写“不存在”，记录基线/候选快照、清单与 `git diff --no-index`；这是明确的项目适配，不声称执行过三点 diff。
+用户要求先验收未提交代码时，按 [项目未提交验收规则](../../../collaboration/roles-and-workflow.md#未提交代码验收) 执行。无 HEAD 时下面 Git 固定点字段写“不存在”，记录基线/候选快照、清单与 `git diff --no-index`；这是明确的项目适配，不声称执行过三点 diff。
 
 ## 范围与前置核验
 
 - 审查角色（GLM / Deepseek）／实际模型版本／时间：**GLM**（本DSH会话，模型版本宿主未提供不虚构）；2026-11-15 00:12～00:30 执行，两轴子代理并行。
 - 是否参与该阶段开发；接替时原审查／本次实际审查范围：未参与M3.1～M3.5及视觉还原开发；本次为首次双轴审查，无接替。
 - 任务／分支／工作目录：M3大阶段（M3.1～M3.5+视觉修订candidate-02）；分支`codex/m3-processing`；工作目录`E:\Codex存储\KEICurator`。
-- 固定点及来源（缺失则先询问，不擅自选取）：Git基线`9a3dd7f9f08a322c6bd2f081483fe492d214b70d`，来源为[M3.5交接](../../development/stages/m3-5/handoff.md)固定对象及其确切源归档。
+- 固定点及来源（缺失则先询问，不擅自选取）：Git基线`9a3dd7f9f08a322c6bd2f081483fe492d214b70d`，来源为[M3.5交接](../m3-5/handoff.md)固定对象及其确切源归档。
 - baseSHA（固定点解析值）／merge-base SHA／headSHA：base=head=`9a3dd7f9f08a322c6bd2f081483fe492d214b70d`（全部实现未提交，HEAD即基线；无merge-base差异可取）。
 - 基线／候选快照路径、SHA-256 清单及实际 diff 命令（未提交阶段）：基线=`E:/Codex存储/KEICurator-audits/M3.5/base-9a3dd7f.zip`（SHA `546bf5fba0a810891dcd9ea8c7cae07617cc35db6faf33fde1be9e49990c0089`，652成员解压至`M3/independent-runtime/base-9a3dd7f/`）；候选=`E:/Codex存储/KEICurator-audits/M3-visual-fidelity/candidate-02/files`（manifest `48f326ba…`，本轮已1022/1022核对）。实际命令：`git diff --no-index <解压基线> <候选files>`（退出码1=有差异，符合预期）；全量531文件/51,731插入/3,550删除；聚焦实现167文件（docs/design-demos/.tmp除外）生成`impl-diff.patch`（459KB，`M3/independent-runtime/`）。
 - 固定点解析命令与结果：`git rev-parse 9a3dd7f…` = `9a3dd7f9f08a322c6bd2f081483fe492d214b70d`（HEAD一致）。
@@ -22,9 +22,9 @@
 
 ## 依据与执行
 
-- Spec 来源（依序查提交 issue 引用、指定路径、匹配的 docs/specs；均无则询问）：无提交（无issue引用）；用户指定路径——[M3总Spec](../../development/stages/m3/spec.md)、[M3.1](../m3-1/spec.md)～[M3.5](../m3-5/spec.md)各Spec、[M3视觉还原Spec（方案B修订版）](../m3-visual-fidelity/spec.md)、[方案B批准记录](../../design/direction-approved.md#方案b8898材质语言加重新构图2026-11-15)。
+- Spec 来源（依序查提交 issue 引用、指定路径、匹配的 docs/specs；均无则询问）：无提交（无issue引用）；用户指定路径——[M3总Spec](spec.md)、[M3.1](../m3-1/spec.md)～[M3.5](../m3-5/spec.md)各Spec、[M3视觉还原Spec（方案B修订版）](../m3-visual-fidelity/spec.md)、[方案B批准记录](../../../design/direction-approved.md)。
 - 用户明确无 Spec 时：不适用。
-- Standards 来源（包括存在的 CODING_STANDARDS.md、CONTRIBUTING.md 及相关约定）：不存在CODING_STANDARDS.md/CONTRIBUTING.md；采用[AGENTS.md](../../../AGENTS.md)（最小直接实现、E盘约束、不冒称测试）、[backend/README.md](../../../../backend/README.md)（HTTP只入队、worker隔离、门禁语义、内容寻址、成功历史不可篡改）、[frontend/README.md](../../../../frontend/README.md)（client.ts校验、示例隔离、无CDN、64KiB纯文本证据、下载SHA校验、撤回永久）。
+- Standards 来源（包括存在的 CODING_STANDARDS.md、CONTRIBUTING.md 及相关约定）：不存在CODING_STANDARDS.md/CONTRIBUTING.md；采用[AGENTS.md](../../../../AGENTS.md)（最小直接实现、E盘约束、不冒称测试）、[backend/README.md](../../../../backend/README.md)（HTTP只入队、worker隔离、门禁语义、内容寻址、成功历史不可篡改）、[frontend/README.md](../../../../frontend/README.md)（client.ts校验、示例隔离、无CDN、64KiB纯文本证据、下载SHA校验、撤回永久）。
 - Standards 子代理：任务标识／完整 diff 与提交列表已提供：是（impl-diff.patch路径+基线/候选路径+变更规模；提交列表为空已说明）。
 - 固定 smell baseline 全文已从技能提供给 Standards 子代理（仓库标准优先；smell 是判断项）：是（12项Fowler smell全文随prompt提供）。
 - Spec 子代理：任务标识／diff、提交列表、Spec 已提供；或明确跳过理由：已提供全部Spec路径与契约表要点；未跳过。

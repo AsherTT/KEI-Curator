@@ -1,143 +1,107 @@
 # 当前交接状态
 
-更新时间2026-11-16。**M3与M4.1范围内代码已按用户授权拆为4条中文本地提交（`de42b61`后端、`c459bde`前端、`53f4df7`设计、`6395ec5`协作文档），未推送。** 提交前已将M4.2a内容整体剥离并另存，工作区精确回到M4.1终态（1050基线成员除3处状态文档外逐哈希一致），剥离后实测后端324项、前端lint/15单元/构建及OpenAPI重导出全部通过。**M4.2a仍未通过**：代理复核已驳回其"残余风险"定性，`_check_view`观测快照损坏可致读取500与recover无法提交interrupted，修复未做。
+<!-- generated: scripts/collaboration/runtime.py render; edit state.json -->
 
-**M4.1订阅与检查任务基础已通过GLM独立测试及GPT报告复核并收口，见[最终技术复核](../development/stages/m4-1/codex-final-audit.md)。** 用户“可以的，开发吧”已批准M4原型；持久订阅、检查/尝试/观察/固定待获取任务及CLI恢复已实现，后端324项、前端15项及工程检查通过。真实外部连接器、下载、Dagster与生产订阅页面尚未实现；下一小阶段为M4.2a官方来源接入，本轮未开发。
+状态版本：171。当前事实由 [state.json](state.json) 维护；本页为生成投影。
 
-**[M3最终技术复核与验收](../development/stages/m3/codex-final-audit.md)已通过。** 用户明确接受本次ZIP下载项采用GLM隔离Chromium实际下载及SHA结果，原DSH 204仍作为已知环境问题保留。M4设计批准、原型13组点击与窄屏自检不替代M4.1业务验收；实际能力与未覆盖项见[本步自检](../development/stages/m4-1/self-check.md)，证据边界以[最终技术复核](../development/stages/m4-1/codex-final-audit.md)为准。
+分支 `codex/m3-processing`，HEAD `1fb98dba2812771faf459e42c50c5f1fb55cf6c4`。含既有未提交及未跟踪实现，按阶段清单确认范围。
 
-**M4.1固定范围（已验收）**：开工基线`E:/Codex存储/KEICurator-audits/M4.1/baseline-01`（1038源成员，manifest `e9395d95f665b981b08b05e09a1315d539c4cbbd3ad69b1d6b774cd10d06bd9b`）；候选`E:/Codex存储/KEICurator-audits/M4.1/candidate-01`与收口`E:/Codex存储/KEICurator-audits/M4.1/acceptance-01`保留不改写，确切摘要以metadata/manifest为准。相对本步基线实现、测试及API契约新增7/修改6/删除0，另更新后端说明与协作文档；既有数据库模型前缀保持不变，当前源码与证据含未跟踪文件。数据库只在55433隔离测试库迁移/清理，55432数据保留；旧API8022/Vite5183未加载M4.1，不作为新接口验收服务。
+## 当前产品任务
 
-**分支隔离**：主工作区`E:/Codex存储/KEICurator`保持`codex/m3-processing`；实验工作树`E:/Codex存储/KEICurator-demo`的`codex/frontend-demo-impeccable`由DSH并行修改，本次没有进入、切换、合并、改稿或重启其服务。生产沿用8898 Home/Portal与银墨灰，实验方案B不作为主分支整改前提。
+**M6.1：Curator 多轮对话与已有数据检索**
 
-**验收依据**：GLM全量与双轴报告已由GPT逐项裁定，修复增量275项后端、64语义样本+2身份拒绝、3条CLI链路+1重试、单次21项浏览器回归证据有效。前端工程及未变PDF/XLSX按范围继承；19具名日志/旧下载体/历史账本等证据边界继续见[增量复核](../development/stages/m3/codex-incremental-01-audit.md)，没有补造历史记录。替代工具接受只适用于本轮M3的一项，不免除后续GLM门禁。
+| 字段 | 当前事实 |
+|---|---|
+| 状态 / 候选 | `accepted` / `M6.1/candidate-01` |
+| 开发参与者 | gpt-ops-ux-successor-09, gpt-ops-ux-successor-10 |
+| 独立验收 | DEEPSEEK：`passed`；执行者 deepseek-m6-1-dsh |
+| 独立验收报告复核 | `passed`；执行者 gpt-ops-ux-successor-10 |
+| 下一合法动作 | M6.1 独立实测与 GPT 技术复核通过。按开发顺序领取 M6.2 外部来源调查和受控获取。 |
 
-**固定实现与收口**：`E:/Codex存储/KEICurator-audits/M3/candidate-01`的1028源文件及1456开发证据不变，GLM增量393列名证据清单为`9441073c0996436247008cac6c237057da7e970b59a912b274c836897f6f2c3a`。本轮重新核对实现零漂移；新增M3最终报告/状态和M4原型文档另行归档，不覆盖旧候选。
+Spec：[M6.1 Spec](../development/stages/m6/m6-1-spec.md)；固定交接：[领取任务](../development/stages/m6/m6-1-final-review.md)。
 
-**提交资格**：独立测试及GPT技术复核条件已满足，建议按完整加工后端、正式前端、设计原型、协作验收文档等逻辑拆分，见[提交准备](../development/stages/m3/commit-readiness.md)。本次用户要求检查提交条件，未明确要求创建新提交；按现行规范保留未提交代码、暂存为空，不推送或合并。该授权边界不阻止M4调研/原型准备。M4新稿不混入M3已验证实现范围。
+实现清单：`docs/development/stages/m6/m6-1-implementation-01.json`，SHA-256 `6ea475cf46adbc31fb9711c4f7c8e9cfca8f6990e66068a7d869db0096854533`。
 
-最新视觉依据：[8898首页](http://127.0.0.1:8898/#home)、[8898 Portal](http://127.0.0.1:8898/#portal)与[Apple玻璃深化v3原始HTML](../../design-demos/apple-glass-refinement-20261114/index.html)，SHA-256 `d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d`。银墨灰已选定，不再标为配色待选；字体尺寸、间距、层级、材质、控件及滚动须按实际原型还原，并以相同视口/颜色/状态的成对截图及几何测量核实。8899只作历史结构参考，冲突时8898 Home/Portal实际样式优先。真实业务数据与门禁保留，原型合成数据不冒充运行数据，最新决定见[批准记录](../design/direction-approved.md#首页与portal一比一还原银墨灰2026-11-14)。
+- 用户要求从已验收的 M-UX.3 继续。上一阶段 r166 原账本及投影保存在 .tmp/m6-1-20261130。
+- M-UX.3 的替代授权限定上一阶段。M6.1 的独立验收角色是原指定 GLM。
+- 开发自检已完成，200 个候选成员固定。后端及双入口原始证据见 full-d98e3012ab2c 与 browser-1d4f0513835e。
+- 用户 2026-11-30 临时指定 DS 替代 GLM。原生第 20 轮 GLM 已中止，第 21 轮 trae/deepseek-v4.1-flash 沿同一请求开始。原受理、冻结交接与候选沿用，等待实际测试报告。
+- DeepSeek 第 21 轮首报已回传，采纳 22 项后端及真实双入口对照。待补验内容和复核依据见 docs/development/stages/m6/m6-1-codex-review-01.md。
+- DeepSeek 原生第 22 轮补齐 15 项前端单测、lint、构建和 DSH 交互及目视，独立产物与预览的 45 文件一致。HOLD 到期退出 1，守护回收已核实。
 
-前次用户批准（历史）：“也还行吧，先这样吧，你重构一下这部分代码，然后后续的模块开发也采用这样的模式先过一下原型，上面的讨论的重点需要记录到相关的md文档中，方便检索”。当时据8899接入工作区结构并建立[原型先行流程](../design/prototype-first-workflow.md)；用户随后否决视觉落地，该实现和自检不能视为符合当前指定。后续模块先开源参考与可操作原型、批准后实施的长期要求继续有效；M4本轮批准另见[记录](../design/direction-approved.md#m4来源订阅与持续取数流程2026-11-15)，不免除独立测试。
+## 并行维护任务
 
-本会话用户要求已授权工作直接继续，不重复主动询问确认。2026-11-14工具权限已切换完全访问、无需审批；沿用用户E盘存储约束和阶段验收门禁。M3.5流程批准“按这套流程开发”已取得。
+**H2：协作状态、上下文与状态转换检查**
 
-2026-11-14前序探索（历史）：用户要求重新探索首页与Portal共同的Apple精修、玻璃、动态数据与控件系统，从[三方向](../../design-demos/unified-experience-20261114/README.md)选择C，要求去掉紫色、补足首页渐进滚动，并以生产Portal布局承接C材质。[C修订原型](../../design-demos/prism-refinement-20261114/README.md)当时提供冰川蓝/松石青/银墨灰三个备选，未定最终色、未批准覆盖生产。最新要求已固定8898 Home/Portal及graphite并纳入生产首页；历史探索记录不再限制本次授权，旧候选与原型保持原样。
+| 字段 | 当前事实 |
+|---|---|
+| 状态 / 候选 | `accepted` / `H2/candidate-02` |
+| 开发参与者 | gpt-codex |
+| 独立验收 | GLM：`passed`；执行者 glm-h2-dsh |
+| 独立验收报告复核 | `passed`；执行者 gpt-codex |
+| 下一合法动作 | H6/storage-restore-07 本机演练已通过 DeepSeek 授权独立验收和 GPT 最终复核。生产权限、在线写入协调、异机恢复与恢复时限随 M7。 |
 
-C前一版自检36组渲染及15项操作通过。用户随后反馈仍需更接近Apple/拟态玻璃且Portal排版奇怪，[最新深化](../../design-demos/apple-glass-refinement-20261114/README.md)改为单窗、单工具栏、轻量总览/短趋势和首屏资产，首页同步精修。验证记录保留真实窄屏失败、定位和复验，不把旧通过结论外推新版；具体以新版verification为准。原型仅合成示例，不连接业务API，不改变M3独立验收门禁。
+Spec：[H2 Spec](../development/stages/project-hardening/spec.md)；固定交接：[领取任务](../development/stages/project-hardening/h2-codex-review-03.md)。
 
-8898原型当时自检：36组合首轮33通过，修复后7个受影响组合及最终抽屉转换复验通过，未变范围明确继承；最终图按实际源重拍，当时151生产文件/旧C原型/冻结清单摘要不变。原始HTML SHA如顶部所列。该轮原型交付时尚未批准覆盖生产或选定配色；最新指令现已批准Home/Portal还原并固定graphite。历史原型自检不证明本轮生产修订已经通过。
+实现清单：`docs/development/stages/project-hardening/h2-implementation-02.json`，SHA-256 `66725b2654fb32329e2e4017cdd23d30dc0ecf4b45d636e2402d6f682e2a8a58`。
 
-用户另要求Codex子代理默认High，已在E盘项目配置设置并验证项目层真实加载；作用域和当前会话显式调度见[子代理设置](codex-subagents.md)，未改C盘全局配置。
+- H1 已按本次用户指定替代验收收口，GLM 未执行事实保留；此例外不适用于 H2 或产品阶段。
+- 交接容量监测/自动接续由另一候选维护；H2 只增加协作上下文 SessionStart handler，不改其核心或账本。
+- 2026-11-17 前置核验已复核：五实现未变；技能迁移和 A 线索引变化单独登记，见 h2-codex-review-01.md 与 h2-scope-supplement-01.json。GLM 仍 not run。
+- 已收到署名 DeepSeek 的 h2-glm-test-report.md：脚本覆盖采纳，总体通过未采纳；真实宿主仍 not run，部分专门门禁日志仅为 schema 拒绝，身份与替代授权待核实。见 h2-codex-review-02.md。
+- 最终复核 h2-codex-review-03.md：原生DSH会话实际GLM-5.3-Flash，30项通过；Codex compact真实上下文由GPT核实，非GLM桌面触发；DSH桥接仍blocked，其他事件not run。原失败裁定保留。
+- H3 独立维护记录：docs/development/stages/project-hardening/h3-handoff.md；13变更/93源/205开发证据，含旧进程身份拒绝与隔离HF看门狗回归修复；全量507 passed+1 skipped，独立验收not run；主产品179实现未变，不能继承H3测试。
+- H3 accepted：原生 DSH GLM-5.3-Flash，507 passed/1 skipped、PDF12、XLSX27解析+2适配；GPT按原始证据收窄额外负例探针结论，见 h3-codex-review-01.md 和 .tmp/project-hardening-h3/report-review-01/acceptance.json。H3补丁未并回主工作区。
+- 2026-11-18：H4/candidate-01 固定190源/16变更；497后端、15前端及Chromium21浏览器开发自检通过；Edge ZIP204失败保留，未归因IDM，GLM/DSH独立验收not run。见h4-handoff.md和h4-self-check.md；补丁未应用到主工作区。
+- 2026-11-18 GLM独立验收H4/candidate-01：190源零漂移；隔离副本受保护check Ruff85/mypy39/pytest497通过（glm-006）；七组入口负例+崩溃恢复零写SQL、指纹不变（glm-guard-001）；启动负例仅身份GET业务POST=0（glm-preflight-001）；前端65文件lint/15单测/tsc+build通过（glm-front-006）；默认Edge 19/21，XLSX ZIP下载事件超时而API日志200，IDMan.exe运行中，失败单列不判产品缺陷；候选Chromium诊断配置GLM独立执行21/21通过（glm-005），二进制SHA与开发记录一致。DSH插件工具本会话缺失，替代裁定权留GPT/用户。报告h4-glm-test-report.md，receipt与身份记录在.tmp/project-hardening-h4/report-review-01/。
+- 2026-11-18 GPT复核h4-codex-review-01.md：原生会话df79ad5e-f131-4b7c-aa6d-c37a3142fb74确为GLM-5.3-Flash；采纳497后端/15前端/Chromium21及保护负例。工具定义seq22实际暴露bcdp_status等，未调用不能称插件缺失；Edge trace响应204，服务端200不证明客户端完整交付；005四份artifacts复制003失败证据，不算成功视觉。指定插件/视觉not run，正式PowerShell整入口成功证据未建立，候选继续awaiting_glm。原报告/receipt保留。
+- 2026-11-18 H4 增量报告技术复核：原生 DeepSeek deepseek-v4.1-flash；正式 pwsh 7 check 497 通过，DSH 插件、指定页面视觉和部分 XLSX 流程有证据。两份 Edge trace 明示 IDM；DSH ZIP 204/无下载，UI 核对发布及其它指定待项保留。业务日志与 WAL 确认 DS 的 process/migrate 误入 55432 且迁移已提交，整步隔离失败。见 h4-codex-review-02.md。
+- 2026-11-18 H4/candidate-02：GPT-6.2-Sol 修复带测试配置误进业务入口的问题，旧入口 8 项复现、修复后 10 项通过；正式 check 507 通过，真实 XLSX worker 成功且新租约可取得。55432 离线 WAL 核对窗口未发现业务行改动，已确认 schema 升级；DSH ZIP 204 与指定 UI 仍待 GLM，独立测试/复核 not run。见 docs/development/stages/project-hardening/h4-incremental-handoff-02.md。
+- 2026-11-18 H4/candidate-02 独立测试（DeepSeek，未参与该候选开发）：191源/17实现零漂移；正式pwsh check 507 passed、入口回归10/10、前端65文件lint+15单测+tsc+build；UI新建加工→真实worker（14453B/2696B）→17/17核对→发布cc85aa23；固定ZIP 23165B/SHA ee3d263f与manifest全匹配；许可撤销409+恢复200、撤回后409且UI禁取、租约503+重启新租约、桌面/窄屏/焦点通过。**此前DSH ZIP 204根因已定位：IDM WFP内核驱动IDMWFP改写浏览器响应（服务端200、curl 23165B、浏览器204；sc stop后恢复）**，非产品缺陷，用户已授权处理并备份注册表。**COCO缺图禁批blocked**（annotation-runtime无.venv，503），整步不记passed。报告h4-candidate-02-independent-test-2026-11-18.md，receipt在.tmp/m42b-c04-ds-20261118/h4-independent/test-receipt.json。
+- 2026-11-18 GPT 已完成 H4/candidate-02 技术复核。采纳正式入口 507 与 XLSX UI。ZIP 由脚本从浏览器 Blob 写盘，指定环境的原生下载尚待实测。COCO 22:35 补验确认 worker、批准 409、驳回 201、发布 409；指定工具的界面操作和旧包验证尚待实测。IDM 介入有证据，单一驱动开关归因未隔离。见 h4-codex-review-03.md。
+- 2026-11-18 H4/candidate-03 awaiting_glm。固定 192 源、21 项相对共同基线的变更；相对 c02 迁入 HF 两文件，并修复 Windows CAS 延长路径前缀误拒绝。GPT 开发自检正式 check 516 通过、两个 Chromium 实测通过，含 XLSX 下载事件和文件、COCO UI 驳回及旧包 HTTP 可取。独立测试和复核均 not run，见 h4-incremental-handoff-03.md。
+- 2026-11-19 H4/candidate-03 GPT 已复核原生 GLM-5.3-Flash 报告：采纳 516 项、HF/CAS 红绿、XLSX 原生下载和 COCO 驳回。DSH 两个 ZIP 为同一 XLSX 发布，COCO 同资产旧包 not run；正确 COCO 桌面证据待补。GPT Playwright 针对性自检 1/1，v1 原生 ZIP 摘要匹配。候选零漂移。见 docs/development/stages/project-hardening/h4-codex-review-04.md。
+- 2026-11-19 H4/candidate-03 三项补验（DeepSeek，未参与H4开发）：正式check 516通过（Ruff/87格式/39mypy）；红绿换文件 HF 3失败→3通过、CAS 3失败3通过→6通过；补验1 同资产v1发布57bea2a8（ZIP 9574B SHA 1e5232da、manifest 80c9cbe8）；补验2 v2缺图699f0735 blocked三blocker、image.missing images/train/scene.png、批准与发布清单均disabled、驳回已记录、桌面1264与窄屏500无溢出；补验3 v2为当前任务时原生下载v1 ZIP，manifest资产480538b2一致、version 200e8a09为v1非v2、产物摘要全匹配。IDM EnableDriver自行重置为1导致204复现，停驱动后恢复200/PK，属环境非产品缺陷。收尾释放端口、0会话0锁、新租约0a2b26e9、实例停回离线、55432未触碰；21/21与192/192零漂移。报告h4-candidate-03-supplement-2026-11-19.md。
+- 2026-11-19 GPT 复核 DeepSeek 三项补验：原生会话 2cd723e7-41b9-42d6-b718-6724b16ccb6a，实际 deepseek-v4.1-flash。192 源、21 实现、62 开发证据一致，采纳 516 项、HF/CAS 红绿、同资产 v1 发布和 v2 桌面禁批驳回。旧包 9574 B 摘要及 v1 血缘正确；三个原生下载调用失败，ZIP 由捕获的 Blob 写盘；500px 截图停在内容面板。H4 继续 awaiting_glm。补验范围与修正触发方式见 docs/development/stages/project-hardening/h4-codex-review-05.md。
+- 2026-11-19 GLM补齐h4-codex-review-05剩余两项（本会话root lead）：①窄屏500×918下v2运行699f0735经「问题与核对」切换，data-active-pane=inspector成立；门禁阻断三条blocker、image.missing缺图定位与5项问题、「通过全部必需项」及「核对发布清单」disabled、「驳回本次范围」可用、历史含驳回记录、无横向溢出，截图glm-01–04。
+- ②v2为当前运行时v1发布57bea2a8「当前可获取」可用，以完整aria-label触发bcdp_download获得浏览器原生下载事件，9,574字节，ZIP/manifest/成员SHA与发布记录一致，manifest绑定共同资产与v1身份（非v2）。收尾8014/5184释放、锁0、新租约取得；192源+21实现零漂移；PG经一次性SYSTEM计划任务从离线启动；IDM未运行。报告h4-glm-supplement-recheck-01.md，receipt在.tmp/project-hardening-h4/report-review-06/，身份unverified待人工核实，待GPT复核。
+- 2026-11-20 GPT 确认 H4/candidate-03 accepted。GLM-5.3-Flash 补验确认为原生 DSH 会话 df79ad5e-f131-4b7c-aa6d-c37a3142fb74；同资产 v1 通过原生下载保存 9574 B，manifest 和成员一致；正确 v2 窄屏阻断与驳回可见。192 源、21 实现和 62 开发证据一致。见 docs/development/stages/project-hardening/h4-codex-review-06.md。
+- 2026-11-20 H5/measurement-01 开发自检：以 H4 固定源及受保护 55433 量测。既有 COCO v1 列表中位9.01ms；合成20/105条为111.54/548.87ms，105条读82,039,575B、844 SQL。8MiB 合成包发布事务约59ms；受控75ms来源行锁造成75.75ms加锁查询。临时schema清理，public计数保持2资产1发布。先保留量测、延后改造，独立实测与复核 not run。见 docs/development/stages/project-hardening/h5-measurement.md；固定回执 .tmp\project-hardening-h5\measurement-manifest.json SHA-256 5dcdb9c8b29aac550764d1c7c83fe2c82560ccda610bf395366d7d108f87e74d。
+- 2026-11-20 GPT 核对用户指定的 h4-c03-glm-supplement-review-05-2026-11-19.md。原生 DSH 会话 e098668b-d633-4038-9ae5-e4088eda5ebe，GLM-5.3-Flash。窄屏 v2 与同资产 v1 原生 ZIP 9574 B 通过证据核对，为已通过的 H4/candidate-03 增补旁证。
+- 2026-11-20 H5/measurement-02 开发自检。105 条合成发布中位 547.18 ms，844 SQL、82,039,575 B。单条合成大包读 25,175,707 B。量测和受控异常均清理本轮 schema 与对象目录，public 计数一致且取得新租约，产品改造继续延后。独立实测与复核 not run。固定回执 .tmp/project-hardening-h5/measurement-02/measurement-manifest.json SHA-256 4b2181ca43466cbf914543d0acc846e8bf1ec55765d742ba3462693183abb871。
+- 2026-11-20 H5/measurement-02 accepted。原生 DSH GLM-5.3-Flash 独立量测和异常清理退出 0，GPT 核对后复跑通过。三轮 105 条合成历史均为 844 SQL、82,039,575 B，中位 532.47 至 802.01 ms。正常及异常清理均通过，停库前无残留 schema、保护锁或会话。见 docs/development/stages/project-hardening/h5-codex-final-review-02.md；验收回执 .tmp/project-hardening-h5/gpt-review-2026-11-20/acceptance.json SHA-256 a039ae82312e8fc2a7023a6d890a5e2aa03faae9e705922a105657b149e04296。
+- 2026-11-20 H6/storage-restore-01 开发自检通过。隔离恢复前后 15 表行内容指纹一致、6 个 CAS 对象共 9,134 B；v1 下载 4,220 B 且摘要一致，元数据单独恢复、损坏 ZIP 与已撤回 v2 下载均返回 409。本轮临时 schema 和对象目录回收、public 指纹不变、取得新租约后停回离线。独立实测及复核 not run，见 docs/development/stages/project-hardening/h6-storage-restore-handoff.md。固定清单 .tmp/project-hardening-h6/candidate-01/manifest.json SHA-256 8cd88fa8d50768d65d935a860c6e6c620e70f470fc7e69eaffd378879fe527fc。
+- 2026-11-20 H6/storage-restore-01 DeepSeek 两轮实测经 GPT 技术复核采纳。原生会话 e5ac10a2-b7a1-4108-95c7-37bfb7d1b89a，实际 deepseek-v4.1-flash，已核对 24 项固定成员及两轮归档。16 表独立指纹覆盖第二轮。未登记替代 GLM 决定，原候选保留。
+- 2026-11-20 H6/storage-restore-02 GPT 开发自检完成。16 个表数据项包含 alembic_version，备份前、恢复后和再次升级均为 0005_official_acquisition。旧包下载、撤回和损坏拒绝、复验守卫及收尾通过，55433 离线。独立实测及正式复核 not run。见 docs/development/stages/project-hardening/h6-storage-restore-handoff-02.md。固定清单 .tmp/project-hardening-h6/candidate-02/manifest.json SHA-256 c48eb9f76d39c1655859d99525cd6c81a2cd831a91336e3c0116c244b7b060dc。
+- 2026-11-21 GPT 复核 H6/storage-restore-02 原生 GLM-5.3-Flash 会话 e098668b-d633-4038-9ae5-e4088eda5ebe。完整恢复、16 表、6 CAS 对象及下载路径采纳。报告的缺配置项实际漏传输出参数，GLM 该项 not run。原报告、清单及测试目录保留。
+- 2026-11-21 H6/storage-restore-03 修正命令行参数入口。GPT 原候选补测确认缺配置提示；新候选命令检查 8 项、完整恢复、Ruff 及清理通过。等待 GLM 复验。见 docs/development/stages/project-hardening/h6-storage-restore-handoff-03.md。固定清单 .tmp/project-hardening-h6/candidate-03/manifest.json SHA-256 fbc39cf935e89095afd16c57f6bd65fa564c4f679be511fb39326fdc41ba55d1。
+- 2026-11-21 GPT 复核 H6/storage-restore-03 原生 DeepSeek 会话 e5ac10a2-b7a1-4108-95c7-37bfb7d1b89a，采纳八项 CLI、两轮完整恢复、16 表、每轮 6 个 CAS 对象及下载门禁证据。独立 public 指纹覆盖第二轮。DeepSeek 辅助脚本曾写 C 盘临时目录。GPT 补 E 盘 CLI 辅助脚本，实跑八项通过。正式 GLM 未执行，候选保留。复核清单 .tmp/project-hardening-h6/gpt-review-2026-11-21-deepseek/review-manifest.json SHA-256 1ef6081b661832eacd5590c4da27d7a9e375244ec24b15dba76c9703908faec9。
+- 2026-11-22 H6/storage-restore-03 通过 GLM 独立复验及 GPT 复核。八项 CLI、16 表及迁移版本、6 个 CAS 对象旧包下载、拒绝与清理均通过。报告 docs/development/stages/project-hardening/h6-storage-restore-03-final-review.md；验收回执 .tmp/project-hardening-h6/acceptance-2026-11-22/acceptance.json SHA-256 ddfa08a5c27b449a1331f6a2ffb7af9966282297a9619e4dc10d97a57c726925。
+- 2026-11-22 H6/storage-restore-04 GPT 开发自检通过。已验收 M4.2c 的真实 v5 COCO 原包与原成员清单成对恢复，16 表含 0006 迁移版本，110 个 ZIP 成员核对通过，两种缺件均为 snapshot_unavailable，恢复阶段零上游导出，补齐及重复获取合计登记一个版本。55433 停回离线。独立实测及报告复核 not run。固定清单 .tmp/project-hardening-h6/candidate-04/manifest.json SHA-256 2bf46a1d593548e410e55840fc98beff49248ced632b0944e82e748ab76c929e。
+- 2026-11-22 GLM独立复验H6/storage-restore-04（本会话root lead）：manifest 52成员逐项核对一致；--verify-inputs exit0（161冻结源+rf-version-5:coco+110 ZIP成员）；55433离线→controldata核实实例ID→隐藏控制进程（一次性SYSTEM任务）启动，KEI_*清空并指向H4专用配置。
+- restore-roboflow.py独立轮次exit0：停点快照已登记/legacy四表0行；备份16 TABLE DATA项与两CAS对象（2,652,645B+23,872B）核对；空schema恢复前后0006且16表指纹一致；两缺件均failed/snapshot_unavailable无版本登记；补齐后succeeded并仅登记一个原件版本；重复获取HTTP 200复用同一尝试且指纹不变；恢复期上游导出/下载均为0；public指纹前后一致；演练续租3d6a799c。收尾锁0、SYSTEM任务-fast stop停回离线、52/52复验零漂移；停前观察到1个瞬时空闲会话（锁已0）如实单列。报告docs/development/stages/project-hardening/h6-storage-restore-04-glm-report.md；receipt在.tmp/project-hardening-h6/report-review-04/（identity unverified待人工核实）。待GPT复核。
+- 2026-11-23 H6/storage-restore-04 通过指定 GLM 轮次和 GPT 复核。原生会话 e098668b-d633-4038-9ae5-e4088eda5ebe 与另一轮 df79ad5e-f131-4b7c-aa6d-c37a3142fb74 均为 GLM-5.3-Flash。复算两个归档、4 个 CAS 对象和两轮 110 个 ZIP 成员。指定轮次释放端口前强制结束自有 PID，另一轮启动出现崩溃恢复、停前一条其它会话身份未确认。见 docs/development/stages/project-hardening/h6-storage-restore-04-final-review.md；验收回执 .tmp/project-hardening-h6/gpt-rf-04-review-2026-11-23/acceptance.json SHA-256 a9e52b249b04db5772a3462f48548d825af5113a95b3d52d910fbd313209571f。
+- 2026-11-23 H6/storage-restore-05 GPT 开发自检通过。PowerShell 入口完整复跑固定 Roboflow 演练并正常停库；已启动实例、归属标记不符及有其它客户端时拒绝停库，客户端拒绝后可继续查询，启动后受控失败仍正常停库。55433 磁盘状态 shut down，55432 TCP 入场与收尾一致。独立实测及报告复核 not run。固定清单 .tmp/project-hardening-h6/candidate-05/manifest.json SHA-256 d8d32d93cfaee5e7e7ea588ec6f8dacd761f37b92b0bbdc3cbd73a8ce42f233f。
+- 2026-11-23 GPT 按用户指定的候选 04 GLM 报告复算 52 个成员、161 项冻结源、16 表归档和 110 个 ZIP 成员。候选 05 在占用拒绝时仍改变 13 项中的 12 个调用者变量。候选 06 修复两个入口，完成红绿探针、受保护的完整恢复和四项异常复跑，13 项原值均保留，55433 正常离线。独立实测和复核 not run，固定清单 .tmp/project-hardening-h6/candidate-06/manifest.json SHA-256 faae66616a3530bf81583738fb6615a5e2a4fbf70fe2d4d366584aed6a56f74d。
+- 2026-11-23 H6/storage-restore-06 DeepSeek独立复验（未参与H6开发）：manifest 33/33、changed_product_files为空；探针1 c05 occupied exit1且13项中12项变量被改；探针2 c06 differences空且未发启停；探针3 refusals-preflight拒绝零变化；探针4 integration两入口exit0、start/drill/stop均0、前后shut down；演练16表/2 CAS落盘SHA匹配/ZIP 110成员/迁移0006/恢复期上游0/两缺件snapshot_unavailable/补齐1版本/重复200指纹不变/legacy四表0行/public指纹不变；四项异常保留原实例且受控失败后正常停库；55433离线、55432未动；33/33零漂移。**环境差异**：本机pg_controldata输出中文而脚本匹配英文标签，探针在LC_ALL=C下执行、未改候选。浏览器不适用。报告h6-storage-restore-06-independent-test-2026-11-23.md。未写test.status=passed（tester_family=glm无替代授权）。
+- 2026-11-23 GPT 核对候选 06 的 DeepSeek 原生会话、33 个成员和四个探针，采纳 C 区域设置下的恢复结果。中文原生输出复现正确实例被旧入口误拒。候选 07 只给 pg_controldata 临时固定 LC_ALL，中文环境下完整恢复、四项异常、15 个变量恢复及 55433 正常离线均通过开发自检。独立实测及复核 not run，固定清单 .tmp/project-hardening-h6/candidate-07/manifest.json SHA-256 d02715f5a220b083641246d9167fda31d1a00eb8963b4e254c652dc3ca74d5f7。
+- 2026-11-23 H6/storage-restore-07 DeepSeek独立复验（未参与H6开发）：manifest 34/34、相对c06仅run-restore-roboflow.ps1改动；探针1 c06中文原生控制数据下误报"data directory does not contain the expected test cluster"；探针2 c07正确识别身份后以occupied拒绝；探针3 preflight拒绝；探针4中文环境完整启停两入口exit0、start/drill/stop均0、前后shut down；四探针15项变量(含LC_ALL/LANG)differences全空，另测原未设置LC_ALL恢复后仍null、空LANG保持空；演练16表/2 CAS落盘SHA匹配/ZIP110成员/迁移0006/恢复期上游0/两缺件snapshot_unavailable/补齐1版本/重复200指纹不变；四项异常与收尾符合；55433离线、55432未动；34/34零漂移。浏览器不适用。报告h6-storage-restore-07-independent-test-2026-11-23.md。未写test.status=passed（tester_family=glm无替代授权）。
+- 2026-11-23 GPT 核实候选 07 的 DeepSeek 原生会话 2cd723e7-41b9-42d6-b718-6724b16ccb6a、34 个固定成员和原始实测。中文四探针、15 项环境恢复、16 表/2 CAS/110 成员、四项异常和正常停库证据均采纳。候选 07 仍处于指定独立验收门禁，详见 docs/development/stages/project-hardening/h6-storage-restore-07-codex-review.md，技术证据摘要 263a97b4cb1dfcfde7a44aef0484f0faedd8e8116b593fb84d1eaf8fbcbcc02e。
+- 2026-11-23 DeepSeek 核对 GPT 对 H6/07 的复核文档（h6-storage-restore-07-codex-review.md）：复核引用的 13 项证据（候选清单、原回执、四探针、补充生命周期、恢复生命周期/结果/归档、两 CAS、refusals）逐项 SHA+字节匹配 13/13；独立解压原生会话 2cd723e7 确认模型为 deepseek-v4.1-flash，引用序号 5173/5188/5200/5214/5268 均为 tool/call 且命令与声明一致；证据 mtime 落在北京 12:05:55–12:07:37，与文档所述 12:05:54–12:07:38 吻合。**发现门禁结构限制**：H6 仅在 H2 任务 notes 中记录、无独立 task/milestone 槽位，而 H2 自身 test.status 已是 glm 的 passed，runtime.update 又不允许增删任务或改 milestones，故即使获用户授权也无法把 H6/07 的 DeepSeek 验收登记为状态转换，只能留在 notes。记录 .tmp/m42b-c04-ds-20261118/h6-c07-review-check/review-verification.json。
+- 2026-11-23 H6/storage-restore-07 由 DeepSeek 替代 GLM 完成正式验收（用户明确指示"直接代替glm使用ds测试"，授权证据 user-authorization.json）：ds-c07-acceptance-01 全部重跑未复用旧结论——manifest 34/34；中文原生控制数据下四探针 exit0：c06误报身份不符(红相)、c07正确occupied拒绝、preflight拒绝、integration两入口exit0且start/drill/stop均0前后shut down；15项变量(含LC_ALL/LANG)四轮differences全空；恢复复算16表/2 CAS落盘SHA匹配/110 ZIP成员/迁移0006/恢复期上游0/两缺件snapshot_unavailable/补齐1版本/重复200指纹不变/legacy四表0行/public指纹不变；四项异常保留原实例PID155408且受控失败后正常停库；55433离线、55432未动；34/34零漂移。浏览器不适用。报告h6-storage-restore-07-ds-acceptance-2026-11-23.md，acceptance.json与test-receipt.json在h6-c07-ds-acceptance/。**GPT最终复核栏保留**。
+- 2026-11-23 H6/storage-restore-07 最终验收通过。核对原生用户授权与 DeepSeek 正式轮 ds-c07-acceptance-01，34 项零漂移、四探针与真实占用等四负例、15 项调用环境、16 表、2 CAS、110 个 ZIP 成员及正常停库证据通过。复核 docs/development/stages/project-hardening/h6-storage-restore-07-final-review.md。验收回执 .tmp/project-hardening-h6/gpt-rf-07-final-review-2026-11-23/acceptance.json SHA-256 693c4849281e98ae63e7279c65607b0386efc0f5eb8a2fa729e4f436767a7ea2。
 
-2026-11-14右区探索（历史）：用户认可左侧导航，要求先查成熟活跃GitHub产品/组件。[右工作区调研](../research/right-workspace-open-source-20261114.md)核实了Twenty、Supabase、Label Studio、CVAT等实际源码与许可。[独立对照稿](../../design-demos/reference-workspace-20261114/README.md)在同一C/Apple方向中将右侧改为连续资料表、旁侧详情、内容画布与问题定位。用户曾批准本部分正式重构，生产落地随后被否决视觉相似度；8899现只保留历史参考，当前执行顶部8898还原要求。旧原型原始README/spec未改写。
+## 已验收节点与后续范围
 
-对照稿当时的[自检记录](../../design-demos/reference-workspace-20261114/verification/report.md)为质量17项、壳修复46项及排序2项；不同轮次不合成全量通过数。当时151生产文件未改；此后经最新批准修改真实前端，不能再用该原型preservation证明当前生产未变。旧8898/8899原型及M3.5冻结副本仍未改写。
+- H1：本次用户指定替代验收；依据 `docs/development/stages/project-hardening/h1-user-acceptance.md`，不改写成 GLM 实测。
 
-上轮正式重构[自检](../development/stages/m3-workspace-ui/self-check.md)（历史）：新增5/修改12个前端文件，当时后端和首页源码不变；lint、15单元、type/build通过；21个不同既有浏览器用例分轮通过，真实XLSX/COCO发布/获取/阻断/撤回和四尺寸受控证据布局有证据。未在最后一次源状态单次重跑完整21项，继承与复验范围明确。旧候选`E:/Codex存储/KEICurator-audits/M3-workspace-ui/candidate-01`保存该轮源树及证据，metadata/manifest为确切身份，保持不可变。用户已否决视觉相似度，不能将这些通过记录当作最新一比一视觉验收；当前首页明确允许修改。上轮测试服务记录为Vite5173→隔离API8012/kei_curator_test，进程身份见`.tmp/m3-workspace-ui/services.json`，接手先核实现状；该轮没有清库或修改业务库。
-
-## 既有结果与交接演进（历史记录）
-
-1. 分支`codex/m3-processing`，base=head=`9a3dd7f9f08a322c6bd2f081483fe492d214b70d`，暂存为空。既有四条中文本地提交保持，M3.1～M3.5代码未提交；本轮未推送、合并或部署。
-2. M3.4复核结论和固定对象保持原样，见[最终复核](../development/stages/m3-4/codex-final-audit.md)。用户说明实际DS测试，原GLM署名报告未改写；分项证据和明确的浏览器/失败日志缺口不变。
-3. M3.5已实现真实加工工作台、结果/问题中文位置、输入/尝试/产物血缘、人工范围及依据、固定清单发布、按SHA获取、永久撤回及历史；补齐原件撤回原因M3-Q2。来源许可、原件隔离、硬失败/未知/未评估和完整性门禁保留。工作者仍是现有独立CLI，HTTP仅入队，不声称已接自动调度。
-4. 开发自检：后端262项通过；前端lint/15项单元/type/build通过；四类真实parser交付7场景、133个HTTP步骤通过；最终隔离Chromium完整浏览器回归21项通过。各计量分别记录，不混成总通过数。具体失败/修复、证据、语义范围和未覆盖项见[自检](../development/stages/m3-5/self-check.md)。
-5. 本轮原始下载trace和当前Edge对照均明确返回`Intercepted by the IDM Advanced Integration`，同一ZIP经Python及隔离Chromium为200/23,081B/SHA一致，Chromium实际保存成功；前端正确拒绝204空内容。具体注入模块/设置及历史全部204是否同因未证明。未改系统设置、附件头或摘要校验。原独立失败不能被GPT定向成功覆盖。
-6. 视觉candidate-02为本轮M3报告复核的已固定输入；当前修复对象改为[M3增量交接](../development/stages/m3/incremental-handoff-01.md)的完整候选，状态`awaiting_glm`。candidate-01、原报告、旧M3.5与工作区候选不改写；新差异清单相对candidate-01，旧通过不自动覆盖新源。
-7. 原独立结果：candidate-01的1019文件校验一致；5视口首页header/h1及总高一致；工程检查通过。原文“几何通过”须受F-2/F-4及未测下方交互范围限制。报告署GLM、用户称DS，记录两者而不改写署名。
-8. GPT逐项裁定：F-1已改4处“设计原型”为“功能演示”，保留固定示例披露；F-2真实原因为经典纵向滚动条压缩宽度后较长说明挤落页签，图本体双方均200px、270.4是整个tabpanel，已修复标题适配；F-4复现为正式页高10px而非原报告-10px，来自原生水平滚动条，保留列可达的功能例外。另修复桌面章节提前选中闪回并让测试等待scrollend。
-9. 修复后最终开发自检：lint/15项单元/tsc/build通过；一次完整隔离Chromium浏览器回归21项通过（含XLSX/COCO）；最终20对Portal几何无横溢，末列全部可达，手机约54px下推消除。初轮隔离标记遗漏和章节等待失败证据保留。当前修改为4个产品源码文件、1个既有测试及交接文档；后端/API/catalog/processing未改，详情见[新交接](../development/stages/m3-visual-fidelity/handoff-02.md)。
-10. **GLM已完成candidate-02独立复测**，见[candidate-02 GLM独立复测报告](../development/stages/m3-visual-fidelity/glm-incremental-02-test-report.md)。核对：1022文件逐文件SHA、候选↔工作区drift=0/1022、163个实现文件测试前后零漂移。实测确认：**F-1** 全页"设计原型"0处／"功能演示"4处，示例数据、固定合成示例、不执行真实发布等披露保留；**F-2** 5视口图表本体差0、表格Y差≤0.08px（原54.08），窄屏说明为ellipsis+title且未删统计口径；**F-3** 隔离Chromium中fetch 200/9,543字节/SHA一致，真实下载事件保存成功且SHA匹配，确认是本机msedge+IDM拦截的环境问题、产品门禁未削弱；**F-4** 确认为+10px功能例外且390/1024末列均可横滚到达（maxScroll 403/51）；首页章节状态随滚动可逆更新无闪回。
-11. **GLM本轮更正自己上轮的两处错误**：原"390宽图本体270.4px致偏高"实为整个页签面板高度，两侧图本体均200px；原"1024宽-10px"符号应为+10px。同时更正"8012指向evidence/glm/objects"的误判——实际由`serve_api.py`启动、存储为`.tmp/m3-ui-browser/objects`，与交接要求一致。
-12. **GLM本轮独立执行隔离Chromium完整回归：21 passed / 0 failed / 0 did not run（1.2m）**，含上轮失败的XLSX固定ZIP获取（第17项）及上轮未执行的COCO硬失败与原件撤回历史。未发现新缺陷。
-13. **2026-11-15更新：GPT已复核GLM全量报告和双轴20项发现，修复两项实证问题，其余逐项裁定。** 下一步GLM按本页顶部新交接完成增量复测及DSH剩余项，不启动M4、不自动提交。
-14. **GLM本轮未重跑**前端lint/单元/tsc/构建（依赖candidate-02冻结证据），后端262项pytest与Docling/OCR/XLSX/标注语义矩阵为`not run`（本轮未改后端，属继承范围）。
-
-## M3.5及M3固定对象
-
-以下是历史冻结对象，保持不可变；前轮`M3-workspace-ui/candidate-01`也不覆盖当前视觉修订。本次另行固定对象，独立验收须覆盖最终最新树。
-
-- 已冻结`E:/Codex存储/KEICurator-audits/M3.5/candidate-01`，时间`2026-11-14T01:08:56.023442+08:00`，状态`awaiting_glm`。完整源树**641文件 / 42,267,113字节**，源码清单SHA-256 `b998e2328c0f69d99676497ab2201e3f724156532c29802e65d34842c1efa86f`。
-- 累计未提交变更**124文件**，其中95个实际未跟踪源文件已纳入完整候选；无删除。`change-manifest.json` SHA `d10da946b9c0174affe9e55a4b6778352fe07404f9cc3a7c5ada50f869df9f5b`。相对M3.4累计覆盖层：新增42 / 修改18 / 不变64 / 移除0。完整源树不需要覆盖旧候选；差异清单与源码清单用途不同。
-- 开发证据**511文件**，证据清单SHA `ed9ba677d6a132fbb6b5dbbe3fac93adc8d3e8fa1092199a2df73e794d4b6ee1`，包含失败轮次、最终日志/trace/截图、实际ZIP、六个已知真值输入与许可、运行身份引用及执行说明。秘密实值及嵌套ZIP扫描通过，不含配置凭据、模型权重、依赖或缓存。
-- 确切Git基线`E:/Codex存储/KEICurator-audits/M3.5/base-9a3dd7f.zip`，546文件 / 35,957,333字节，SHA `546bf5fba0a810891dcd9ea8c7cae07617cc35db6faf33fde1be9e49990c0089`，已逐成员核对Git blob。旧候选未改写。
-- 冻结即时仅本交接状态追加实际冻结元数据；随后用户另行授权首页/Portal统一设计探索，新增独立原型及设计/调研索引，不纳入旧候选，不改生产前后端。验收按原manifest核对业务对象；不能把新原型当成M3.5已批准实施。实际独立M3.5测试、整个M3测试、Standards与Spec审查均为`not run`，不预填验收模型版本或通过。
-
-## M3.4 固定对象
-
-- `E:/Codex存储/KEICurator-audits/M3.4/candidate-01/`：**82 文件 / 947,674 字节**，manifest SHA-256 `8a06bc9b8cb77bd096702b879f6271cf3d6d26c21f9a1e5d704877963eff30b2`，冻结时间 `2026-11-13T18:10:53.151816+08:00`；`delta-from-m33.json` 为 added 20 / modified 16 / unchanged 46 / removed 0。是累计未提交覆盖层，不是全仓；需先恢复上述确切 Git 基线再覆盖 files。包含已通过但未提交的 M3.1～M3.3，不改旧候选。
-- 工作证据 `E:/Codex存储/KEICurator-audits/M3.4/evidence/`，冻结副本 `candidate-01/developer-evidence/manifest.json` 固定样本/日志/产物/身份。
-- **GLM 独立测试证据** `E:/Codex存储/KEICurator-audits/M3.4/evidence/glm/`：17 份文件，`manifest.json` SHA-256 `b17eae8bde2876105e2a80bc660ababcff53614414491b3e3774060507ac9eb3`（活动服务日志因在写未纳入）。
-- `backend/annotation-runtime/.venv`，Python3.12.10/Pillow13.0.0/PyYAML6.0.3；运行清单 E 盘 `runtimes/annotations/runtime.json` SHA `791a43b7184125e5b66c662160e017aa8b8107cff376a787cafd6b9e27f7281f`（测试前后一致），锁 SHA `15e782f2f325a9dba1d612d7f7db535745716bde5a5a034bf5dc652fe2c3eb73`。
-- 样本 E 盘 `KEICurator-data/samples/m3-4`，truth SHA `b13a0fcd51dbdc57da1d56c4550e96f3f942fb67c6fe5ce3fdf2808aa579ccd9`（测试前后一致）；GLM 实测轮次为 **run-007**（开发自检为 run-006）。外部 CDLA 许可/固定 row/预览 JPEG 及显式 bbox-only 派生局限已登记，不冒称上游 COCO/YOLO 双导出。
-
-## M3.3 固定对象
-
-- 候选 `E:/Codex存储/KEICurator-audits/M3.3/candidate-01/`：**62 文件 / 730,654 字节**，manifest SHA-256 `f2596f1b3c371aa82abfc83bd34afc2648d461c2b1ba8846faad203eadb911e7`，冻结时间 `2026-11-13T14:35:33.868369+08:00`；`delta-from-m32.json` 为 added 17 / modified 17 / unchanged 28 / removed 0。包含已通过但未提交的 M3.1/M3.2，不是全仓快照，不改写旧候选。
-- 开发证据 `E:/Codex存储/KEICurator-audits/M3.3/evidence/`，不可变副本在候选 `developer-evidence/`，`manifest.json` 固定日志/产物/脚本/输入引用。
-- **GLM 独立测试证据** `E:/Codex存储/KEICurator-audits/M3.3/evidence/glm/`：17 份文件，`manifest.json` SHA-256 `90288511333e2198f0ef9c52cb34d69d2b891461281ced1708fca09aad8b010e`（清单实际含API日志，旧note相反，已在最终复核澄清）。
-- 独立环境 `backend/table-runtime/.venv`，Python3.12.10/openpyxl3.1.5/defusedxml0.7.1/et-xmlfile2.0.0。运行清单 `E:/Codex存储/KEICurator-data/runtimes/xlsx/runtime.json` SHA `be402f714050d0e0ced89384e3f26c4bf38dbcedc26e9585377cf1be054f6ab8`（测试前后一致），锁 SHA `1856812b6172229d2606daab1b50915b3603613b592717caa55c3e8f9793dad7`。
-- 样本 `E:/Codex存储/KEICurator-data/samples/m3-3/`；22 个 XLSX 含 21 原创及 1 官方附件，真值清单 SHA `d5f501639602699273893cbe66436e24b6072b3fb4dbdeeab3d9889eba457afb`（测试前后一致）；BPE 附件的 OGLv3/选定三格真值在清单 external 字段登记，不冒称全表正确。
-
-## M3.2 固定对象
-
-- 路径 `E:/Codex存储/KEICurator-audits/M3.2/candidate-01/`；含 M3.1 未提交实现及 M3.2 增量的累计变更覆盖层，基线仍为上述 HEAD。文件数、字节、冻结时间、manifest 摘要见 `metadata.json`（45 文件、569,932 字节、manifest `35b8085a…`）；相对 M3.1 的新增/修改/不变范围见 `delta-from-m31.json`（18/15/12/0）。
-- 当前开发证据 `E:/Codex存储/KEICurator-audits/M3.2/evidence/`；冻结副本在候选 `developer-evidence/`，其清单固定自检日志、实际输出、样本及模型引用。独立复验不得改写冻结副本。
-- GLM 独立测试证据 `E:/Codex存储/KEICurator-audits/M3.2/evidence/glm/`，`manifest.json` 登记 19 份文件哈希（清单实际含API日志，旧note相反，已在最终复核澄清）。
-- 文档环境 `backend/document-runtime/.venv`；模型包 `E:/Codex存储/KEICurator-data/models/docling/bundle.json`，SHA-256 `5fe8ecba83b8414aafd965cc5480d0dd981e53735fbd84f53b58a19754967e60`（测试前后一致）；原/外部样本 `E:/Codex存储/KEICurator-data/samples/m3-2/`。不把依赖或模型加入Git。
-
-## M3.1 冻结对象
-
-- M3.1 基线为上述 HEAD，候选 `E:/Codex存储/KEICurator-audits/M3.1/candidate-01/`：27 文件变更覆盖层、243,897 字节；manifest SHA-256 `e5383fb9edce2e622d80a532ad55927af10d7fe611bdcce3852229be4b797a95`。不是全仓快照。
-- 开发者自检证据 `E:/Codex存储/KEICurator-audits/M3.1/evidence/`；独立测试证据 `evidence/glm/` 的 19 文件清单 SHA-256 `4e29899ab7ac5489afb41fb773eb9beb3d26e51820a765c20de927d84c364586`；GPT 定向核对见 `evidence/codex/report-verification.json`。
-- 后续源码变化属于 M3.2，不改写 M3.1 候选；M3.1 实现尚未提交，M3.2 候选已包含其既有未提交覆盖层并明确增量。
-
-## 已完成节点与历史证据
-
-M1、M2 已验收；M2 candidate-03 见[最终复核](../development/stages/m2/codex-final-audit.md)。M3-UI candidate-02 已完成 DS 对 GPT 补丁的复测及 GPT 最终复核，见[最终报告](../development/stages/m3-ui/codex-final-audit.md)；历史 DS 接续开发自测与补丁验收分别记录，不外推独立性。
-
-M3-UI 冻结候选仍为 `E:/Codex存储/KEICurator-audits/M3-UI/candidate-02`，252 文件，manifest SHA-256 `715dc6961b8b9b3e9bc6432ee1344655661ee0688b9eb626842845bfba61485e`。旧会话 ZIP 和历史候选保持原样。文档入口见[索引](../README.md)，管理见[约定](documentation-guide.md)，旧路径见[迁移清单](../archive/path-migrations-2026-11-13.json)。
-
-## 运行与边界
-
-本轮缓存、TEMP、下载及隔离浏览器均在E盘。测试API8012只连接kei_curator_test、Vite5173代理它；本轮保留测试库数据、未清库或修改业务库。**原独立实测及GPT本轮复核沿用8898（原型）、8899、5173、8012**，未重启或重置服务。原报告称API/worker的CAS不同；GPT按监听进程、serve_api.py、worker环境、原fixture及实际对象核实，两者均为`.tmp/m3-ui-browser/objects`，本轮CAS错位解释不采纳。证据见新复核及冻结的下载定向记录。
-
-M3.3历史TEMP例外仍按原记录理解。此前纯视觉轮未重跑完整后端/解析矩阵，不能外推UI自检；2026-11-15本轮实际新增275项后端与66项标注样本自检，GLM此前另有原全量矩阵记录，各轮分开保存，不将开发自检改名为独立验收。
-
-M3.5完整加工发布已完成开发自检，GLM视觉还原实测另有报告；持续取数、知识库、Curator和Docker/K8s尚未开发。新增提交、推送、合并和部署分别按用户授权。
-
-## 历史开发者接替与提交资格核对（2026-11-14）
-
-以下为当时记录，2026-11-15用户已交回GPT。用户当时明确指定：GPT 额度耗尽，由 Deepseek 暂时接替 GPT 承担**开发者**职责。该轮只转移开发，不转移验收。规则已写入 [AGENTS.md](../../AGENTS.md) 与[角色与交接](roles-and-workflow.md)，要点：
-
-1. 本轮开发产物记开发自检，完成必要测试后固定待测范围、设 `awaiting_glm`、保留未提交代码并停下。
-2. Deepseek 不得兼任本阶段独立验收；小阶段测试栏留给 GLM 或用户另行指定、未参与该阶段开发的角色。
-3. 原 “GPT 最终技术复核” 栏位保留，由 GPT 额度恢复后填写，或由用户明确指定的另一未参与开发者代理。
-4. GPT 额度恢复或用户另行指定后本切换结束，历史记录不回写。
-
-**提交资格核对（只读，未执行任何提交）**：按 [AGENTS.md](../../AGENTS.md) 与[提交规范](commit-convention.md)，提交需同时满足“逻辑完整可回退”“小阶段 GLM 测试及 GPT 报告复核通过”“用户提交授权”三项。当前实测状态：
-
-- 授权：尚无任何提交授权记录。用户本次只授予开发者角色，不构成提交授权。
-- 门禁：M3.1～M3.4 已有独立测试与 GPT 复核，可支撑按阶段拆分；**M3.5无独立小阶段报告（2026-11-15整个M3大阶段全量矩阵已实测，但视觉基准变更与双轴发现待处置，见"下个会话入口"）**，整个M3最终门禁未判定。
-- 工作区：533 个待提交条目（45 修改、5 删除、483 未跟踪，其中 481 在 candidate-02 内）；暂存为空；`git diff --check` 通过；未发现凭据或大文件。
-- 可拆分性：M3.1～M3.4 的 `candidate-01/files` 完整可用（27/45/62/82 全命中），但 M3.1 的 15 个新增实现文件中有 9 个已被后续阶段改写，M3.2 有 1 个（`backend/src/kei/processing/documents.py`）。**严格按阶段还原历史时点需要从各候选快照取文件，不能直接用当前工作区。**
-- 被 git 忽略而未纳入提交：`.codex/config.toml`（本地子代理配置，按约定不入库）与 `docs/development/stages/m3-visual-fidelity/glm-incremental-02-test-report.md`（candidate-02 冻结后写入的独立复测报告，属验收记录，应随文档提交一并纳入而非混入实现提交）。
-
-结论：**当前不具备提交条件**，原因是缺提交授权与 M3.5/视觉还原阶段门禁未闭合，不是工作区状态问题。
+M1、M2、M3、M4.1、M4.2a 的既有验收与证据见[阶段索引](../development/stages/README.md)。
+Roboflow 仅有准备与 Spec 草案，未开发；Dagster、生产订阅 UI、知识服务、Curator 和部署尚未接入。
 
 ## 下个会话入口
 
-**本轮用户已接受M3仅ZIP项使用GLM Chromium替代验收，GPT已据此[正式收口M3](../development/stages/m3/codex-final-audit.md)。** 原DSH下载异常不改为passed，也不继续阻挡本轮阶段推进。
-
-用户已批准[M4.0原型](../../design-demos/m4-subscriptions/README.md)，原始HTML不变；[调研](../research/m4-continuous-acquisition-2026-11-15.md)和[原型13组自检](../development/stages/m4/prototype-self-check.md)保留。当前停在**M4.1 `awaiting_glm`**：先读[Spec](../development/stages/m4-1/spec.md)、[自检](../development/stages/m4-1/self-check.md)及[GLM交接](../development/stages/m4-1/handoff.md)，核对新候选哈希，实际执行本步链路。GPT本步开发自检不冒充跨模型验收；GLM报告交回并经GPT核对通过后，下一步才是M4.2a真实官方来源接入。
-
-提交方面已达到测试与技术复核条件，但本轮仅核对资格，按[提交准备记录](../development/stages/m3/commit-readiness.md)保留代码，不自动commit/push/合并。主分支和实验demo仍隔离，禁止把M4尚未验收的新稿标成M3已验实现。
-
-API8022/Vite5183是M3验证服务，未重启且没有本步新代码；旧8012/5173也不是M4.1对象。pytest使用第二PG55433，原55432现存数据保留；不得直接运行会覆盖连接到原配置的backend.ps1 check。按本步交接单使用受保护的隔离复验入口，先核实实际服务身份；原原型和实验服务不重启。
-
-复验方法提醒（避免重复踩坑）：
-- `Emulation.setDeviceMetricsOverride` 在跨工具调用时会重置，必须**在同一次脚本调用内完成"设尺寸→测量→截图"**，否则会得到与截图不一致的1264×805几何值。
-- 项目 `playwright.config.ts` 硬编码 `channel:'msedge'`，该通道已被IDM拦截下载。跑下载相关用例须用内置Chromium（设 `PLAYWRIGHT_BROWSERS_PATH=E:/Codex存储/KEICurator/.cache/playwright-browsers` 并覆盖config去掉channel），且必须显式 `KEI_E2E_ISOLATED=1`、从 `frontend` 目录执行。
-- 参照原型需带 `?palette=graphite`；`about:blank` 页面内跨源 fetch 会失败，须先导航到同源URL。
-
-业务矩阵继续读[M3.5/M3交接单](../development/stages/m3-5/handoff.md)、[功能自检](../development/stages/m3-5/self-check.md)及[M3 Spec](../development/stages/m3/spec.md)。[上轮工作区交接](../development/stages/m3-workspace-ui/handoff.md)与[其自检](../development/stages/m3-workspace-ui/self-check.md)仅作已有实现、历史测试及固定候选参考。复用既有M3.1～M3.4有效报告及证据，不改写历史候选或原GLM署名报告。
+先运行 `scripts/collaboration.ps1 context`，按上方对应任务领取下一合法动作。
+角色规则见[角色与交接](roles-and-workflow.md)，命令及恢复方法见[状态操作说明](state-workflow.md)。
+测试按产品固定交接使用经核实的 55433/kei_curator_test，保留 55432；不直接执行 backend.ps1 check。
+主工作区与 demo 实验工作树隔离；全部产物在 E 盘。验收通过不自动授权提交、推送、合并或部署。
+历史状态、角色切换与服务经验见[H1 前像](../archive/project-hardening-2026-11-17/current-state-before-h1.md)。

@@ -24,6 +24,16 @@ Matt 与 Huashu 的原安装使用现有 skill-installer 的 GitHub 安装脚本
 
 ## 如何使用
 
+2026-11-17曾新增本地扩展 `kei-handoff`，按用户要求将原 handoff 的摘要思路扩展为项目 E 盘交接、范围校验和原生 Codex 新会话续接。原 `handoff`、`claude-handoff` 未修改。该技能为本项目定制，不宣称来自上游固定提交；当时脚本源在 `scripts/handoff/`，宿主配置为 `.codex/hooks.json`，`.agents/skills/` 仍整体忽略。安装时 SKILL.md SHA-256 为 `e5186896d486a920d43bfdb0c9aad92cc5f799ecd7d699bf1be750bd6835f2fc`，openai.yaml 为 `75ebdbfc74a39267b13d4e170e04ad954a0acd5f99774e930f1343a1e52737e8`。使用及首次宿主审核见[会话交接](handoff-automation.md)，原测试和未覆盖范围见[技能审查](../research/handoff-skill-review-2026-11-17.md)。
+
+同日按用户最新要求，通用 [context-handoff](../../.agents/skills/context-handoff/SKILL.md) 六个文件整体迁入 `.agents/skills/context-handoff/` 实体目录，替换原发现链接；`kei-handoff` 移出技能目录，备份保留在项目 `.tmp/context-handoff-path-migration-20261117/`。当前配置与薄入口统一委托通用包，项目补充归入[会话交接](handoff-automation.md)，原账本与历史候选保留。范围与验证见[目录迁移记录](context-handoff-path-migration-2026-11-17.md)。
+
+随后按用户清理残留目录的要求，项目配置及运行器默认路径统一为 `.agents/handoff.json`，旧 `.agent` 退出根目录；账本与配置内容保留。当前变更、验证及可恢复位置见[清理记录](project-cleanup-2026-11-17.md)。
+
+2026-11-18 按用户本轮要求，当前本地 `context-handoff` 增补[源会话回查流程](../../.agents/skills/context-handoff/references/source-history.md)：交接缺信息或矛盾时按源 ID/前驱核查原始依据，覆盖活动和归档会话；主技能增加触发入口、交接定位要求和后继提示。此次为本地指令更新，运行器和既有冻结候选不变；验证记录位于项目 `.tmp/context-handoff-source-history-20261118/`。宿主边界见[交接说明](handoff-automation.md#交接缺信息时回查原会话)。
+
+同日按用户后续修正，接续会话默认显式继承源会话当前实际模型与推理强度，替代固定模型／ultra；子 Agent 则显式使用当前主会话模型和 high。主技能与[源设置读取方法](../../.agents/skills/context-handoff/references/codex.md#读取源会话的模型与推理强度)同步，运行器、hook、账本和冻结候选不改。当前源轮次参数读取与文档核验记录在项目 `.tmp/session-model-inheritance-20261118/`；未为本次配置修改新建会话或子 Agent，端到端继承仍待实际执行记录。
+
 2026-11-12用户明确偏好shadcn/ui的布局与UI控件，当前以官方[shadcn skill](../../.agents/skills/shadcn/SKILL.md)作为组件接入依据。通过已有skill-installer脚本、固定提交与显式E盘目标安装；临时目录和下载缓存位于E盘。此技能是操作说明，实际React控件通过官方CLI加入独立原型。CLI实际解析为4.23.0，技能固定提交不会自动固定线上registry内容，生成文件与lockfile单独保留。未向产品`frontend`初始化或自动引入全部控件。宿主下轮发现新skill前，本轮已直接读取本地文件与对应规则使用。
 
 当前Codex已发现项目级技能；其它Agent仍应确认其运行环境的技能发现机制。若未自动发现，可按任务直接读取对应SKILL.md及其相对引用。安装文件不等于所有宿主都已注册插件。技能提供按需采用的工作说明，不是持续运行的服务或应用框架。

@@ -1,0 +1,167 @@
+{
+  "stage": "H2",
+  "candidate_id": "H2/candidate-02",
+  "state": "awaiting_glm",
+  "state_revision": 5,
+  "definition": "Supplemental delivery hashes after report audit; implementation unchanged, original frozen scope retained; excludes own digest.",
+  "branch": "codex/m3-processing",
+  "head": "1fb98dba2812771faf459e42c50c5f1fb55cf6c4",
+  "original_scope": {
+    "path": "docs/development/stages/project-hardening/h2-scope.json",
+    "sha256": "f60e3ceb6cb8bd69197d099f77f446bc53c0f00f9bc6c3901f186f1d22b782a5"
+  },
+  "implementation": {
+    "path": "docs/development/stages/project-hardening/h2-implementation-02.json",
+    "sha256": "66725b2654fb32329e2e4017cdd23d30dc0ecf4b45d636e2402d6f682e2a8a58"
+  },
+  "received_report": {
+    "path": "docs/development/stages/project-hardening/h2-handoff-verification-2026-11-17.md",
+    "sha256": "80d376388c437c5abb8d85df396d6eddd55e7b57c3824d4a5af4d93c7f8adc68"
+  },
+  "parallel_drift_at_review_start": [
+    {
+      "path": "AGENTS.md",
+      "frozen_sha256": "4473adcddae552b8855073b532bdd164acc83eb43292da61f12995b3dfcbe6b7",
+      "current_sha256": "4ef05f046f0fa2271839de89dce7e6e1517e2ef4b0beeea80e0b5f7b0d16301f"
+    },
+    {
+      "path": "docs/development/stages/README.md",
+      "frozen_sha256": "28f62eef792054066a49afe8efaaf9848624bf9c3b7d633428f174a8022f1f3b",
+      "current_sha256": "1a628982ceb0e7923a4bc5652e352d63dd4bf1c554e01814daf416236f3ef33c"
+    }
+  ],
+  "differences_from_frozen_scope": [
+    {
+      "path": "AGENTS.md",
+      "frozen_sha256": "4473adcddae552b8855073b532bdd164acc83eb43292da61f12995b3dfcbe6b7",
+      "current_sha256": "4ef05f046f0fa2271839de89dce7e6e1517e2ef4b0beeea80e0b5f7b0d16301f",
+      "reason": "user-authorized parallel skill migration"
+    },
+    {
+      "path": "docs/collaboration/README.md",
+      "frozen_sha256": "eb21998f0206fb3508fd9c673acf5769521d4b02d719dc2af25b0634b2e331ef",
+      "current_sha256": "80eddee243ff5e425e5daba07b7ffff26e75a9c2a79c06c992eac3b8d72ca012",
+      "reason": "report audit navigation and state metadata; stage index also retains parallel M4.2b report links"
+    },
+    {
+      "path": "docs/collaboration/current-state.md",
+      "frozen_sha256": "2083d59a78ad41b2da3a3271b182caf849c63f88411278f921865ea5687621f7",
+      "current_sha256": "6235cc541cfd48510bce3d26a018655770ae1a8d3d50fd3430a4ef850afb69ef",
+      "reason": "report audit navigation and state metadata; stage index also retains parallel M4.2b report links"
+    },
+    {
+      "path": "docs/collaboration/state.json",
+      "frozen_sha256": "2daaeedca0871f0f62d17fe6c1c7e6dc34c36553e10abb0f289460c83fdec1ad",
+      "current_sha256": "4284fb23198a19f9208e40236f32ac2c97d8549a1bb221046839a087e57c0aa3",
+      "reason": "report audit navigation and state metadata; stage index also retains parallel M4.2b report links"
+    },
+    {
+      "path": "docs/development/stages/README.md",
+      "frozen_sha256": "28f62eef792054066a49afe8efaaf9848624bf9c3b7d633428f174a8022f1f3b",
+      "current_sha256": "9db9fc480f62f38612035aff8304602eb3e3f9925fc0b7c08d3b0e16b8ff7f1e",
+      "reason": "report audit navigation and state metadata; stage index also retains parallel M4.2b report links"
+    }
+  ],
+  "files": [
+    {
+      "path": ".codex/hooks.json",
+      "bytes": 1649,
+      "sha256": "f8a43a8b53299e48a980f72f63dae1d6902119f3671c98951d3590bceb9b4505"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 4294,
+      "sha256": "4ef05f046f0fa2271839de89dce7e6e1517e2ef4b0beeea80e0b5f7b0d16301f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2486,
+      "sha256": "e53e8cb2603e9dfc0338eb2bce6b4b2402c088bab3eb92037c6f5bbe2c382bbd"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 1409,
+      "sha256": "3c0f77a7b0d00447c31dbf1e265e7062ecb3155d1ff526011fc61a43d5071869"
+    },
+    {
+      "path": "docs/collaboration/README.md",
+      "bytes": 3225,
+      "sha256": "80eddee243ff5e425e5daba07b7ffff26e75a9c2a79c06c992eac3b8d72ca012"
+    },
+    {
+      "path": "docs/collaboration/current-state.md",
+      "bytes": 4138,
+      "sha256": "6235cc541cfd48510bce3d26a018655770ae1a8d3d50fd3430a4ef850afb69ef"
+    },
+    {
+      "path": "docs/collaboration/state-workflow.md",
+      "bytes": 5803,
+      "sha256": "e8f72ba60efb1d087bc2d09f191a2292db3b2b38583badba1b0f56e8cdf78935"
+    },
+    {
+      "path": "docs/collaboration/state.json",
+      "bytes": 5240,
+      "sha256": "4284fb23198a19f9208e40236f32ac2c97d8549a1bb221046839a087e57c0aa3"
+    },
+    {
+      "path": "docs/collaboration/state.schema.json",
+      "bytes": 8794,
+      "sha256": "33232256493168c73cdd36ad9fe3d3fb2dbb9fb2b1b0ab792e009dd50ca1aeef"
+    },
+    {
+      "path": "docs/development/stages/README.md",
+      "bytes": 14558,
+      "sha256": "9db9fc480f62f38612035aff8304602eb3e3f9925fc0b7c08d3b0e16b8ff7f1e"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h1-user-acceptance.md",
+      "bytes": 1483,
+      "sha256": "8880bd02ae01cdf738e500109b8eb89b9faf097fe4206c2be445d7c896d6d861"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h2-handoff.md",
+      "bytes": 5258,
+      "sha256": "e6a7e940f414e59cc567288e0b5f10c60fbea3a4469c26333fff83cdbc8132e2"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h2-implementation-02.json",
+      "bytes": 854,
+      "sha256": "66725b2654fb32329e2e4017cdd23d30dc0ecf4b45d636e2402d6f682e2a8a58"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h2-implementation.json",
+      "bytes": 854,
+      "sha256": "ee8e795b7b70a3581ea987ea95aa9af75ee6d05b4192f6d31cc5b38ec8e13d0e"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h2-self-check.md",
+      "bytes": 8175,
+      "sha256": "ad60568009ef15eacb02e9d4d2990b87eaa3088c499cfdff46fc7dd901897ea8"
+    },
+    {
+      "path": "scripts/collaboration.ps1",
+      "bytes": 568,
+      "sha256": "497c9e9e71d3ced7f6d1bad49c43a698a22520851b82d2dcec39eb1f59ded2ed"
+    },
+    {
+      "path": "scripts/collaboration/runtime.py",
+      "bytes": 22630,
+      "sha256": "720cdcf4b7a30590c2a3f91d741bdeef0b1230aa47aa8d752e9fdf5064748d72"
+    },
+    {
+      "path": "scripts/collaboration/test_runtime.py",
+      "bytes": 20022,
+      "sha256": "e102aace78c5ca9432493222d28de9a2ee1a52f38cd456235326b8ae7457eac1"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h2-handoff-verification-2026-11-17.md",
+      "bytes": 9271,
+      "sha256": "80d376388c437c5abb8d85df396d6eddd55e7b57c3824d4a5af4d93c7f8adc68"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h2-codex-review-01.md",
+      "bytes": 4946,
+      "sha256": "c195e0ff6a80bb243eae57d8710501353eb93c546eb65733607961f7b566af37"
+    }
+  ]
+}

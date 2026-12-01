@@ -22,3 +22,15 @@
 ## 路径迁移
 
 [2026-11-13 迁移清单](path-migrations-2026-11-13.json)保存旧路径和新路径的对应关系，用于解释旧交接包或冻结候选的引用。本轮只迁移当前工作区文档及导航，仓库外候选、日志、样本和压缩包未改写；旧 manifest 不再代表当前文档树。
+
+
+## H1 入口分层前像（2026-11-17）
+
+[H1 迁移表](../development/stages/project-hardening/h1-migration-map.md)对应旧段落、新权威入口及完整前像。归档保留旧状态和历史批准，不作为现行权限、角色或服务事实。
+
+- [AGENTS 前像](project-hardening-2026-11-17/agents-before-h1.md)
+- [current-state 前像](project-hardening-2026-11-17/current-state-before-h1.md)
+- [角色规则前像](project-hardening-2026-11-17/roles-before-h1.md)
+- [路线图前像](project-hardening-2026-11-17/roadmap-before-h1.md)
+- [平台设计前像](project-hardening-2026-11-17/platform-design-before-h1.md)
+- [前端 README 前像](project-hardening-2026-11-17/frontend-readme-before-h1.md)

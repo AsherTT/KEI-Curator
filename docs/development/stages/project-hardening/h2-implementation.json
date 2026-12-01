@@ -1,0 +1,25 @@
+{
+  "definition": "H2 runtime, tests, wrapper, schema and SessionStart definition; excludes state/projection/reports",
+  "files": [
+    {
+      "path": "scripts/collaboration/runtime.py",
+      "sha256": "ef9d81f33db53037a3482eab1708e44d6cd49cb27cc2902448a7e2bab33a3ee2"
+    },
+    {
+      "path": "scripts/collaboration/test_runtime.py",
+      "sha256": "e102aace78c5ca9432493222d28de9a2ee1a52f38cd456235326b8ae7457eac1"
+    },
+    {
+      "path": "scripts/collaboration.ps1",
+      "sha256": "497c9e9e71d3ced7f6d1bad49c43a698a22520851b82d2dcec39eb1f59ded2ed"
+    },
+    {
+      "path": ".codex/hooks.json",
+      "sha256": "f8a43a8b53299e48a980f72f63dae1d6902119f3671c98951d3590bceb9b4505"
+    },
+    {
+      "path": "docs/collaboration/state.schema.json",
+      "sha256": "33232256493168c73cdd36ad9fe3d3fb2dbb9fb2b1b0ab792e009dd50ca1aeef"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # M3修复增量独立复测报告
 
-> 只报告真实执行结果。未运行、受阻和跳过分别列明。本报告只覆盖[M3修复候选](../../../KEICurator-audits/M3/candidate-01/metadata.json)增量与受影响范围；原[全量报告](glm-full-acceptance-test-report.md)与[双轴报告](glm-full-acceptance-code-review.md)保持原样，按[codex-full-acceptance-audit](codex-full-acceptance-audit.md)裁定的继承范围引用。
+> 只报告真实执行结果。未运行、受阻和跳过分别列明。本报告只覆盖M3修复候选（仓库外冻结元数据：`E:/Codex存储/KEICurator-audits/M3/candidate-01/metadata.json`）增量与受影响范围；原[全量报告](glm-full-acceptance-test-report.md)与[双轴报告](glm-full-acceptance-code-review.md)保持原样，按[codex-full-acceptance-audit](codex-full-acceptance-audit.md)裁定的继承范围引用。
 
 - 测试角色／实际模型版本：**GLM**（本DSH会话实际执行；宿主未提供可核对的具体模型版本，不虚构）。执行时间2026-11-15 15:59～16:25。
 - 是否参与开发：未参与修复（修复由GPT Codex实施）。本轮为对修复增量的独立复测。
@@ -51,4 +51,4 @@
   2. lifecycle:222核心断言本轮单次通过，但DSS边界（>200来源）未专项构造——分页遍历逻辑上覆盖，实测止于当前118来源规模。
   3. 双轴原20项中延后/驳回的维护性建议（注册表统一、IO放大等）按裁定不阻塞验收，留待后续阶段评估。
 - 报告、日志和截图位置：`E:/Codex存储/KEICurator-audits/M3/evidence/glm/m3-incremental/`（393文件，清单manifest.json；backend/、annotation/、drift-negative/、legacy-compat/、browser-regression.log、dsh-*、fix-diff.patch）。
-- 下一角色与任务：GPT最终复核本报告与证据；通过后按[角色门禁](../../collaboration/roles-and-workflow.md)决定M3大阶段剩余门禁（DSH blocked项处置）与验收判定。不自动提交、不推送、不进入M4。
+- 下一角色与任务：GPT最终复核本报告与证据；通过后按[角色门禁](../../../collaboration/roles-and-workflow.md)决定M3大阶段剩余门禁（DSH blocked项处置）与验收判定。不自动提交、不推送、不进入M4。

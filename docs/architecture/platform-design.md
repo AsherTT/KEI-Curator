@@ -1,14 +1,10 @@
-# KEI 数据中台：质量优先的产品设计、三套方案与目录约定
+# KEI 数据中台：平台架构与依赖边界
 
-日期：2026-11-08，2026-11-09 复核更新（北京时间）  
-状态：2026-11-11，M1、M2已独立验收并经GPT最终复核；M3进入范围与前置设计，新页面结构待用户确认。当前架构与开发仍为GPT，完整中台尚未部署或运行外部采集。用户已明确当前本机使用，后续Docker打包再K8s上线，见[访问与部署决策](../decisions/0002-local-access-and-deployment.md)。实际状态与证据见[交接状态](../collaboration/current-state.md)。
+设计基线：2026-11-08 / 09；2026-11-17 H1 整理实现边界。本文说明架构及目标能力；当前候选、验收角色与下一动作统一见[当前状态](../collaboration/current-state.md)，不从设计描述推断已部署。
 
-优先级：用户已取消尽快落地要求，改为质量优先。此前基于速度选择原生门户、减少定制的理由不再作为前提。  
-当前讨论入口：本文件。此前 V0.2/V0.3 保留为历史调研，避免将多个时期的建议叠加。
+采用方案 A，基于 React/TypeScript/Vite、FastAPI 模块化单体、PostgreSQL、独立内容存储和独立解析进程。已有资产治理、多模态加工、人工核对、派生交付、持久订阅及官方和 HF 固定获取。Roboflow 接入见当前候选和阶段 Spec。Dagster、pgvector 知识检索、Deep Agents/LangGraph Curator 与 Docker/K8s 属后续目标。XLSX 使用 openpyxl 与原始 XML。
 
-开发顺序与阶段完成条件见 [七阶段开发路线](../development/roadmap.md)；实际进度见 [当前状态](../collaboration/current-state.md)。本文件的七个平台模块与开发阶段不一一对应。
-
-2026-11-09 补充：[harness、Roboflow 与 A 方案可靠性复核](../decisions/0001-harness-and-platform-boundaries.md)。Curator 首选验证 Deep Agents SDK，底层运行内核仍为 LangGraph；周期数据生产仍由 Dagster 承担。本轮推荐不是已验证上线的结论。
+质量优先；当前本机使用，后续 Docker 再 Kubernetes，见[访问与部署决策](../decisions/0002-local-access-and-deployment.md)。阶段顺序见[开发路线](../development/roadmap.md)，harness、Roboflow 与可靠性边界见[现行决策](../decisions/0001-harness-and-platform-boundaries.md)。方案 B/C、当日 Star 数值及早期状态见[设计前像归档](../archive/project-hardening-2026-11-17/platform-design-before-h1.md)，作为选型背景保留。
 
 ## 1. 这个产品是什么
 
@@ -18,7 +14,9 @@
 
 人通过前端使用；其他赛道 Agent 通过数据 API 或 Curator 使用。把 Curator 当“子 Agent”是任务上的委派关系，不要求各业务项目使用同一框架、进程或共享记忆，也不把平台代码复制到每个项目。接入先有统一 API，按实际接入需求提供 SDK/MCP 适配。
 
-## 2. 先看两种真实使用过程
+## 2. 两条目标使用过程
+
+以下描述完整产品的目标链路，周期调度、知识服务与 Curator 仍待对应阶段接入，不表示现在已无人值守运行。
 
 ### 平时没有客户提问，中台也在工作
 
@@ -79,7 +77,7 @@ Roboflow 是正式的一等图片/标注来源。以项目订阅检查版本，�
 
 获取数据用官方 API/SDK、HF、Roboflow，按需用 dlt/Crawl4AI 等成熟能力。发布前分别检查来源许可及数据质量；软件开源并不赋予所有底层数据任意使用权。
 
-## 5. 三套方案共有且必须定下的质量基线
+## 5. 质量基线
 
 1. 来源准入：来源、使用范围、许可、实际覆盖期间和成本可核查。
 2. 原始版本独立留存：文件/响应、哈希、清单、上游版本、获取上下文及修订关系。
@@ -94,7 +92,7 @@ Dagster 的关键检查需要明确阻断下游，并让发布步骤受其约束
 
 ## 6. 前后端共用选型
 
-三个方案共用 React + TypeScript + Vite 前端及 Python + FastAPI 后端。保持前后端方向稳定，不因目录平台选择反复更换主界面。第三方原生界面可用于管理员治理与运维。
+采用 React + TypeScript + Vite 前端及 Python + FastAPI 后端。保持前后端方向稳定，不因目录平台选择反复更换主界面。第三方原生界面如需接入，可用于管理员治理与运维。
 
 前端按需要使用 shadcn/ui、TanStack Query；数据库采用 PostgreSQL，迁移明确版本化；文件与大数据集进入独立文件/对象存储。文档检索以可替换组件实现，pgvector 可作起点，中文关键词、分词和重排须以样例验证。
 
@@ -102,7 +100,7 @@ Curator 的 Agent harness 首选验证 Deep Agents SDK，底层为 LangChain/Lan
 
 本轮选型不等于锁死所有运行时版本。Python、模型服务、解析器及容器的版本交集、资源容量需验证后冻结。全栈模板当前主分支的依赖要求不能未经兼容检查直接照搬。
 
-## 7. 方案 A：组件化产品型（当前推荐）
+## 7. 方案 A：组件化产品型（采用方向）
 
 ### 可以定版的组合
 
@@ -114,7 +112,7 @@ React/FastAPI 自有产品 + Dagster 数据生产平台 + Docling 文档解析 +
 
 我们只掌握 KEI 特有的来源、订阅、资产、不可变版本、质量报告、发布记录、访问规则和统一数据包。调度、解析、数据加载、向量搜索和 Agent 运行复用成熟能力，不从头制造这些通用系统。
 
-Dagster 管数据生产；Docling 管文档与表格解析；Deep Agents 为 Curator 提供研究型 harness，LangGraph 提供底层执行。文本、图片、表格采用统一资产/版本标识，但保留各自内容结构。来源 API 和平台 ID 经适配后使用，不渗透全项目。
+目标分工为：Dagster 管周期数据生产，Deep Agents 为 Curator 提供研究型 harness、LangGraph 提供底层执行，均待对应阶段接入。现有 Docling 管 PDF/OCR，XLSX 由独立 openpyxl/XML 运行环境保全单元格语义。文本、图片、表格采用统一资产/版本标识，但保留各自内容结构。来源 API 和平台 ID 经适配后使用，不渗透全项目。
 
 ### 适用与代价
 
@@ -126,81 +124,9 @@ Dagster 管数据生产；Docling 管文档与表格解析；Deep Agents 为 Cur
 
 依据当前尚无大量存量数仓/BI 治理负担、重视跨赛道能力复用及可替换性的已知需求，优先推荐 A。这是适配判断，不是实测准确率或运行成本结论。
 
-## 8. 方案 B：CKAN 数据集平台型
+## 8. 替代方案与调研背景
 
-### 可以定版的组合
-
-React/FastAPI 统一入口 + CKAN 资产目录与分发 + Dagster + Docling + Deep Agents SDK（基于 LangGraph）+ 独立获取快照/清单 + 知识与查询服务。
-
-CKAN 原生管理数据集、资源、许可、组织和访问规则，资源可以是 CSV、PDF、图片或外链，可省去相当一部分目录和发布功能。[CKAN 用户指南](https://docs.ckan.org/en/2.12/user-guide.html)
-
-### 谁负责什么
-
-CKAN 管目录/资源元数据和相应发布规则；KEI API 经适配使用它的 API。自有业务只记录额外的任务、快照及上下文关联，不复制一套可随意独立修改的目录。原始内容快照独立保存，CKAN 资源关联上游版本和快照。
-
-Dagster 仍负责真正的周期获取、检查及内容发布。CKAN 的远程目录收割不等于所有底层文件下载、知识加工或质量验证。图片标签语义、原文证据、PIT 与版本恢复仍需补充。
-
-### 适用与代价
-
-最适合围绕数据集的发现、订阅、发布、分享和下载运营。平台资产模型可直接复用，原生界面可用于管理。
-
-代价是 CKAN 模型/扩展适配、额外数据库/搜索依赖，以及自定义前端时的接口适配。其 FileStore 更新可以覆盖旧文件，不能当不可变版本库。CKAN 的 AGPL 许可也须纳入采用与分发计划。[CKAN 存储](https://docs.ckan.org/en/2.12/maintaining/filestore.html)、[许可证](https://github.com/ckan/ckan/blob/master/LICENSE.txt)
-
-### 本轮判断
-
-如果“可运营的数据集资源库”比定制数据任务交互更重要，B 可以定版。它与 A 具有相同质量门槛，不是质量较低的替代品。
-
-## 9. 方案 C：OpenMetadata 治理平台型
-
-### 可以定版的组合
-
-React/FastAPI 统一入口 + OpenMetadata 治理中心 + Dagster + Docling + Deep Agents SDK（基于 LangGraph）+ 独立资产存储/版本清单 + 查询服务。
-
-### 谁负责什么
-
-OpenMetadata 管支持资产的元数据、owner、术语、血缘及质量结果；Dagster 和来源适配器真正获取数据；原始资料与不可变内容版本独立保存；KEI 提供业务 API、Curator 和多模态质量规则。
-
-其“摄取”主要提取已有系统的元数据，不是免费全行业内容获取。原生质量能力以支持数据库的表/列为核心，文档 OCR、图片标签正确性、来源可靠性仍需自有检查。[元数据摄取](https://docs.open-metadata.org/v2.0.x/connectors/ingestion)、[质量能力](https://docs.open-metadata.org/v2.0.x/how-to-guides/data-quality-observability/quality)
-
-治理权限也不自动保护 KEI 的对象下载、SQL 或向量查询。多模态资产与元数据实体的映射、外部质量报告关联及统一访问策略必须验证。
-
-### 适用与代价
-
-最适合多个项目/团队共享大量数据库、数仓和数据产品，需要系统性治理和血缘分析的环境。原生治理界面和标准化模型价值较大。
-
-代价是平台运维、元数据同步、多模态映射与权限联动。不能因为用户改为质量优先，就推断更重的治理平台必然更合适。
-
-### 本轮判断
-
-若组织协作、数据系统数量和治理复杂度是主要约束，C 可以定版；当前尚无这些规模证据，所以不直接优先。
-
-## 10. 三套方案如何作决定
-
-| 选择依据 | A 组件化产品 | B CKAN 数据集平台 | C OpenMetadata 治理 |
-|---|---|---|---|
-| 中心能力 | 自主控制统一资产与任务产品 | 数据集/资源运营和分发 | 跨系统元数据与治理 |
-| 三类数据持续获取 | 共用来源适配和生产管线 | 同左 | 同左，元数据摄取不能替代取数 |
-| 质量保障 | 自有规则与闸门，成熟库辅助 | 相同基线，目录不等于质检 | 原生表/列测试＋自有多模态检查 |
-| 自有业务开发 | 较多，直接针对需求 | 较少基础目录开发，更多模型适配 | 更多平台集成和治理映射 |
-| 第三方领域模型约束 | 较少 | CKAN dataset/resource | OpenMetadata 元数据实体 |
-| 当前适配判断 | 推荐 | 数据集运营导向时选 | 治理规模明确时选 |
-
-三个方案的内容质量标准相同，不用虚构分数排名。RAGFlow 不单独凑成第四套或第三套完整中台；三套都可在知识服务位置比较接入它，但保留原始资产与自己的数据契约。[RAGFlow](https://github.com/infiniflow/ragflow)
-
-## 11. 已核查的开源基础
-
-以下为同日调研快照的约数，不是保证适配性的评分，相关原始记录在 docs/research。均已核查当日仍有维护活动；来源或连接器另行验收。
-
-本表为 2026-11-08 调研数值，2026-11-09 未将其全部刷新。新增 harness 候选 [Deep Agents](https://github.com/langchain-ai/deepagents) 的层级与能力已按当日官方文档复核，不以 Star 排名替代集成验证。
-
-| 项目 | Star 约数 | 作用 |
-|---|---:|---|
-| [Dagster](https://github.com/dagster-io/dagster) | 1.64 万 | 成熟数据生产、调度和运行平台 |
-| [Docling](https://github.com/docling-project/docling) | 7.03 万 | 文档解析及标准表示 |
-| [LangGraph](https://github.com/langchain-ai/langgraph) | 4.46 万 | 有状态 Agent 运行 |
-| [CKAN](https://github.com/ckan/ckan) | 5200 | 数据集目录与资源平台 |
-| [OpenMetadata](https://github.com/open-metadata/OpenMetadata) | 1.57 万 | 元数据与治理平台 |
-| [FastAPI 全栈模板](https://github.com/fastapi/full-stack-fastapi-template) | 4.62 万 | 工程布局与通用基础参考 |
+CKAN 数据集平台和 OpenMetadata 治理平台曾作为替代方案比较，未接入本项目。比较理由、成本、原官方引用及 2026-11-08 Star 快照完整保存在[设计前像归档第 8～11 节](../archive/project-hardening-2026-11-17/platform-design-before-h1.md#8-方案-bckan-数据集平台型)。较新的维护与许可快照见[2026-11-17 一手来源](../research/architecture-collaboration-sources-2026-11-17.md)；Star 不替代集成验证。
 
 ## 12. 目录分层：参考官方指南，形成自己的明确约定
 
@@ -212,7 +138,7 @@ OpenMetadata 管支持资产的元数据、owner、术语、血缘及质量结�
 - [FastAPI SDK 生成](https://fastapi.tiangolo.com/advanced/generate-clients/)：从 OpenAPI 生成客户端，减少字段漂移；OpenAPI 是接口标准。
 - [Dagster 项目组织](https://dagster.io/docs/guides/build/projects/project-structure/organizing-dagster-projects)：按业务概念组织资产、调度和定义；不强制业务逻辑全写入调度节点。
 
-建议单仓，保留前后端边界，自有后端先模块化。以下为目录约定，不提前创建大量空目录：
+采用单仓与模块化业务边界。以下为目标目录约定，包含尚未创建的后续目录；实际来源获取位于 `backend/src/kei/acquisition/`，不能把树中的 connectors/pipelines/retrieval/agents/deploy 视为均已实现：
 
 ```text
 KEICurator/
@@ -268,7 +194,7 @@ GitHub 使用一个主仓、短分支/PR、关键检查与发布标签。依赖�
 
 ## 13. 质量优先的开发与上线门槛
 
-取消此前按天/周承诺的赶工窗口，按能力验收推进。三个方案都使用以下相同标准：
+取消此前按天/周承诺的赶工窗口，按能力验收推进。平台使用以下标准：
 
 - 文本修订、表格历史改值、图片标注新版本能够被发现并建立修订关系。
 - 来源没有变化时不重复获取和加工；任务失败恢复不丢数、不重复发布。

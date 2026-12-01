@@ -1,0 +1,108 @@
+{
+  "stage": "H2",
+  "candidate_id": "H2/candidate-02",
+  "state": "awaiting_glm",
+  "state_revision": 4,
+  "branch": "codex/m3-processing",
+  "head": "1fb98dba2812771faf459e42c50c5f1fb55cf6c4",
+  "excludes_self_digest": true,
+  "files": [
+    {
+      "path": ".codex/hooks.json",
+      "before_sha256": "f2500621a2b6fddd944d5c7e0a4a1421428838f94ce1745f9d12dc322d57e591",
+      "after_sha256": "f8a43a8b53299e48a980f72f63dae1d6902119f3671c98951d3590bceb9b4505",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h2\\before\\.codex\\hooks.json"
+    },
+    {
+      "path": "AGENTS.md",
+      "before_sha256": "a377fa1abe7016cf8e678217208a91386474a9bdc517b48c84963254f390c11f",
+      "after_sha256": "4473adcddae552b8855073b532bdd164acc83eb43292da61f12995b3dfcbe6b7",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h2\\before\\AGENTS.md"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "3dabc555e344fecff905aa4c54d48ff022f820de862821785a50fa6204440864",
+      "after_sha256": "e53e8cb2603e9dfc0338eb2bce6b4b2402c088bab3eb92037c6f5bbe2c382bbd",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h2\\before\\README.md"
+    },
+    {
+      "path": "docs/README.md",
+      "before_sha256": "d13db85040a8291f0fc626f570f4543e8586bec667b8e9460d9342c524704a52",
+      "after_sha256": "3c0f77a7b0d00447c31dbf1e265e7062ecb3155d1ff526011fc61a43d5071869",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h2\\before\\docs\\README.md"
+    },
+    {
+      "path": "docs/collaboration/README.md",
+      "before_sha256": "d9dee5804d6f7fa57fed9d475bd29399d08aab4ff5963aac8760ea67384648eb",
+      "after_sha256": "eb21998f0206fb3508fd9c673acf5769521d4b02d719dc2af25b0634b2e331ef",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h2\\before\\docs\\collaboration\\README.md"
+    },
+    {
+      "path": "docs/collaboration/current-state.md",
+      "before_sha256": "5dcd4259ee36fc25bb19b72f09801d31592771003324b479b619b9c0bc9b7927",
+      "after_sha256": "2083d59a78ad41b2da3a3271b182caf849c63f88411278f921865ea5687621f7",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h2\\before\\docs\\collaboration\\current-state.md"
+    },
+    {
+      "path": "docs/collaboration/state-workflow.md",
+      "before_sha256": null,
+      "after_sha256": "e8f72ba60efb1d087bc2d09f191a2292db3b2b38583badba1b0f56e8cdf78935"
+    },
+    {
+      "path": "docs/collaboration/state.json",
+      "before_sha256": null,
+      "after_sha256": "2daaeedca0871f0f62d17fe6c1c7e6dc34c36553e10abb0f289460c83fdec1ad"
+    },
+    {
+      "path": "docs/collaboration/state.schema.json",
+      "before_sha256": null,
+      "after_sha256": "33232256493168c73cdd36ad9fe3d3fb2dbb9fb2b1b0ab792e009dd50ca1aeef"
+    },
+    {
+      "path": "docs/development/stages/README.md",
+      "before_sha256": "88f7ce6644c8eacaad9d869702ff80e9cc69f8bd6e801456d857ed2c616a0179",
+      "after_sha256": "28f62eef792054066a49afe8efaaf9848624bf9c3b7d633428f174a8022f1f3b",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h2\\before\\docs\\development\\stages\\README.md"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h1-user-acceptance.md",
+      "before_sha256": null,
+      "after_sha256": "8880bd02ae01cdf738e500109b8eb89b9faf097fe4206c2be445d7c896d6d861"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h2-handoff.md",
+      "before_sha256": null,
+      "after_sha256": "e6a7e940f414e59cc567288e0b5f10c60fbea3a4469c26333fff83cdbc8132e2"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h2-implementation-02.json",
+      "before_sha256": null,
+      "after_sha256": "66725b2654fb32329e2e4017cdd23d30dc0ecf4b45d636e2402d6f682e2a8a58"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h2-implementation.json",
+      "before_sha256": null,
+      "after_sha256": "ee8e795b7b70a3581ea987ea95aa9af75ee6d05b4192f6d31cc5b38ec8e13d0e"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h2-self-check.md",
+      "before_sha256": null,
+      "after_sha256": "ad60568009ef15eacb02e9d4d2990b87eaa3088c499cfdff46fc7dd901897ea8"
+    },
+    {
+      "path": "scripts/collaboration.ps1",
+      "before_sha256": null,
+      "after_sha256": "497c9e9e71d3ced7f6d1bad49c43a698a22520851b82d2dcec39eb1f59ded2ed"
+    },
+    {
+      "path": "scripts/collaboration/runtime.py",
+      "before_sha256": null,
+      "after_sha256": "720cdcf4b7a30590c2a3f91d741bdeef0b1230aa47aa8d752e9fdf5064748d72"
+    },
+    {
+      "path": "scripts/collaboration/test_runtime.py",
+      "before_sha256": null,
+      "after_sha256": "e102aace78c5ca9432493222d28de9a2ee1a52f38cd456235326b8ae7457eac1"
+    }
+  ]
+}

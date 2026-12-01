@@ -1,0 +1,92 @@
+{
+  "candidate_id": "H3/candidate-03",
+  "previous_candidate": "H3/candidate-02 (retained; loaded-helper fix complete, HF classification regression unresolved)",
+  "root": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h3\\workspace",
+  "frozen_source": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h3\\candidate-03\\source",
+  "base_head": "1fb98dba2812771faf459e42c50c5f1fb55cf6c4",
+  "definition": "H3 runtime identity plus isolated HF CONNECT watchdog classification fix; main M4.2b unchanged",
+  "scope_addition": [
+    "backend/src/kei/acquisition/huggingface.py",
+    "backend/tests/test_huggingface_http.py"
+  ],
+  "files": [
+    {
+      "path": "backend/document-runtime/convert.py",
+      "bytes": 12146,
+      "sha256": "f2e025e111a1f6b3db8f1da8cbb4c6e4b6a00ff36b2b40f08c7c57fafc96d303",
+      "base_sha256": "95e74c4e1ed5fcef2aa74c84fca40348577dfbb96150c5de2082e7849a8cb99d"
+    },
+    {
+      "path": "backend/document-runtime/prepare_models.py",
+      "bytes": 9714,
+      "sha256": "16c7bbd5e2f933b091fa95c2bb183b7b7a9a7acb6757fe1ff0b6392ce388d9a4",
+      "base_sha256": "13ac20be0a230b5280c7ac8930934a47549febe3c4622245c149532e4f68cbab"
+    },
+    {
+      "path": "backend/README.md",
+      "bytes": 21643,
+      "sha256": "b325600d7d9418ac310866c9026131ea7eaec0f1db45e289023e4ea829466e05",
+      "base_sha256": "ccc79b6622af907802daef1bd3b342fa47f7f858153b6571bd2810dc03107906"
+    },
+    {
+      "path": "backend/src/kei/acquisition/huggingface.py",
+      "bytes": 25174,
+      "sha256": "c7302667f3ac589d158859c111fe5ef13111419d7fa8539c73676ac39a5eb205",
+      "base_sha256": "64da73757c1abde6b8a9a61e1d0e3a4e1db025402b385889c18201c0b61df2f0"
+    },
+    {
+      "path": "backend/src/kei/processing/documents.py",
+      "bytes": 17355,
+      "sha256": "b0d5a769dc43f2aa903a3298a0a45a1302a00ccc214fe902bd49335cdc6dba28",
+      "base_sha256": "9089cbd66556c4765bf01c856acc8e000a80678a9dbd0d8e3a9edf175d9a7849"
+    },
+    {
+      "path": "backend/src/kei/processing/runtime_identity.py",
+      "bytes": 1866,
+      "sha256": "7b016311100f89d239956df6216fe90ebf3f8b631c9832208811645e48c22071",
+      "base_sha256": null
+    },
+    {
+      "path": "backend/src/kei/processing/tables.py",
+      "bytes": 4443,
+      "sha256": "567b78688f2593d4b9ddba6d56e95668dbfa4687111ef5d079eded2df27cc54f",
+      "base_sha256": "4237c21c03f18201e41229cf46e045482dd1e160e7933eb94d519003e1ccfa2e"
+    },
+    {
+      "path": "backend/table-runtime/convert.py",
+      "bytes": 32655,
+      "sha256": "c4ff859a1d5a45d72c9692631ae54756c667f0c345dbd9552d193cb5c4aada2f",
+      "base_sha256": "e3682cb85970029f2dc4f06179abc75a26643cc2a65a3909153cc72bb372cb21"
+    },
+    {
+      "path": "backend/table-runtime/prepare.py",
+      "bytes": 1854,
+      "sha256": "a6d0f825b28d4a708549ee2a6d371bad5fedf94ae4ea1851921e3f7abd6e2883",
+      "base_sha256": "56e42ff81ce294ba01675bc31c3a65bb731c6758a66f5e744d7f130cc7f463a5"
+    },
+    {
+      "path": "backend/tests/test_document_worker.py",
+      "bytes": 13188,
+      "sha256": "0e2c1bf094ab030aa11c612afd8042ceb63adb5fe05250b1b26b63eaa975af20",
+      "base_sha256": "8caa3d7756d466b2f6fa5d3bcbedc7a90ba6edbf4037dc5f519a161f961dba53"
+    },
+    {
+      "path": "backend/tests/test_huggingface_http.py",
+      "bytes": 13704,
+      "sha256": "32fe760b01493025c77ecfaa4de02c9bf3acfff1383948f29a9990cbb40c4b6a",
+      "base_sha256": "1cd4acf63435622fa96c3221e940e0a235dede5fa942d6ee64b392e5147f3cf2"
+    },
+    {
+      "path": "backend/tests/test_runtime_identity.py",
+      "bytes": 8323,
+      "sha256": "3e5f347d1bc03f455e2c287149d9bb5fa90810ad1a76061bc149ed5162b4803c",
+      "base_sha256": null
+    },
+    {
+      "path": "backend/tests/test_table_worker.py",
+      "bytes": 5439,
+      "sha256": "fae17c2a457910dd2a4b4cea944d7f4391f47092a81f953b9e32249581fb1262",
+      "base_sha256": "539abcb29702e876e702b5a418747d80adab6a885b74f62875edb381f178dee3"
+    }
+  ]
+}

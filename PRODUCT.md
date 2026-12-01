@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-2026-11-15更新，依据用户访谈与现行平台规划整理。本文记录产品事实；业务边界与验收分别以[平台设计](docs/architecture/platform-design.md)、[功能地图](docs/development/feature-map.md)及[当前状态](docs/collaboration/current-state.md)为准。
+2026-11-16更新，依据用户访谈与现行平台规划整理。本文记录产品事实；业务边界与验收分别以[平台设计](docs/architecture/platform-design.md)、[功能地图](docs/development/feature-map.md)及[当前状态](docs/collaboration/current-state.md)为准。
 
 ## Platform
 
@@ -27,15 +27,14 @@ web
 
 - 平台职责包括来源订阅、持续获取、加工与质量发布、资产版本与权限、知识与数据服务、Curator、运行保障。Portal 是跨模块的统一入口。
 - M1～M7 是开发阶段，与业务模块不一一对应；界面模块应按业务职责命名。
-- M1、M2已验收：来源与许可、文本/CSV/静态图片导入、原件与固定版本、基础检查、隔离、发布/撤回及受控下载等已有业务基线。
-- [M3最终验收](docs/development/stages/m3/codex-final-audit.md)已通过：加工任务/尝试/血缘、PDF/OCR、XLSX语义保全、COCO/YOLO检查及人工核对、固定派生交付已有独立测试和GPT报告复核。解析/获取成功不代表语义已核实或自动发布；人工范围记录不是全量正确保证。用户仅接受本次ZIP下载项的Chromium替代验收，DSH异常保留。M4原型已批准，[M4.1](docs/development/stages/m4-1/spec.md)持久订阅、检查/尝试/观察及固定待获取任务完成开发自检，等待GLM独立测试；默认连接器未接通，生产订阅UI、真实持续取数、知识服务、Curator与部署尚未实现。设计示例继续与真实可用功能区分。
-- 官方来源、Hugging Face、Roboflow等是规划的数据来源；来源公开与下载成功均不能直接证明许可适用或语义质量合格。
+- 已交付能力包括来源/许可、固定原件与版本、基础检查、加工/血缘、人工核对与派生交付；来源接入严格限制在各阶段批准的范围内。当前实现与未实现能力见[功能地图](docs/development/feature-map.md)，当前候选和验收事实只在[当前状态](docs/collaboration/current-state.md)维护。
+- 解析/获取成功不代表语义已核实或自动发布；人工抽样记录不保证全量正确。公开可下载不证明许可适用。各来源文件大小、协议和网络边界以对应 Spec 为准。
 - 原件及旧版本保留，加工可追溯；新批次不合格时隔离，保留上一可用版本。Agent复用平台许可与质量规则。
 - 现有 React + TypeScript + Vite 前端、FastAPI 后端及已确定业务规则沿用。用户曾要求舍弃旧页面与原型设计；旧稿保留审计用途，当前以用户批准的shadcn Portal布局为视觉与组件依据。
 
 ## Brand Commitments
 
-产品名称为 KEI-Curator。2026-11-12用户批准当前shadcn Portal视觉布局，可据此继续开发；既定模块职责与入口沿用，不重开模块选择。首页第二轮动效提案也已获正式开发批准，并与Portal完成M3-UI迁移；当前实际交付见[开发进度](docs/development/progress.md)。用户原话与批准边界记在[前端简报](docs/design/frontend-brief.md#最新决定2026-11-12)。视觉批准不等于M3业务验收或全部模块已实现。
+产品名称为 KEI-Curator。入口为首页 → Portal → 业务模块，沿用 shadcn/ui 控件和已批准8898 Home/Portal银墨灰 `graphite`。旧 A、Three.js 动效提案及早期 Portal 稿保留历史，当前批准边界见[设计决定](docs/design/direction-approved.md#首页与portal一比一还原银墨灰2026-11-14)和[前端简报](docs/design/frontend-brief.md)。设计批准不等于业务模块全部实现或验收。
 
 ## Evidence on Hand
 

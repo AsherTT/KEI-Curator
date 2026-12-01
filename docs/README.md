@@ -5,6 +5,7 @@
 | 需要了解的内容 | 入口 |
 |---|---|
 | 当前工作、下一角色与测试门禁 | [协作入口](collaboration/README.md) |
+| 项目维护 H2 的范围与证据 | [H2 交接](development/stages/project-hardening/h2-handoff.md)，历史 H1 收口见阶段索引 |
 | 中文提交格式、拆分与授权 | [提交规范](collaboration/commit-convention.md) |
 | 文档分类、命名与维护 | [文档管理约定](collaboration/documentation-guide.md) |
 | 平台架构与模块边界 | [架构](architecture/README.md) |

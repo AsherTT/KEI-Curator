@@ -1,0 +1,171 @@
+{
+  "stage": "H1",
+  "state": "awaiting_glm",
+  "head": "1fb98dba2812771faf459e42c50c5f1fb55cf6c4",
+  "branch": "codex/m3-processing",
+  "scope_excludes_self_hash": true,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "before_sha256": "d3c4a7765498da06ea284745fc2c93586fb2595128d7b5cc36aadd565629cc2f",
+      "after_sha256": "a377fa1abe7016cf8e678217208a91386474a9bdc517b48c84963254f390c11f",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\AGENTS.md"
+    },
+    {
+      "path": "PRODUCT.md",
+      "before_sha256": "f2dad2ce0795d4d7d6d240d64d8032153b71facb4dbcd8d3a4e03a33714d1552",
+      "after_sha256": "02ed1dd37d562daea3bb0d54e70c1ae0220237ff1dd91fba40a6ef50aceb8c25",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\PRODUCT.md"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "37747edc388fedc43f738d5ac725e9fdfc35584516ea7ef8eef01ed4febf1427",
+      "after_sha256": "3dabc555e344fecff905aa4c54d48ff022f820de862821785a50fa6204440864",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\README.md"
+    },
+    {
+      "path": "docs/README.md",
+      "before_sha256": "6df62c036b5105add66eb760da22cdc14d9961454ae7b0218907dfbe23ea79e7",
+      "after_sha256": "d13db85040a8291f0fc626f570f4543e8586bec667b8e9460d9342c524704a52",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\README.md"
+    },
+    {
+      "path": "docs/architecture/platform-design.md",
+      "before_sha256": "99fd7cd7d08a337da7eeaeb42c169444013292953760d7b0caf9ca6179323515",
+      "after_sha256": "ef37923cb410207585ea29966168b434b83ba5c8372d1212c86b7438e29deba4",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\architecture\\platform-design.md"
+    },
+    {
+      "path": "docs/archive/README.md",
+      "before_sha256": "8afe92d0dcaefb05d10697e7c1d174252b331a0093a9283872d377c846c387b0",
+      "after_sha256": "f4a703d8854243eaf83e58a796aa415520deceb730a2d88210599cd2c116434f",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\archive\\README.md"
+    },
+    {
+      "path": "docs/archive/project-hardening-2026-11-17/agents-before-h1.md",
+      "before_sha256": null,
+      "after_sha256": "35c0a6b645bf0d3585a805cddea02de6b3c603285359938ad7ebc8787342be98",
+      "before_copy": null
+    },
+    {
+      "path": "docs/archive/project-hardening-2026-11-17/current-state-before-h1.md",
+      "before_sha256": null,
+      "after_sha256": "bc2e98316813c81b4208d8d45aefe3b5a53f9f2e84cda9ad802fa77c2b965b14",
+      "before_copy": null
+    },
+    {
+      "path": "docs/archive/project-hardening-2026-11-17/frontend-readme-before-h1.md",
+      "before_sha256": null,
+      "after_sha256": "5a343403caeed54b3b7c4cdb356503cf9fe91eaaf8273345cb69bc9e46127424",
+      "before_copy": null
+    },
+    {
+      "path": "docs/archive/project-hardening-2026-11-17/platform-design-before-h1.md",
+      "before_sha256": null,
+      "after_sha256": "33ba652a6025300c537976d1426c4c79e32f951e2448abb0c426617df372c53b",
+      "before_copy": null
+    },
+    {
+      "path": "docs/archive/project-hardening-2026-11-17/roadmap-before-h1.md",
+      "before_sha256": null,
+      "after_sha256": "b953ed0e89294733b20ca4f860904a4ad3796070647e29798824a4f90d5433c0",
+      "before_copy": null
+    },
+    {
+      "path": "docs/archive/project-hardening-2026-11-17/roles-before-h1.md",
+      "before_sha256": null,
+      "after_sha256": "41cc9beb1018e8ae4e77a783b72476ecf5c36413695d417a085efa48aa5fb6d6",
+      "before_copy": null
+    },
+    {
+      "path": "docs/collaboration/README.md",
+      "before_sha256": "9c9aea3da2567bfe88c65aa93219189732a147a08d4e0b68c3f41c9265fcd29b",
+      "after_sha256": "d9dee5804d6f7fa57fed9d475bd29399d08aab4ff5963aac8760ea67384648eb",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\collaboration\\README.md"
+    },
+    {
+      "path": "docs/collaboration/current-state.md",
+      "before_sha256": "03d04d1d29458f8684b465e987e9d80d0998dbc08ec1fadc1f2db03472c97efd",
+      "after_sha256": "5dcd4259ee36fc25bb19b72f09801d31592771003324b479b619b9c0bc9b7927",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\collaboration\\current-state.md"
+    },
+    {
+      "path": "docs/collaboration/roles-and-workflow.md",
+      "before_sha256": "079652c71eb79ac8a33a5ebda100e3a37b8de90f60e5683705b4d45383dac42e",
+      "after_sha256": "321445a140a820f671e6bec061ad3c6b49ff1f43a5939e26de3c68916756b1e0",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\collaboration\\roles-and-workflow.md"
+    },
+    {
+      "path": "docs/development/feature-map.md",
+      "before_sha256": "ddbf1881195438cce33ddb4f6fcdcfb5230b30dcdb89ef287dc53bf4b2251c25",
+      "after_sha256": "d055059dae42ebf5dcb94ee9dc3136f02c2b9c6bd9599ca9a657f1a732d633d0",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\development\\feature-map.md"
+    },
+    {
+      "path": "docs/development/progress.md",
+      "before_sha256": "65620ba386335157d0d393a0b9402a5ae1926c4a53acb072c2b48ae3755b55e8",
+      "after_sha256": "2e0eab0e7e0d0c200c4a7b1f935ad08e4911bc7068094d2fcef77adff07696da",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\development\\progress.md"
+    },
+    {
+      "path": "docs/development/roadmap.md",
+      "before_sha256": "bca0783549198d25a82863776ba4e9c397c3708fe35d29fe7440cf479966ab1e",
+      "after_sha256": "de2b458549842ff25d52bb44a21512753e315b16e097715e370ed4498dc2d816",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\development\\roadmap.md"
+    },
+    {
+      "path": "docs/development/stages/README.md",
+      "before_sha256": "5039e7eac8fc753ac61b9fc103b168b747c0d34d506a43055dd16a0738e04d8a",
+      "after_sha256": "88f7ce6644c8eacaad9d869702ff80e9cc69f8bd6e801456d857ed2c616a0179",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\development\\stages\\README.md"
+    },
+    {
+      "path": "docs/development/stages/m3/glm-full-acceptance-code-review.md",
+      "before_sha256": "9b9f7a2c70aeebc2d796cc08b03c5bad24168147aac454b2a6c488e3885beee8",
+      "after_sha256": "67bb5711755124d53a4247502bd0716ba5b4883ee8dc828a2999d2bccdc78601",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\development\\stages\\m3\\glm-full-acceptance-code-review.md"
+    },
+    {
+      "path": "docs/development/stages/m3/glm-full-acceptance-test-report.md",
+      "before_sha256": "0a667739dff9eb221a309176d08c8caf1ee863a948717531696157cbf269f75e",
+      "after_sha256": "ec29f733e862c190012470702c2be068036ec262ff24eb11bf005cf52ec47abb",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\development\\stages\\m3\\glm-full-acceptance-test-report.md"
+    },
+    {
+      "path": "docs/development/stages/m3/glm-incremental-01-test-report.md",
+      "before_sha256": "a06611aee50829012522d2fd1e9a0df12c145a8675271cc69ba39b53370b8830",
+      "after_sha256": "32ab7936ed5614b03365cf2c067b6f96fd4406f2dea5b30f1928660c6ec0964a",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\docs\\development\\stages\\m3\\glm-incremental-01-test-report.md"
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h1-codex-review-01.md",
+      "before_sha256": null,
+      "after_sha256": "5754eea6ae98ffeac71023e93a8c73a57e19ed8ca7fd7750a4e801b0f7889be1",
+      "before_copy": null
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h1-handoff.md",
+      "before_sha256": null,
+      "after_sha256": "391d2fdf1f0b308ca2f047bee47bd2ae84b0abaf0109c55b47ea4f266b6c7c96",
+      "before_copy": null
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h1-migration-map.md",
+      "before_sha256": null,
+      "after_sha256": "839cfd1750dec8ce495cc301b269d02fd9bb96229c289fac32ff7ae39acc828f",
+      "before_copy": null
+    },
+    {
+      "path": "docs/development/stages/project-hardening/h1-self-check.md",
+      "before_sha256": null,
+      "after_sha256": "bd1ddf25a72ef12a167973289884f578de48c1b02d56131382796528ac06b99a",
+      "before_copy": null
+    },
+    {
+      "path": "frontend/README.md",
+      "before_sha256": "a3a91715bec9d4c9168cacd7824fda590721b88edc8e57a51d11a78b78cebf75",
+      "after_sha256": "9c59763d48c9379122db6a114c96b8d5c89b35411c13f7f6dd26ff6fe6662ff8",
+      "before_copy": "E:\\Codex存储\\KEICurator\\.tmp\\project-hardening-h1\\before\\frontend\\README.md"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 ## 测试对象与计划
 
-- 任务／Spec 与验收条件：整个M3大阶段独立全量验收矩阵。按[M3.5/M3交接](../../development/stages/m3-5/handoff.md)、[M3 Spec](../../development/stages/m3/spec.md)、[独立验收准备矩阵](../../../../../KEICurator/.tmp/m3-visual-fidelity/codex-review-02/m3-acceptance-plan.md)（工作区副本）执行：后端四类检查（第二PG实例）、PDF/OCR、XLSX、COCO/YOLO真实语义、四parser完整发布闭环+独立探针、前端工程+隔离Chromium浏览器回归、指定DSH链路、Standards/Spec双轴审查。
+- 任务／Spec 与验收条件：整个M3大阶段独立全量验收矩阵。按[M3.5/M3交接](../m3-5/handoff.md)、[M3 Spec](spec.md)、[独立验收准备矩阵](../../../../../KEICurator/.tmp/m3-visual-fidelity/codex-review-02/m3-acceptance-plan.md)（工作区副本）执行：后端四类检查（第二PG实例）、PDF/OCR、XLSX、COCO/YOLO真实语义、四parser完整发布闭环+独立探针、前端工程+隔离Chromium浏览器回归、指定DSH链路、Standards/Spec双轴审查。
 - 测试角色（GLM / Deepseek）／实际模型版本：**GLM**（本DSH会话实际承担独立验收；宿主未提供可核对的具体模型版本，不虚构。执行期2026-11-14 23:10 ～ 2026-11-15 00:40）。
 - 是否参与该阶段开发；接替时原报告／本次实际执行范围：**未参与M3.1～M3.5及视觉还原开发**（开发者为GPT Codex及同模型助手，见各阶段交接）。本次为全新执行，不基于本人旧报告继承——旧M3.1～M3.4报告保留原署名，本轮全部矩阵实际重跑，仅历史冻结证据（truth/runtime/model SHA清单）按哈希核对复用。
 - 分支／baseSHA／headSHA／dirty 改动清单：分支`codex/m3-processing`；base=head=`9a3dd7f9f08a322c6bd2f081483fe492d214b70d`（M3.1～M3.5全部未提交）；暂存为空；dirty为累计未提交实现（533条目：45修改/5删除/483未跟踪），验收期间未改任何产品源码。
