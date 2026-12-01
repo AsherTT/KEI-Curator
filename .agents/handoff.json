@@ -1,0 +1,7 @@
+{
+  "store": ".tmp/kei-handoff",
+  "ratio": 0.7,
+  "signal_name": "KEI_HANDOFF_REQUIRED",
+  "skill_path": ".agents/skills/context-handoff/SKILL.md",
+  "startup_context": "KEI 项目接手：先读 docs/collaboration/README.md、docs/collaboration/current-state.md 及本任务 spec。角色和独立验收按 docs/collaboration/roles-and-workflow.md；交接使用 .agents/skills/context-handoff/SKILL.md，项目补充见 docs/collaboration/handoff-automation.md。"
+}
