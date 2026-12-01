@@ -1,0 +1,1820 @@
+{
+  "scope": "Git tracked and nonignored untracked Markdown; excludes design-demos and third-party license docs from owned checks. Links/anchors are static candidates, requiring manual confirmation.",
+  "all_markdown_count": 238,
+  "owned_markdown_count": 176,
+  "owned_markdown_bytes": 1509074,
+  "missing_local_links": [
+    {
+      "file": "docs/development/stages/m3/glm-full-acceptance-code-review.md",
+      "line": 3,
+      "target": "../../../.agents/skills/code-review/SKILL.md"
+    },
+    {
+      "file": "docs/development/stages/m3/glm-full-acceptance-code-review.md",
+      "line": 5,
+      "target": "../roles-and-workflow.md#未提交代码验收"
+    },
+    {
+      "file": "docs/development/stages/m3/glm-full-acceptance-code-review.md",
+      "line": 12,
+      "target": "../../development/stages/m3-5/handoff.md"
+    },
+    {
+      "file": "docs/development/stages/m3/glm-full-acceptance-code-review.md",
+      "line": 25,
+      "target": "../../development/stages/m3/spec.md"
+    },
+    {
+      "file": "docs/development/stages/m3/glm-full-acceptance-code-review.md",
+      "line": 25,
+      "target": "../../design/direction-approved.md#方案b8898材质语言加重新构图2026-11-15"
+    },
+    {
+      "file": "docs/development/stages/m3/glm-full-acceptance-code-review.md",
+      "line": 27,
+      "target": "../../../AGENTS.md"
+    },
+    {
+      "file": "docs/development/stages/m3/glm-full-acceptance-test-report.md",
+      "line": 7,
+      "target": "../../development/stages/m3-5/handoff.md"
+    },
+    {
+      "file": "docs/development/stages/m3/glm-full-acceptance-test-report.md",
+      "line": 7,
+      "target": "../../development/stages/m3/spec.md"
+    },
+    {
+      "file": "docs/development/stages/m3/glm-incremental-01-test-report.md",
+      "line": 3,
+      "target": "../../../KEICurator-audits/M3/candidate-01/metadata.json"
+    },
+    {
+      "file": "docs/development/stages/m3/glm-incremental-01-test-report.md",
+      "line": 54,
+      "target": "../../collaboration/roles-and-workflow.md"
+    }
+  ],
+  "anchor_candidates": [],
+  "document_stats": [
+    {
+      "path": "docs/collaboration/current-state.md",
+      "bytes": 30792,
+      "lines": 150,
+      "longest_paragraph_chars": 2517,
+      "awaiting_glm_mentions": 5
+    },
+    {
+      "path": "docs/development/stages/m2/deepseek-test-report.md",
+      "bytes": 26709,
+      "lines": 167,
+      "longest_paragraph_chars": 3946,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/design/frontend-brief.md",
+      "bytes": 25425,
+      "lines": 156,
+      "longest_paragraph_chars": 616,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/m4-continuous-acquisition-2026-11-15.md",
+      "bytes": 24500,
+      "lines": 128,
+      "longest_paragraph_chars": 1663,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/architecture/platform-design.md",
+      "bytes": 24274,
+      "lines": 283,
+      "longest_paragraph_chars": 604,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/apple-design-impeccable-2026-11-11.md",
+      "bytes": 23353,
+      "lines": 154,
+      "longest_paragraph_chars": 3677,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m2/deepseek-incremental-test-report.md",
+      "bytes": 22135,
+      "lines": 170,
+      "longest_paragraph_chars": 5024,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/archive/plans/kei-data-platform-plan-v0-2.md",
+      "bytes": 21714,
+      "lines": 197,
+      "longest_paragraph_chars": 1191,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "backend/README.md",
+      "bytes": 20537,
+      "lines": 201,
+      "longest_paragraph_chars": 628,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/deepseek-incremental-test-report.md",
+      "bytes": 19005,
+      "lines": 108,
+      "longest_paragraph_chars": 5590,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/archive/plans/kei-tech-selection-review-v0-3.md",
+      "bytes": 17992,
+      "lines": 170,
+      "longest_paragraph_chars": 1120,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-ui/deepseek-code-review.md",
+      "bytes": 16795,
+      "lines": 112,
+      "longest_paragraph_chars": 2747,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/right-workspace-open-source-20261114.md",
+      "bytes": 16734,
+      "lines": 148,
+      "longest_paragraph_chars": 1510,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/roboflow-connector-readiness-2026-11-17.md",
+      "bytes": 16543,
+      "lines": 63,
+      "longest_paragraph_chars": 2532,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-ui/deepseek-test-report.md",
+      "bytes": 15186,
+      "lines": 147,
+      "longest_paragraph_chars": 2118,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/annotation-runtime-2026-11-13.md",
+      "bytes": 15131,
+      "lines": 81,
+      "longest_paragraph_chars": 1257,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/design-recovery-foundations-2026-11-12.md",
+      "bytes": 15085,
+      "lines": 120,
+      "longest_paragraph_chars": 613,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/collaboration/roles-and-workflow.md",
+      "bytes": 14905,
+      "lines": 110,
+      "longest_paragraph_chars": 771,
+      "awaiting_glm_mentions": 5
+    },
+    {
+      "path": "docs/development/stages/m1/glm-code-review.md",
+      "bytes": 14795,
+      "lines": 84,
+      "longest_paragraph_chars": 1855,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m2/deepseek-incremental-03-test-report.md",
+      "bytes": 14486,
+      "lines": 114,
+      "longest_paragraph_chars": 2908,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3/glm-full-acceptance-test-report.md",
+      "bytes": 14361,
+      "lines": 82,
+      "longest_paragraph_chars": 2217,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/xlsx-runtime-2026-11-13.md",
+      "bytes": 13918,
+      "lines": 75,
+      "longest_paragraph_chars": 1996,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/roadmap.md",
+      "bytes": 13804,
+      "lines": 74,
+      "longest_paragraph_chars": 1194,
+      "awaiting_glm_mentions": 3
+    },
+    {
+      "path": "docs/development/stages/m4-2a/deepseek-test-report.md",
+      "bytes": 13754,
+      "lines": 94,
+      "longest_paragraph_chars": 1818,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3/glm-full-acceptance-code-review.md",
+      "bytes": 13721,
+      "lines": 76,
+      "longest_paragraph_chars": 2074,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m2/deepseek-code-review.md",
+      "bytes": 13709,
+      "lines": 81,
+      "longest_paragraph_chars": 2009,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/derived-release-2026-11-13.md",
+      "bytes": 13393,
+      "lines": 79,
+      "longest_paragraph_chars": 986,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m2/deepseek-incremental-03-code-review.md",
+      "bytes": 13212,
+      "lines": 82,
+      "longest_paragraph_chars": 1767,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-ui/handoff.md",
+      "bytes": 13136,
+      "lines": 103,
+      "longest_paragraph_chars": 1140,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m4-1/spec.md",
+      "bytes": 13115,
+      "lines": 95,
+      "longest_paragraph_chars": 1049,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/decisions/0001-harness-and-platform-boundaries.md",
+      "bytes": 12737,
+      "lines": 139,
+      "longest_paragraph_chars": 880,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/README.md",
+      "bytes": 12612,
+      "lines": 198,
+      "longest_paragraph_chars": 901,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/collaboration/handoff/2026-11-14-frontend-demo-and-role-switch.md",
+      "bytes": 12571,
+      "lines": 231,
+      "longest_paragraph_chars": 649,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m1/glm-test-report.md",
+      "bytes": 12555,
+      "lines": 81,
+      "longest_paragraph_chars": 2959,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-ui/deepseek-incremental-02-test-report.md",
+      "bytes": 12212,
+      "lines": 102,
+      "longest_paragraph_chars": 2488,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-4/glm-test-report.md",
+      "bytes": 11703,
+      "lines": 123,
+      "longest_paragraph_chars": 1497,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-visual-fidelity/glm-test-report.md",
+      "bytes": 11017,
+      "lines": 157,
+      "longest_paragraph_chars": 933,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2b/deepseek-incremental-03-test-report.md",
+      "bytes": 10987,
+      "lines": 120,
+      "longest_paragraph_chars": 1309,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2b/spec.md",
+      "bytes": 10938,
+      "lines": 125,
+      "longest_paragraph_chars": 945,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "docs/development/stages/m2/deepseek-incremental-code-review.md",
+      "bytes": 10882,
+      "lines": 67,
+      "longest_paragraph_chars": 1728,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/deepseek-incremental-code-review.md",
+      "bytes": 10807,
+      "lines": 60,
+      "longest_paragraph_chars": 2034,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m2/handoff.md",
+      "bytes": 10785,
+      "lines": 104,
+      "longest_paragraph_chars": 887,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3/spec.md",
+      "bytes": 10695,
+      "lines": 71,
+      "longest_paragraph_chars": 670,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "docs/development/stages/m3-ui/codex-review.md",
+      "bytes": 10683,
+      "lines": 59,
+      "longest_paragraph_chars": 1343,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 10663,
+      "lines": 64,
+      "longest_paragraph_chars": 714,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "docs/research/design-recovery-skills-2026-11-12.md",
+      "bytes": 10570,
+      "lines": 64,
+      "longest_paragraph_chars": 651,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/deepseek-retest-05-code-review.md",
+      "bytes": 10452,
+      "lines": 64,
+      "longest_paragraph_chars": 1904,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m2/codex-deepseek-audit.md",
+      "bytes": 10334,
+      "lines": 76,
+      "longest_paragraph_chars": 875,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/deepseek-retest-05-test-report.md",
+      "bytes": 10289,
+      "lines": 86,
+      "longest_paragraph_chars": 3776,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2a/deepseek-incremental-02-test-report.md",
+      "bytes": 10254,
+      "lines": 89,
+      "longest_paragraph_chars": 1708,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-1/glm-test-report.md",
+      "bytes": 10054,
+      "lines": 70,
+      "longest_paragraph_chars": 2129,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/frontend-layout-options-2026-11-11.md",
+      "bytes": 10047,
+      "lines": 64,
+      "longest_paragraph_chars": 1421,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/deepseek-retest-04-test-report.md",
+      "bytes": 9953,
+      "lines": 84,
+      "longest_paragraph_chars": 3486,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/codex-deepseek-audit.md",
+      "bytes": 9919,
+      "lines": 66,
+      "longest_paragraph_chars": 1201,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/p0-1/glm-code-review.md",
+      "bytes": 9883,
+      "lines": 61,
+      "longest_paragraph_chars": 1396,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-3/glm-test-report.md",
+      "bytes": 9870,
+      "lines": 99,
+      "longest_paragraph_chars": 1340,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2b/deepseek-self-test-report.md",
+      "bytes": 9838,
+      "lines": 101,
+      "longest_paragraph_chars": 1181,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/docling-runtime-2026-11-13.md",
+      "bytes": 9818,
+      "lines": 55,
+      "longest_paragraph_chars": 2174,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-1/glm-test-report.md",
+      "bytes": 9804,
+      "lines": 98,
+      "longest_paragraph_chars": 1453,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m2/codex-incremental-02-audit.md",
+      "bytes": 9653,
+      "lines": 85,
+      "longest_paragraph_chars": 674,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3/glm-incremental-01-test-report.md",
+      "bytes": 9632,
+      "lines": 54,
+      "longest_paragraph_chars": 2325,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/official-http-acquisition-2026-11-16.md",
+      "bytes": 9527,
+      "lines": 59,
+      "longest_paragraph_chars": 664,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2b/codex-resume-audit.md",
+      "bytes": 9525,
+      "lines": 83,
+      "longest_paragraph_chars": 847,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-2/glm-test-report.md",
+      "bytes": 9441,
+      "lines": 100,
+      "longest_paragraph_chars": 1238,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-visual-fidelity/glm-incremental-02-test-report.md",
+      "bytes": 9410,
+      "lines": 153,
+      "longest_paragraph_chars": 979,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/deepseek-retest-04-code-review.md",
+      "bytes": 9406,
+      "lines": 59,
+      "longest_paragraph_chars": 1900,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/codex-retest-04-audit.md",
+      "bytes": 9266,
+      "lines": 62,
+      "longest_paragraph_chars": 1071,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-visual-fidelity/codex-report-audit.md",
+      "bytes": 9179,
+      "lines": 54,
+      "longest_paragraph_chars": 1243,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "docs/development/stages/m4-2a/glm-test-report.md",
+      "bytes": 9026,
+      "lines": 76,
+      "longest_paragraph_chars": 1677,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/m3-processing-foundation-2026-11-11.md",
+      "bytes": 8941,
+      "lines": 62,
+      "longest_paragraph_chars": 1272,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/codex-report-audit.md",
+      "bytes": 8822,
+      "lines": 72,
+      "longest_paragraph_chars": 1046,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/collaboration/skill-sources.md",
+      "bytes": 8615,
+      "lines": 53,
+      "longest_paragraph_chars": 1115,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2b/self-check-03.md",
+      "bytes": 8604,
+      "lines": 67,
+      "longest_paragraph_chars": 929,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-ui/deepseek-incremental-02-code-review.md",
+      "bytes": 8601,
+      "lines": 56,
+      "longest_paragraph_chars": 1509,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "frontend/README.md",
+      "bytes": 8528,
+      "lines": 60,
+      "longest_paragraph_chars": 599,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/design/direction-approved.md",
+      "bytes": 8358,
+      "lines": 63,
+      "longest_paragraph_chars": 328,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "docs/archive/design/redesign-directions.md",
+      "bytes": 8323,
+      "lines": 56,
+      "longest_paragraph_chars": 855,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/apple-design-skills-2026-11-11.md",
+      "bytes": 8298,
+      "lines": 58,
+      "longest_paragraph_chars": 1387,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3/codex-full-acceptance-audit.md",
+      "bytes": 8236,
+      "lines": 59,
+      "longest_paragraph_chars": 1000,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m4-2b/codex-report-audit-03.md",
+      "bytes": 8123,
+      "lines": 64,
+      "longest_paragraph_chars": 1372,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-ui/spec.md",
+      "bytes": 8083,
+      "lines": 61,
+      "longest_paragraph_chars": 944,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-3/self-check.md",
+      "bytes": 8033,
+      "lines": 50,
+      "longest_paragraph_chars": 1013,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-2/self-check.md",
+      "bytes": 7987,
+      "lines": 62,
+      "longest_paragraph_chars": 949,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m4/spec.md",
+      "bytes": 7941,
+      "lines": 52,
+      "longest_paragraph_chars": 1154,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m2/codex-final-audit.md",
+      "bytes": 7702,
+      "lines": 71,
+      "longest_paragraph_chars": 777,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2b/deepseek-self-correction-03.md",
+      "bytes": 7660,
+      "lines": 81,
+      "longest_paragraph_chars": 713,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-4/self-check.md",
+      "bytes": 7653,
+      "lines": 48,
+      "longest_paragraph_chars": 944,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-2/spec.md",
+      "bytes": 7589,
+      "lines": 64,
+      "longest_paragraph_chars": 968,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-4/spec.md",
+      "bytes": 7520,
+      "lines": 46,
+      "longest_paragraph_chars": 724,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3/incremental-handoff-01.md",
+      "bytes": 7408,
+      "lines": 51,
+      "longest_paragraph_chars": 732,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "docs/development/stages/m4-1/self-check.md",
+      "bytes": 7404,
+      "lines": 51,
+      "longest_paragraph_chars": 810,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "docs/design/prototype-first-workflow.md",
+      "bytes": 7330,
+      "lines": 40,
+      "longest_paragraph_chars": 982,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m4-2a/spec.md",
+      "bytes": 7267,
+      "lines": 40,
+      "longest_paragraph_chars": 594,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-5/spec.md",
+      "bytes": 7266,
+      "lines": 48,
+      "longest_paragraph_chars": 527,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-5/self-check.md",
+      "bytes": 7250,
+      "lines": 37,
+      "longest_paragraph_chars": 2259,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3/codex-incremental-01-audit.md",
+      "bytes": 7246,
+      "lines": 53,
+      "longest_paragraph_chars": 1163,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/design-recovery-2026-11-12.md",
+      "bytes": 7184,
+      "lines": 54,
+      "longest_paragraph_chars": 620,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-1/handoff.md",
+      "bytes": 7148,
+      "lines": 53,
+      "longest_paragraph_chars": 841,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-ui/self-check.md",
+      "bytes": 7096,
+      "lines": 55,
+      "longest_paragraph_chars": 1212,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-visual-fidelity/spec.md",
+      "bytes": 6981,
+      "lines": 48,
+      "longest_paragraph_chars": 739,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m1/spec.md",
+      "bytes": 6898,
+      "lines": 48,
+      "longest_paragraph_chars": 1282,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/progress.md",
+      "bytes": 6779,
+      "lines": 43,
+      "longest_paragraph_chars": 1429,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-visual-fidelity/self-check.md",
+      "bytes": 6720,
+      "lines": 49,
+      "longest_paragraph_chars": 699,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-3/spec.md",
+      "bytes": 6586,
+      "lines": 54,
+      "longest_paragraph_chars": 529,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2a/handoff.md",
+      "bytes": 6484,
+      "lines": 50,
+      "longest_paragraph_chars": 930,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "docs/development/stages/m3-visual-fidelity/handoff-02.md",
+      "bytes": 6442,
+      "lines": 37,
+      "longest_paragraph_chars": 946,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/p0-1/codex-report-audit.md",
+      "bytes": 6405,
+      "lines": 63,
+      "longest_paragraph_chars": 519,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m1/codex-retest-05-audit.md",
+      "bytes": 6275,
+      "lines": 60,
+      "longest_paragraph_chars": 560,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/unified-frontend-2026-11-14.md",
+      "bytes": 6053,
+      "lines": 42,
+      "longest_paragraph_chars": 1073,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-4/codex-final-audit.md",
+      "bytes": 6001,
+      "lines": 35,
+      "longest_paragraph_chars": 1538,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-3/codex-final-audit.md",
+      "bytes": 5978,
+      "lines": 36,
+      "longest_paragraph_chars": 1493,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2a/self-check.md",
+      "bytes": 5978,
+      "lines": 39,
+      "longest_paragraph_chars": 791,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m4-2a/lead-proxy-review-and-strip.md",
+      "bytes": 5973,
+      "lines": 83,
+      "longest_paragraph_chars": 545,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-3/handoff.md",
+      "bytes": 5947,
+      "lines": 51,
+      "longest_paragraph_chars": 588,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/collaboration/commit-convention.md",
+      "bytes": 5826,
+      "lines": 73,
+      "longest_paragraph_chars": 534,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-1/spec.md",
+      "bytes": 5748,
+      "lines": 47,
+      "longest_paragraph_chars": 680,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-2/handoff.md",
+      "bytes": 5743,
+      "lines": 49,
+      "longest_paragraph_chars": 642,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/p0-1/handoff.md",
+      "bytes": 5723,
+      "lines": 75,
+      "longest_paragraph_chars": 760,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m4-2c/preparation.md",
+      "bytes": 5684,
+      "lines": 46,
+      "longest_paragraph_chars": 878,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m4-2a/deepseek-final-audit-03.md",
+      "bytes": 5665,
+      "lines": 66,
+      "longest_paragraph_chars": 976,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/feature-map.md",
+      "bytes": 5662,
+      "lines": 43,
+      "longest_paragraph_chars": 854,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-4/handoff.md",
+      "bytes": 5549,
+      "lines": 43,
+      "longest_paragraph_chars": 852,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-2/codex-final-audit.md",
+      "bytes": 5539,
+      "lines": 34,
+      "longest_paragraph_chars": 1443,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3/codex-final-audit.md",
+      "bytes": 5386,
+      "lines": 40,
+      "longest_paragraph_chars": 1194,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2b/incremental-handoff-03.md",
+      "bytes": 5297,
+      "lines": 48,
+      "longest_paragraph_chars": 848,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "docs/development/stages/m4-2a/incremental-handoff-02.md",
+      "bytes": 5218,
+      "lines": 44,
+      "longest_paragraph_chars": 433,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/research/frontend-design-skills-2026-11-10.md",
+      "bytes": 5203,
+      "lines": 41,
+      "longest_paragraph_chars": 654,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-1/codex-final-audit.md",
+      "bytes": 5128,
+      "lines": 29,
+      "longest_paragraph_chars": 1249,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2b/self-check.md",
+      "bytes": 5118,
+      "lines": 87,
+      "longest_paragraph_chars": 569,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-workspace-ui/self-check.md",
+      "bytes": 5044,
+      "lines": 39,
+      "longest_paragraph_chars": 731,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "PRODUCT.md",
+      "bytes": 5015,
+      "lines": 57,
+      "longest_paragraph_chars": 882,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-5/handoff.md",
+      "bytes": 4925,
+      "lines": 27,
+      "longest_paragraph_chars": 756,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/archive/skill-installations/design-skills-install-check.md",
+      "bytes": 4924,
+      "lines": 54,
+      "longest_paragraph_chars": 630,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/self-check.md",
+      "bytes": 4877,
+      "lines": 37,
+      "longest_paragraph_chars": 612,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-visual-fidelity/handoff.md",
+      "bytes": 4871,
+      "lines": 34,
+      "longest_paragraph_chars": 633,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2b/deepseek-developer-review-and-fix.md",
+      "bytes": 4862,
+      "lines": 60,
+      "longest_paragraph_chars": 276,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/research/project-conventions-2026-11-13.md",
+      "bytes": 4703,
+      "lines": 35,
+      "longest_paragraph_chars": 623,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/collaboration/documentation-guide.md",
+      "bytes": 4625,
+      "lines": 42,
+      "longest_paragraph_chars": 590,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/archive/skill-installations/huashu-install-check.md",
+      "bytes": 4596,
+      "lines": 50,
+      "longest_paragraph_chars": 675,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4/prototype-self-check.md",
+      "bytes": 4416,
+      "lines": 41,
+      "longest_paragraph_chars": 641,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-ui/incremental-handoff-02.md",
+      "bytes": 4384,
+      "lines": 37,
+      "longest_paragraph_chars": 572,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/research/design-skill-candidates-2026-11-10.md",
+      "bytes": 4327,
+      "lines": 32,
+      "longest_paragraph_chars": 679,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-1/codex-final-audit.md",
+      "bytes": 4310,
+      "lines": 29,
+      "longest_paragraph_chars": 656,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m2/incremental-handoff-02.md",
+      "bytes": 4234,
+      "lines": 37,
+      "longest_paragraph_chars": 697,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-1/self-check.md",
+      "bytes": 4189,
+      "lines": 41,
+      "longest_paragraph_chars": 473,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m4-2a/codex-report-audit.md",
+      "bytes": 4184,
+      "lines": 30,
+      "longest_paragraph_chars": 575,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-1/handoff.md",
+      "bytes": 3975,
+      "lines": 29,
+      "longest_paragraph_chars": 662,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3/commit-readiness.md",
+      "bytes": 3845,
+      "lines": 29,
+      "longest_paragraph_chars": 472,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-workspace-ui/handoff.md",
+      "bytes": 3832,
+      "lines": 30,
+      "longest_paragraph_chars": 647,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/research/apple-visual-foundations-2026-11-11.md",
+      "bytes": 3699,
+      "lines": 26,
+      "longest_paragraph_chars": 763,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2a/deepseek-incremental-03-self-check.md",
+      "bytes": 3572,
+      "lines": 48,
+      "longest_paragraph_chars": 414,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/p0-1/spec.md",
+      "bytes": 3565,
+      "lines": 45,
+      "longest_paragraph_chars": 642,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m2/incremental-handoff-03.md",
+      "bytes": 3540,
+      "lines": 30,
+      "longest_paragraph_chars": 552,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m2/spec.md",
+      "bytes": 3523,
+      "lines": 31,
+      "longest_paragraph_chars": 423,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m3-workspace-ui/spec.md",
+      "bytes": 3475,
+      "lines": 26,
+      "longest_paragraph_chars": 580,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/collaboration/templates/code-review.md",
+      "bytes": 3159,
+      "lines": 56,
+      "longest_paragraph_chars": 468,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m3-ui/codex-final-audit.md",
+      "bytes": 3150,
+      "lines": 28,
+      "longest_paragraph_chars": 661,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m4-2b/codex-supplement-review-03.md",
+      "bytes": 3143,
+      "lines": 26,
+      "longest_paragraph_chars": 427,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/collaboration/templates/handoff.md",
+      "bytes": 2959,
+      "lines": 45,
+      "longest_paragraph_chars": 427,
+      "awaiting_glm_mentions": 2
+    },
+    {
+      "path": "docs/decisions/0002-local-access-and-deployment.md",
+      "bytes": 2774,
+      "lines": 26,
+      "longest_paragraph_chars": 429,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/collaboration/README.md",
+      "bytes": 2762,
+      "lines": 28,
+      "longest_paragraph_chars": 970,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/README.md",
+      "bytes": 2751,
+      "lines": 44,
+      "longest_paragraph_chars": 890,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "README.md",
+      "bytes": 2640,
+      "lines": 21,
+      "longest_paragraph_chars": 267,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/archive/design/implementation-polish.md",
+      "bytes": 2505,
+      "lines": 21,
+      "longest_paragraph_chars": 283,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/collaboration/templates/test-report.md",
+      "bytes": 2388,
+      "lines": 53,
+      "longest_paragraph_chars": 250,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/p0-1/self-check.md",
+      "bytes": 2367,
+      "lines": 32,
+      "longest_paragraph_chars": 630,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/design/README.md",
+      "bytes": 2281,
+      "lines": 16,
+      "longest_paragraph_chars": 1030,
+      "awaiting_glm_mentions": 1
+    },
+    {
+      "path": "docs/development/stages/m1/handoff.md",
+      "bytes": 2042,
+      "lines": 21,
+      "longest_paragraph_chars": 682,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/stages/m1/planning-update.md",
+      "bytes": 2026,
+      "lines": 20,
+      "longest_paragraph_chars": 267,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/collaboration/codex-subagents.md",
+      "bytes": 1845,
+      "lines": 13,
+      "longest_paragraph_chars": 260,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/research/m2-frontend-foundation-2026-11-10.md",
+      "bytes": 1424,
+      "lines": 14,
+      "longest_paragraph_chars": 547,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 1270,
+      "lines": 17,
+      "longest_paragraph_chars": 464,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/archive/README.md",
+      "bytes": 1260,
+      "lines": 24,
+      "longest_paragraph_chars": 181,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/development/README.md",
+      "bytes": 668,
+      "lines": 8,
+      "longest_paragraph_chars": 168,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/decisions/README.md",
+      "bytes": 500,
+      "lines": 6,
+      "longest_paragraph_chars": 162,
+      "awaiting_glm_mentions": 0
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "bytes": 227,
+      "lines": 3,
+      "longest_paragraph_chars": 118,
+      "awaiting_glm_mentions": 0
+    }
+  ],
+  "python_source_stats": [
+    {
+      "path": "backend/src/kei/modules/releases.py",
+      "lines": 902
+    },
+    {
+      "path": "backend/src/kei/acquisition/huggingface.py",
+      "lines": 696
+    },
+    {
+      "path": "backend/src/kei/modules/subscriptions.py",
+      "lines": 663
+    },
+    {
+      "path": "backend/src/kei/modules/processing.py",
+      "lines": 572
+    },
+    {
+      "path": "backend/src/kei/modules/catalog.py",
+      "lines": 463
+    },
+    {
+      "path": "backend/src/kei/modules/acquisition.py",
+      "lines": 444
+    },
+    {
+      "path": "backend/src/kei/processing/documents.py",
+      "lines": 413
+    },
+    {
+      "path": "backend/src/kei/adapters/database.py",
+      "lines": 409
+    },
+    {
+      "path": "backend/src/kei/acquisition/official.py",
+      "lines": 349
+    },
+    {
+      "path": "backend/src/kei/contracts/subscriptions.py",
+      "lines": 304
+    },
+    {
+      "path": "backend/src/kei/api/catalog.py",
+      "lines": 170
+    },
+    {
+      "path": "backend/src/kei/processing/quality.py",
+      "lines": 158
+    },
+    {
+      "path": "backend/src/kei/contracts/processing.py",
+      "lines": 137
+    },
+    {
+      "path": "backend/src/kei/contracts/catalog.py",
+      "lines": 135
+    },
+    {
+      "path": "backend/src/kei/processing/annotations.py",
+      "lines": 119
+    },
+    {
+      "path": "backend/src/kei/api/subscriptions.py",
+      "lines": 118
+    },
+    {
+      "path": "backend/src/kei/api/releases.py",
+      "lines": 108
+    },
+    {
+      "path": "backend/src/kei/processing/tables.py",
+      "lines": 106
+    },
+    {
+      "path": "backend/src/kei/bootstrap.py",
+      "lines": 105
+    },
+    {
+      "path": "backend/src/kei/acquisition/worker.py",
+      "lines": 99
+    },
+    {
+      "path": "backend/src/kei/api/local_access.py",
+      "lines": 98
+    },
+    {
+      "path": "backend/src/kei/processing/image_structure.py",
+      "lines": 84
+    },
+    {
+      "path": "backend/src/kei/contracts/releases.py",
+      "lines": 81
+    },
+    {
+      "path": "backend/src/kei/adapters/blobs.py",
+      "lines": 66
+    },
+    {
+      "path": "backend/src/kei/processing/worker.py",
+      "lines": 60
+    },
+    {
+      "path": "backend/src/kei/api/processing.py",
+      "lines": 54
+    },
+    {
+      "path": "backend/src/kei/processing/manifest.py",
+      "lines": 49
+    },
+    {
+      "path": "backend/src/kei/settings.py",
+      "lines": 41
+    },
+    {
+      "path": "backend/src/kei/api/acquisition.py",
+      "lines": 31
+    },
+    {
+      "path": "backend/src/kei/api/health.py",
+      "lines": 24
+    },
+    {
+      "path": "backend/src/kei/__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "backend/src/kei/acquisition/__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "backend/src/kei/adapters/__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "backend/src/kei/api/__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "backend/src/kei/contracts/__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "backend/src/kei/modules/__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "backend/src/kei/processing/__init__.py",
+      "lines": 1
+    }
+  ],
+  "imports": [
+    {
+      "file": "backend/src/kei/acquisition/huggingface.py",
+      "line": 33,
+      "module": "kei.contracts.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/acquisition/official.py",
+      "line": 26,
+      "module": "kei.contracts.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/acquisition/worker.py",
+      "line": 12,
+      "module": "kei.adapters.blobs"
+    },
+    {
+      "file": "backend/src/kei/acquisition/worker.py",
+      "line": 13,
+      "module": "kei.modules.acquisition"
+    },
+    {
+      "file": "backend/src/kei/acquisition/worker.py",
+      "line": 14,
+      "module": "kei.modules.catalog"
+    },
+    {
+      "file": "backend/src/kei/acquisition/worker.py",
+      "line": 15,
+      "module": "kei.modules.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/acquisition/worker.py",
+      "line": 16,
+      "module": "kei.settings"
+    },
+    {
+      "file": "backend/src/kei/api/acquisition.py",
+      "line": 6,
+      "module": "kei.api.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/api/acquisition.py",
+      "line": 7,
+      "module": "kei.contracts.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/api/acquisition.py",
+      "line": 8,
+      "module": "kei.modules.acquisition"
+    },
+    {
+      "file": "backend/src/kei/api/catalog.py",
+      "line": 8,
+      "module": "kei.contracts.catalog"
+    },
+    {
+      "file": "backend/src/kei/api/catalog.py",
+      "line": 22,
+      "module": "kei.modules.catalog"
+    },
+    {
+      "file": "backend/src/kei/api/processing.py",
+      "line": 6,
+      "module": "kei.contracts.processing"
+    },
+    {
+      "file": "backend/src/kei/api/processing.py",
+      "line": 7,
+      "module": "kei.modules.processing"
+    },
+    {
+      "file": "backend/src/kei/api/releases.py",
+      "line": 9,
+      "module": "kei.contracts.catalog"
+    },
+    {
+      "file": "backend/src/kei/api/releases.py",
+      "line": 10,
+      "module": "kei.contracts.releases"
+    },
+    {
+      "file": "backend/src/kei/api/releases.py",
+      "line": 17,
+      "module": "kei.modules.releases"
+    },
+    {
+      "file": "backend/src/kei/api/subscriptions.py",
+      "line": 7,
+      "module": "kei.contracts.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/api/subscriptions.py",
+      "line": 14,
+      "module": "kei.modules.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 12,
+      "module": "kei.adapters.blobs"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 13,
+      "module": "kei.api.acquisition"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 14,
+      "module": "kei.api.catalog"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 15,
+      "module": "kei.api.health"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 16,
+      "module": "kei.api.local_access"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 17,
+      "module": "kei.api.processing"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 18,
+      "module": "kei.api.releases"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 19,
+      "module": "kei.api.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 20,
+      "module": "kei.modules.acquisition"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 21,
+      "module": "kei.modules.catalog"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 22,
+      "module": "kei.modules.processing"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 23,
+      "module": "kei.modules.releases"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 24,
+      "module": "kei.modules.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/bootstrap.py",
+      "line": 25,
+      "module": "kei.settings"
+    },
+    {
+      "file": "backend/src/kei/contracts/processing.py",
+      "line": 7,
+      "module": "kei.contracts.catalog"
+    },
+    {
+      "file": "backend/src/kei/contracts/releases.py",
+      "line": 9,
+      "module": "kei.contracts.catalog"
+    },
+    {
+      "file": "backend/src/kei/contracts/subscriptions.py",
+      "line": 18,
+      "module": "kei.contracts.catalog"
+    },
+    {
+      "file": "backend/src/kei/modules/acquisition.py",
+      "line": 16,
+      "module": "kei.acquisition"
+    },
+    {
+      "file": "backend/src/kei/modules/acquisition.py",
+      "line": 17,
+      "module": "kei.adapters.blobs"
+    },
+    {
+      "file": "backend/src/kei/modules/acquisition.py",
+      "line": 18,
+      "module": "kei.adapters.database"
+    },
+    {
+      "file": "backend/src/kei/modules/acquisition.py",
+      "line": 27,
+      "module": "kei.contracts.catalog"
+    },
+    {
+      "file": "backend/src/kei/modules/acquisition.py",
+      "line": 28,
+      "module": "kei.contracts.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/modules/acquisition.py",
+      "line": 39,
+      "module": "kei.modules.catalog"
+    },
+    {
+      "file": "backend/src/kei/modules/acquisition.py",
+      "line": 40,
+      "module": "kei.modules.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/modules/catalog.py",
+      "line": 12,
+      "module": "kei.adapters.blobs"
+    },
+    {
+      "file": "backend/src/kei/modules/catalog.py",
+      "line": 13,
+      "module": "kei.adapters.database"
+    },
+    {
+      "file": "backend/src/kei/modules/catalog.py",
+      "line": 14,
+      "module": "kei.contracts.catalog"
+    },
+    {
+      "file": "backend/src/kei/modules/catalog.py",
+      "line": 30,
+      "module": "kei.processing.quality"
+    },
+    {
+      "file": "backend/src/kei/modules/processing.py",
+      "line": 18,
+      "module": "kei.adapters.blobs"
+    },
+    {
+      "file": "backend/src/kei/modules/processing.py",
+      "line": 19,
+      "module": "kei.adapters.database"
+    },
+    {
+      "file": "backend/src/kei/modules/processing.py",
+      "line": 26,
+      "module": "kei.contracts.processing"
+    },
+    {
+      "file": "backend/src/kei/modules/processing.py",
+      "line": 37,
+      "module": "kei.processing.annotations"
+    },
+    {
+      "file": "backend/src/kei/modules/processing.py",
+      "line": 38,
+      "module": "kei.processing.documents"
+    },
+    {
+      "file": "backend/src/kei/modules/processing.py",
+      "line": 39,
+      "module": "kei.processing.manifest"
+    },
+    {
+      "file": "backend/src/kei/modules/processing.py",
+      "line": 40,
+      "module": "kei.processing.tables"
+    },
+    {
+      "file": "backend/src/kei/modules/releases.py",
+      "line": 19,
+      "module": "kei.adapters.blobs"
+    },
+    {
+      "file": "backend/src/kei/modules/releases.py",
+      "line": 20,
+      "module": "kei.adapters.database"
+    },
+    {
+      "file": "backend/src/kei/modules/releases.py",
+      "line": 32,
+      "module": "kei.contracts.releases"
+    },
+    {
+      "file": "backend/src/kei/modules/releases.py",
+      "line": 42,
+      "module": "kei.modules.catalog"
+    },
+    {
+      "file": "backend/src/kei/modules/subscriptions.py",
+      "line": 18,
+      "module": "kei.acquisition.official"
+    },
+    {
+      "file": "backend/src/kei/modules/subscriptions.py",
+      "line": 19,
+      "module": "kei.adapters.database"
+    },
+    {
+      "file": "backend/src/kei/modules/subscriptions.py",
+      "line": 29,
+      "module": "kei.contracts.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/modules/subscriptions.py",
+      "line": 42,
+      "module": "kei.modules.catalog"
+    },
+    {
+      "file": "backend/src/kei/modules/subscriptions.py",
+      "line": 155,
+      "module": "kei.acquisition"
+    },
+    {
+      "file": "backend/src/kei/modules/subscriptions.py",
+      "line": 156,
+      "module": "kei.contracts.subscriptions"
+    },
+    {
+      "file": "backend/src/kei/processing/annotations.py",
+      "line": 8,
+      "module": "kei.contracts.processing"
+    },
+    {
+      "file": "backend/src/kei/processing/annotations.py",
+      "line": 9,
+      "module": "kei.processing.documents"
+    },
+    {
+      "file": "backend/src/kei/processing/documents.py",
+      "line": 15,
+      "module": "kei.contracts.processing"
+    },
+    {
+      "file": "backend/src/kei/processing/manifest.py",
+      "line": 6,
+      "module": "kei.adapters.database"
+    },
+    {
+      "file": "backend/src/kei/processing/quality.py",
+      "line": 7,
+      "module": "kei.contracts.catalog"
+    },
+    {
+      "file": "backend/src/kei/processing/quality.py",
+      "line": 8,
+      "module": "kei.processing.image_structure"
+    },
+    {
+      "file": "backend/src/kei/processing/tables.py",
+      "line": 8,
+      "module": "kei.contracts.processing"
+    },
+    {
+      "file": "backend/src/kei/processing/tables.py",
+      "line": 9,
+      "module": "kei.processing.documents"
+    },
+    {
+      "file": "backend/src/kei/processing/worker.py",
+      "line": 11,
+      "module": "kei.adapters.blobs"
+    },
+    {
+      "file": "backend/src/kei/processing/worker.py",
+      "line": 12,
+      "module": "kei.modules.processing"
+    },
+    {
+      "file": "backend/src/kei/processing/worker.py",
+      "line": 13,
+      "module": "kei.settings"
+    }
+  ]
+}

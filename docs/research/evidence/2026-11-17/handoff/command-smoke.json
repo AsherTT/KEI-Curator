@@ -1,0 +1,8 @@
+{
+  "configured_command_exit": 0,
+  "signal_received": true,
+  "repeated_turn_deduplicated": true,
+  "real_desktop_hook": false,
+  "new_thread_launched": false,
+  "test_session_id": "smoke-fddd767927494f59af4b2b37f04a73ef"
+}

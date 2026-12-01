@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-11-17T11:48:25.394654+00:00",
+  "kind": "handoff-tooling-development-candidate",
+  "status": "awaiting_glm",
+  "development_unit_tests": {
+    "status": "passed",
+    "count": 17
+  },
+  "windows_command_smoke": "passed",
+  "skill_schema_validation": "passed",
+  "desktop_hooks_trust": "not_verified",
+  "automatic_desktop_end_to_end": "not_run",
+  "independent_glm": "not_run",
+  "scope_sha256": {
+    "scripts/handoff/runtime.py": "dcba5e2ba6502d1c250684bfa2f6a83b617b94cd14f25d26909aa214c4907f22",
+    "scripts/handoff/test_runtime.py": "12eed2b498f4a3a703b4307b0cf1fafa8ab791b9ac504e06e8987ffb5d0de567",
+    ".agents/skills/kei-handoff/SKILL.md": "e5186896d486a920d43bfdb0c9aad92cc5f799ecd7d699bf1be750bd6835f2fc",
+    ".agents/skills/kei-handoff/agents/openai.yaml": "75ebdbfc74a39267b13d4e170e04ad954a0acd5f99774e930f1343a1e52737e8",
+    ".codex/hooks.json": "f2500621a2b6fddd944d5c7e0a4a1421428838f94ce1745f9d12dc322d57e591",
+    "docs/collaboration/handoff-automation.md": "69975bf69eee0a3489a38cf242e22599ffb0ca94e14a59d68d40d33a5bfb0e8b"
+  }
+}

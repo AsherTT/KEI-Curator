@@ -1,0 +1,109 @@
+{
+  "purpose": "M4.2a narrow research; not business acceptance",
+  "retrieved_date_local": "2026-11-16",
+  "timezone": "Asia/Shanghai",
+  "publication_date": "2025-10-02",
+  "publisher": "Department for Business and Trade",
+  "publication_url": "https://www.gov.uk/government/statistics/business-population-estimates-2025",
+  "resources": [
+    {
+      "name": "statistical-release.html",
+      "url": "https://www.gov.uk/government/statistics/business-population-estimates-2025/business-population-estimates-for-the-uk-and-regions-2025-statistical-release",
+      "requested_at_utc": "2026-11-16T05:05:05.700233+00:00",
+      "status": 200,
+      "bytes": 262630,
+      "sha256": "0bff0fc94fb8be9004ce6d5738e06d84f0ea9980509038d37b66f12ed596098b",
+      "headers": {
+        "content-length": "262630",
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "max-age=300, public",
+        "etag": "W/\"0bff0fc94fb8be9004ce6d5738e06d84\"",
+        "accept-ranges": "bytes",
+        "date": "Mon, 16 Nov 2026 05:05:06 GMT",
+        "vary": "Accept-Encoding"
+      },
+      "kind": "text/html",
+      "redirects_observed": 0,
+      "local_file": "statistical-release.html",
+      "conditional_status": 304,
+      "conditional_at_utc": "2026-11-16T05:05:06.511498+00:00",
+      "upstream_immutable_revision": null
+    },
+    {
+      "name": "BPE_2025_detailed_tables.xlsx",
+      "url": "https://assets.publishing.service.gov.uk/media/68dbccc9c487360cc70c9f4e/BPE_2025_detailed_tables.xlsx",
+      "requested_at_utc": "2026-11-16T05:05:06.719379+00:00",
+      "status": 200,
+      "bytes": 634622,
+      "sha256": "223790dfd61d41d5866b747f2ea24535cef0db754ee261ae9a2d88bba9f478d7",
+      "headers": {
+        "content-length": "634622",
+        "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "cache-control": "max-age=1800, public",
+        "etag": "\"68dbccc9-9aefe\"",
+        "last-modified": "Tue, 30 Sep 2025 12:27:53 GMT",
+        "accept-ranges": "bytes",
+        "date": "Mon, 16 Nov 2026 05:05:08 GMT"
+      },
+      "kind": "xlsx",
+      "redirects_observed": 0,
+      "local_file": "BPE_2025_detailed_tables.xlsx",
+      "conditional_status": 304,
+      "conditional_at_utc": "2026-11-16T05:05:08.895400+00:00",
+      "upstream_immutable_revision": null
+    }
+  ],
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "catalogue_url": "https://www.data.gov.uk/dataset/3f1ddf7f-3f21-4547-8b3b-d74f7c468bee/business_population_estimates_for_the_uk_and_regions",
+    "official_terms_http_status": 200,
+    "official_terms_bytes": 10450,
+    "official_terms_sha256": "f5b2b9f2af63647cde889fa6c3508f5705925295b74912c68caa28dd37e64aa5",
+    "xlsx_embedded_ogl_statement_found": true,
+    "scope_note": "Crown publication/data; excludes logos and identified third-party rights; retain attribution and source/license links",
+    "default_attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+  },
+  "xlsx_external_link_files": [
+    "xl/externalLinks/externalLink1.xml",
+    "xl/externalLinks/_rels/externalLink1.xml.rels"
+  ],
+  "github_candidates": [
+    {
+      "full_name": "psf/requests",
+      "html_url": "https://github.com/psf/requests",
+      "stargazers_count": 54716,
+      "pushed_at": "2026-11-02T16:55:12Z",
+      "archived": false,
+      "license_spdx": "Apache-2.0"
+    },
+    {
+      "full_name": "encode/httpx",
+      "html_url": "https://github.com/encode/httpx",
+      "stargazers_count": 15798,
+      "pushed_at": "2026-10-02T12:53:43Z",
+      "archived": false,
+      "license_spdx": "BSD-3-Clause"
+    },
+    {
+      "full_name": "pydantic/httpx2",
+      "html_url": "https://github.com/pydantic/httpx2",
+      "stargazers_count": 1655,
+      "pushed_at": "2026-11-14T06:29:51Z",
+      "archived": false,
+      "license_spdx": "BSD-3-Clause"
+    }
+  ],
+  "verified": [
+    "real HTTP200 complete body snapshots",
+    "If-None-Match actual304 for both resources",
+    "official license body retrieved"
+  ],
+  "not_run": [
+    "true same-URL historical content revision",
+    "production connector/business/database",
+    "fault recovery",
+    "M3 import and release"
+  ],
+  "evidence_file": "probe-results.json"
+}

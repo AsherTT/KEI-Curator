@@ -1,0 +1,22 @@
+test_changed_head_is_rejected (__main__.HandoffTests.test_changed_head_is_rejected) ... ok
+test_changed_owned_file_is_rejected (__main__.HandoffTests.test_changed_owned_file_is_rejected) ... ok
+test_current_usage_not_cumulative (__main__.HandoffTests.test_current_usage_not_cumulative) ... ok
+test_deleted_file_reappearing_is_rejected (__main__.HandoffTests.test_deleted_file_reappearing_is_rejected) ... ok
+test_duplicate_reservation_rejected (__main__.HandoffTests.test_duplicate_reservation_rejected) ... ok
+test_handoff_tampering_is_rejected (__main__.HandoffTests.test_handoff_tampering_is_rejected) ... ok
+test_lock_does_not_get_stolen (__main__.HandoffTests.test_lock_does_not_get_stolen) ... ok
+test_missing_turn_id_retries_after_cooldown (__main__.HandoffTests.test_missing_turn_id_retries_after_cooldown) ... ok
+test_other_session_and_subagent_are_ignored (__main__.HandoffTests.test_other_session_and_subagent_are_ignored) ... ok
+test_outside_workspace_ignored (__main__.HandoffTests.test_outside_workspace_ignored) ... ok
+test_park_and_explicit_resume (__main__.HandoffTests.test_park_and_explicit_resume) ... ok
+test_precompact_fallback_and_resume (__main__.HandoffTests.test_precompact_fallback_and_resume) ... ok
+test_predecessor_identity_and_rotation_limit (__main__.HandoffTests.test_predecessor_identity_and_rotation_limit) ... ok
+test_reserved_and_parked_sessions_do_not_retrigger (__main__.HandoffTests.test_reserved_and_parked_sessions_do_not_retrigger) ... ok
+test_scope_escape_is_rejected (__main__.HandoffTests.test_scope_escape_is_rejected) ... ok
+test_threshold_and_deduplication (__main__.HandoffTests.test_threshold_and_deduplication) ... ok
+test_unknown_window_no_fake_ratio (__main__.HandoffTests.test_unknown_window_no_fake_ratio) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.054s
+
+OK

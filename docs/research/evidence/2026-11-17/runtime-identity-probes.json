@@ -1,0 +1,18 @@
+{
+  "xlsx": {
+    "probe": "Change only fixture convert.py; call current real identity() before and after; no parser invocation.",
+    "identity_before": "e26fb9f2f2374447e9a649cb32d4cc84042b5a4206d160cb843a4fbb8ae2f98d",
+    "identity_after": "e26fb9f2f2374447e9a649cb32d4cc84042b5a4206d160cb843a4fbb8ae2f98d",
+    "implementation_change_detected": false
+  },
+  "pdf": {
+    "probe": "Change only fixture convert.py; call current real identity() before and after; no parser invocation.",
+    "identity_before": "3d6868e77e583673ba1c88e6b442da4fb2ef91babc8b601181bbf168b5d3a4d9",
+    "identity_after": "3d6868e77e583673ba1c88e6b442da4fb2ef91babc8b601181bbf168b5d3a4d9",
+    "implementation_change_detected": false
+  },
+  "openapi": {
+    "status": "not_completed",
+    "reason": "A separate import-only probe of kei.bootstrap terminated the Python process with exit -1066598274 and no traceback in this session. Cause not diagnosed; no database test or schema comparison completed."
+  }
+}
