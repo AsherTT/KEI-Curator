@@ -4,6 +4,7 @@ import hashlib
 import importlib
 import io
 import json
+import os
 import stat
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -53,6 +54,16 @@ def test_inventory_preserves_raw_bytes_and_original_split(inspector, tmp_path):
         ("train/image.png", "train", "image"),
         ("train/_annotations.coco.json", "train", "annotation_index"),
     }
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows path policy")
+@pytest.mark.parametrize(
+    "source",
+    ["C:/outside/original.zip", "E:/通用Agent工作区/runtime/outside/original.zip"],
+)
+def test_roboflow_rejects_input_outside_controlled_storage(inspector, source):
+    with pytest.raises(inspector.m3.ConversionFailure, match="原包必须位于"):
+        inspector.input_package({"input": source})
 
 
 @pytest.mark.parametrize(

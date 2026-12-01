@@ -6,8 +6,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $projectRoot = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
-if (-not $projectRoot.StartsWith('E:\Codex存储\', [StringComparison]::OrdinalIgnoreCase)) {
-    throw '表格处理项目需要位于 E:\Codex存储 内。'
+if (-not $projectRoot.StartsWith('E:\Codex存储\', [StringComparison]::OrdinalIgnoreCase) -and
+    -not $projectRoot.StartsWith('E:\通用Agent工作区\', [StringComparison]::OrdinalIgnoreCase)) {
+    throw '项目必须位于 E:\Codex存储 或 E:\通用Agent工作区 内。'
 }
 $runtimeRoot = Join-Path $projectRoot 'backend/table-runtime'
 $env:UV_CACHE_DIR = 'E:/Codex存储/工具缓存/KEICurator/uv'

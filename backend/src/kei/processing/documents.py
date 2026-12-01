@@ -13,10 +13,28 @@ from pathlib import Path
 from typing import Any
 
 from kei.contracts.processing import PdfConfig
+from kei.settings import STORAGE, is_controlled_storage_path, is_on_e_drive
 
-STORAGE = Path("E:/Codex存储")
+BACKEND_ROOT = Path(__file__).parents[3]
 MEMORY_LIMIT = 8 * 1024**3
 OUTPUT_LIMIT = 16 * 1024**2
+
+
+def validate_worker_paths(runtime_root: Path, *storage_paths: Path) -> None:
+    if os.name != "nt":
+        return
+    runtime = runtime_root.resolve()
+    if not (
+        is_controlled_storage_path(runtime_root)
+        or (
+            is_on_e_drive(runtime_root)
+            and is_on_e_drive(runtime)
+            and runtime.is_relative_to(BACKEND_ROOT.resolve())
+        )
+    ):
+        raise ValueError("Windows 运行器须位于 E 盘约定存储区或当前项目 backend 内。")
+    if not all(is_controlled_storage_path(path) for path in storage_paths):
+        raise ValueError("Windows 运行数据须位于 E 盘约定存储区内。")
 
 
 @contextmanager
@@ -157,9 +175,7 @@ class DocumentProcessor:
         model_root: Path | None = None,
         work_root: Path | None = None,
     ) -> None:
-        self.runtime_root = (
-            runtime_root or Path(__file__).parents[3] / "document-runtime"
-        )
+        self.runtime_root = runtime_root or BACKEND_ROOT / "document-runtime"
         self.model_root = model_root or STORAGE / "KEICurator-data/models/docling"
         self.work_root = work_root or STORAGE / "KEICurator-data/document-work"
         self.python = (
@@ -167,9 +183,7 @@ class DocumentProcessor:
             / ".venv"
             / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
         )
-        for path in (self.runtime_root, self.model_root, self.work_root):
-            if os.name == "nt" and not path.resolve().is_relative_to(STORAGE.resolve()):
-                raise ValueError("文档运行文件必须保存在E盘约定目录内。")
+        validate_worker_paths(self.runtime_root, self.model_root, self.work_root)
 
     def identity(self) -> str:
         try:

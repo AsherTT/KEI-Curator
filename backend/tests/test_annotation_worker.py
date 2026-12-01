@@ -226,6 +226,7 @@ def test_real_annotation_child_checks_frozen_implementation_before_options(
         check=False,
     )
     assert result.returncode == 1, result.stderr.decode("utf-8")
+    assert (folder / "result.json").is_file(), result.stderr.decode("utf-8")
     error = json.loads((folder / "result.json").read_bytes())["error"]
     if change is None:
         assert error == {
@@ -238,7 +239,7 @@ def test_real_annotation_child_checks_frozen_implementation_before_options(
     assert not (folder / "annotation-quality.json").exists()
 
 
-def test_annotation_prepare_keeps_legacy_and_never_overwrites_v2(tmp_path, monkeypatch):
+def test_annotation_prepare_preserves_previous_manifests(tmp_path, monkeypatch):
     processor, _ = processor_for(tmp_path)
     spec = importlib.util.spec_from_file_location(
         "annotation_prepare",
@@ -251,23 +252,28 @@ def test_annotation_prepare_keeps_legacy_and_never_overwrites_v2(tmp_path, monke
     root.mkdir()
     legacy = root / "runtime.json"
     legacy.write_bytes(b"historical manifest must remain byte-identical\n")
+    previous = root / "runtime-v2.json"
+    previous.write_bytes(b"previous v2 manifest must remain byte-identical\n")
     before = legacy.read_bytes()
+    before_v2 = previous.read_bytes()
     monkeypatch.setattr(prepare, "RUNTIME", processor.runtime_root)
     monkeypatch.setattr(prepare, "ROOT", root)
     monkeypatch.setattr(prepare, "version", prepare.PACKAGES.__getitem__)
     prepare.main()
-    target = root / "runtime-v2.json"
+    target = root / "runtime-v2-workspace.json"
     fixed = target.read_bytes()
     assert json.loads(fixed)["implementation_files_sha256"] == implementation_hashes(
         processor.runtime_root
     )
     prepare.main()
     assert target.read_bytes() == fixed and legacy.read_bytes() == before
+    assert previous.read_bytes() == before_v2
     converter = processor.runtime_root / "convert.py"
     converter.write_bytes(converter.read_bytes() + b"\n# changed implementation\n")
     with pytest.raises(ValueError, match="未覆盖"):
         prepare.main()
     assert target.read_bytes() == fixed and legacy.read_bytes() == before
+    assert previous.read_bytes() == before_v2
 
 
 @pytest.mark.parametrize(

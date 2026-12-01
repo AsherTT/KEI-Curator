@@ -33,7 +33,7 @@ def main() -> None:
         },
     }
     ROOT.mkdir(parents=True, exist_ok=True)
-    target = ROOT / "runtime-v2.json"
+    target = ROOT / "runtime-v2-workspace.json"
     if target.exists():
         if json.loads(target.read_text(encoding="utf-8")) != manifest:
             raise ValueError("现有标注运行清单与固定环境冲突，未覆盖。")

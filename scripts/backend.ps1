@@ -16,8 +16,9 @@ if ($Action -in @('process', 'recover') -and
 }
 $storageRoot = 'E:\Codex存储'
 $projectRoot = [System.IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
-if (-not $projectRoot.StartsWith($storageRoot + '\', [StringComparison]::OrdinalIgnoreCase)) {
-    throw '请将项目放在 E:\Codex存储 内，确保运行产物遵守存储约定。'
+if (-not $projectRoot.StartsWith($storageRoot + '\', [StringComparison]::OrdinalIgnoreCase) -and
+    -not $projectRoot.StartsWith('E:\通用Agent工作区\', [StringComparison]::OrdinalIgnoreCase)) {
+    throw '项目必须位于 E:\Codex存储 或 E:\通用Agent工作区 内。'
 }
 
 $backendRoot = Join-Path $projectRoot 'backend'

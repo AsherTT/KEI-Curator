@@ -14,6 +14,7 @@ import pytest
 from kei.contracts.processing import PdfConfig
 from kei.processing import documents
 from kei.processing.documents import DocumentError, DocumentProcessor
+from kei.settings import is_controlled_storage_path
 
 CHILD_PREAMBLE = dedent(
     """\
@@ -52,7 +53,7 @@ def processor_for(
     tmp_path: Path, child_source: str = WRITE_SUCCESS
 ) -> tuple[DocumentProcessor, Path]:
     if os.name == "nt":
-        assert tmp_path.resolve().is_relative_to(documents.STORAGE.resolve())
+        assert is_controlled_storage_path(tmp_path)
     runtime = tmp_path / "runtime"
     models = tmp_path / "models"
     work = tmp_path / "work"
@@ -198,7 +199,7 @@ def test_worker_has_isolated_environment_and_cleans_work(
     assert result.resources["test_database_env_present"] is False
     for value in result.resources["paths"].values():
         assert value
-        assert Path(value).resolve().is_relative_to(documents.STORAGE.resolve())
+        assert is_controlled_storage_path(Path(value))
     assert set(result.resources["offline"].values()) == {"1"}
     assert result.quality_report["semantic_status"] == "needs_review"
     assert len(result.artifacts) == 4

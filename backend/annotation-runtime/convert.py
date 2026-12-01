@@ -73,6 +73,13 @@ def local_path(value):
     return path
 
 
+def is_storage_path(path):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    from kei.settings import is_controlled_storage_path
+
+    return is_controlled_storage_path(path)
+
+
 def validate_runtime(request):
     try:
         content = local_path(request["runtime_manifest"]).read_bytes()
@@ -1149,7 +1156,7 @@ def convert(folder):
 
 def main():
     folder = local_path(sys.argv[1])
-    if not folder.resolve().is_relative_to(Path("E:/Codex存储").resolve()):
+    if not is_storage_path(folder):
         fail("annotation_invalid", "工作目录必须在E盘约定目录内。")
     try:
         result = convert(folder)

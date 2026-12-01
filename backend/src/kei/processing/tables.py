@@ -7,11 +7,13 @@ from pathlib import Path
 
 from kei.contracts.processing import XlsxConfig
 from kei.processing.documents import (
-    STORAGE,
+    BACKEND_ROOT,
     DocumentError,
     DocumentResult,
     converted_files,
+    validate_worker_paths,
 )
+from kei.settings import STORAGE
 
 TABLE_OUTPUT_LIMIT = 64 * 1024**2
 
@@ -23,7 +25,7 @@ class TableProcessor:
         manifest_path: Path | None = None,
         work_root: Path | None = None,
     ) -> None:
-        self.runtime_root = runtime_root or Path(__file__).parents[3] / "table-runtime"
+        self.runtime_root = runtime_root or BACKEND_ROOT / "table-runtime"
         self.manifest_path = (
             manifest_path or STORAGE / "KEICurator-data/runtimes/xlsx/runtime.json"
         )
@@ -33,9 +35,7 @@ class TableProcessor:
             / ".venv"
             / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
         )
-        for path in (self.runtime_root, self.manifest_path, self.work_root):
-            if os.name == "nt" and not path.resolve().is_relative_to(STORAGE.resolve()):
-                raise ValueError("表格运行文件必须保存在E盘约定目录内。")
+        validate_worker_paths(self.runtime_root, self.manifest_path, self.work_root)
 
     def identity(self) -> str:
         try:

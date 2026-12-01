@@ -9,11 +9,13 @@ from typing import Any
 from kei.contracts.processing import AnnotationConfig
 from kei.contracts.subscriptions import RoboflowFormat
 from kei.processing.documents import (
-    STORAGE,
+    BACKEND_ROOT,
     DocumentError,
     DocumentResult,
     converted_files,
+    validate_worker_paths,
 )
+from kei.settings import STORAGE
 
 ANNOTATION_OUTPUT_LIMIT = 64 * 1024**2
 ROBOFLOW_INSPECTOR = "roboflow_export.py"
@@ -26,12 +28,11 @@ class AnnotationProcessor:
         manifest_path: Path | None = None,
         work_root: Path | None = None,
     ) -> None:
-        self.runtime_root = (
-            runtime_root or Path(__file__).parents[3] / "annotation-runtime"
-        )
+        self.runtime_root = runtime_root or BACKEND_ROOT / "annotation-runtime"
         self.manifest_path = (
             manifest_path
-            or STORAGE / "KEICurator-data/runtimes/annotations/runtime-v2.json"
+            or STORAGE
+            / "KEICurator-data/runtimes/annotations/runtime-v2-workspace.json"
         )
         self.work_root = work_root or STORAGE / "KEICurator-data/annotation-work"
         self.python = (
@@ -39,9 +40,7 @@ class AnnotationProcessor:
             / ".venv"
             / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
         )
-        for path in (self.runtime_root, self.manifest_path, self.work_root):
-            if os.name == "nt" and not path.resolve().is_relative_to(STORAGE.resolve()):
-                raise ValueError("标注运行文件必须保存在E盘约定目录内。")
+        validate_worker_paths(self.runtime_root, self.manifest_path, self.work_root)
 
     def identity(self) -> str:
         try:

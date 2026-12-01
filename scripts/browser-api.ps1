@@ -7,7 +7,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $projectRoot = [System.IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
-if (-not $projectRoot.StartsWith('E:\Codex存储\', [StringComparison]::OrdinalIgnoreCase)) { throw '项目必须位于 E:\Codex存储。' }
+if (-not $projectRoot.StartsWith('E:\Codex存储\', [StringComparison]::OrdinalIgnoreCase) -and
+    -not $projectRoot.StartsWith('E:\通用Agent工作区\', [StringComparison]::OrdinalIgnoreCase)) {
+    throw '项目必须位于 E:\Codex存储 或 E:\通用Agent工作区 内。'
+}
 $env:TEMP = 'E:\Codex存储\工具缓存\KEICurator\tmp'
 $env:TMP = $env:TEMP
 $env:PYTHONUTF8 = '1'

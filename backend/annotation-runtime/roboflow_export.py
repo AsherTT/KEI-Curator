@@ -16,8 +16,8 @@ YOLO_YAML = "data.yaml"
 
 
 def input_package(request):
-    source = m3.local_path(request["input"]).resolve()
-    if not source.is_relative_to(Path("E:/Codex存储").resolve()):
+    source = m3.local_path(request["input"])
+    if not m3.is_storage_path(source):
         m3.fail("annotation_invalid", "原包必须位于 E 盘存储。")
     if source.stat().st_size > m3.MAX_INPUT:
         m3.fail("annotation_limit_exceeded", "原包超过 10 MiB。")
@@ -228,13 +228,12 @@ def convert_yolo(folder, request):
 
 
 def main():
-    folder = m3.local_path(sys.argv[1]).resolve()
-    if not folder.is_relative_to(Path("E:/Codex存储").resolve()):
+    folder = m3.local_path(sys.argv[1])
+    if not m3.is_storage_path(folder):
         return 1
     socket.socket = m3.no_network
     socket.create_connection = m3.no_network
     socket.getaddrinfo = m3.no_network
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
     try:
         request = json.loads((folder / "request.json").read_bytes())
         m3.validate_runtime(request)
