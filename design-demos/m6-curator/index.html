@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Curator · 对话取数原型</title>
+  <style>
+    :root { color-scheme: light; color: #202a35; background: #edf1f5; font: 14px/1.58 system-ui, "Microsoft YaHei UI", sans-serif; --muted: #506176; --line: #d9e2eb; --light: #f5f8fb; --primary: #42546a; --link: #264b6b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; background: radial-gradient(ellipse at 3% 42%, #dce6ef, transparent 51%), #edf1f5; }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.35; }
+    button, textarea { color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .58; }
+    :is(button, textarea, summary, a):focus-visible { outline: 2px solid #4672a0; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .shell { max-width: 1560px; height: calc(100svh - 48px); min-height: 560px; margin: auto; display: grid; grid-template-columns: 217px minmax(0, 1fr); overflow: clip; border: 1px solid #fff; border-radius: 24px; box-shadow: 0 18px 65px -28px #2e466449, 0 3px 12px #273d5210; background: #fff; }
+    .sidebar { display: flex; flex-direction: column; min-height: 0; padding: 22px 13px 15px; background: linear-gradient(170deg, #f9fbfc, #eaf0f7); }
+    .brand { display: flex; align-items: center; gap: 10px; margin: 3px 10px 23px; }
+    .brand strong { font-size: 1.08rem; }
+    .brand small { display: block; color: var(--muted); }
+    .brand svg { width: 27px; height: 30px; flex: none; color: #44576f; }
+    .nav { display: grid; gap: 2px; }
+    .nav span, .nav a { padding: 8px 11px; min-height: 39px; display: flex; align-items: center; border-radius: 8px; }
+    .nav span { color: var(--muted); }
+    .nav a { color: #25364a; text-decoration: none; background: #ffffffd9; box-shadow: 0 2px 6px #23354f12; font-weight: 650; }
+    .nav-label { margin: 20px 11px 6px; font-size: .85rem; color: var(--muted); }
+    .nav-foot { margin-top: auto; padding: 10px 10px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    .workspace { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; }
+    .topbar { min-height: 66px; padding: 10px 25px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e5ebf1; }
+    .topbar h1 { font-size: 1.15rem; }
+    .top-actions { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .85rem; }
+    .content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(225px, 27%); min-height: 0; }
+    .conversation { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    .thread { min-height: 0; overflow: auto; padding: 22px 24px 13px; }
+    .welcome { padding: 26px 0 6px; max-width: 640px; }
+    .welcome h2 { font-size: clamp(1.48rem, 3vw, 2.15rem); letter-spacing: -.02em; }
+    .welcome p { color: var(--muted); margin-top: 6px; max-width: 36rem; }
+    .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .button, .chip { min-height: 37px; border: 1px solid #cbd7e4; border-radius: 8px; background: white; padding: 5px 10px; font-weight: 555; }
+    .button:not(:disabled):hover, .chip:hover { background: #edf3fa; }
+    .chip { color: var(--link); font-weight: 500; }
+    .button.primary { border-color: var(--primary); background: linear-gradient(180deg, #566a82, #405269); color: white; }
+    .button.primary:not(:disabled):hover { background: #344861; }
+    .messages { display: grid; gap: 15px; }
+    .message { display: grid; grid-template-columns: 29px minmax(0, 1fr); gap: 9px; align-items: start; max-width: 820px; }
+    .message + .message { padding-top: 1px; }
+    .avatar { display: grid; place-items: center; width: 29px; height: 29px; flex: none; border-radius: 8px; background: #e7eef6; color: #344b64; font-size: .82rem; font-weight: 700; }
+    .message.user .avatar { background: #f0f3f6; }
+    .message h3 { margin: 3px 0 4px; font-size: .86rem; }
+    .message p { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .message.user p { width: fit-content; max-width: 100%; padding: 6px 9px; border-radius: 6px; background: #f1f5f8; }
+    .card { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafc; }
+    .card h4 { margin: 0 0 4px; font-size: .98rem; }
+    .value { font-weight: 700; font-size: 1.12rem; }
+    .facts { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 3px 9px; margin-top: 7px; font-size: .9rem; }
+    .facts dt { color: var(--muted); }
+    .facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .card .facts + .facts { padding-top: 7px; border-top: 1px solid var(--line); }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .composer { padding: 10px 24px 16px; border-top: 1px solid #e5ebf1; background: #fff; }
+    .compose-box { display: flex; align-items: end; gap: 8px; padding: 7px; border: 1px solid #bac9da; border-radius: 12px; box-shadow: 0 3px 8px #24384f0b; }
+    textarea { min-width: 0; width: 100%; padding: 5px 6px; border: 0; resize: vertical; max-height: 8rem; min-height: 45px; line-height: 1.45; background: transparent; }
+    .compose-box .button { white-space: nowrap; }
+    .hint { margin: 4px 3px 0; color: var(--muted); font-size: .81rem; }
+    .rail { min-width: 0; overflow: auto; padding: 16px; border-left: 1px solid #e4ebf2; background: #f7f9fb; }
+    .rail section { padding: 12px; margin-bottom: 10px; border: 1px solid var(--line); background: #fff; border-radius: 10px; }
+    .rail h2 { font-size: .94rem; }
+    .rail p { margin-top: 7px; font-size: .87rem; color: var(--muted); overflow-wrap: anywhere; }
+    @media (max-width: 1120px) { .shell { grid-template-columns: 175px minmax(0,1fr); } .thread { padding-inline: 16px; } .composer { padding-inline: 16px; } .rail { padding: 10px; } }
+    @media (max-width: 850px) { .content { grid-template-columns: minmax(0,1fr); } .rail { display: none; } }
+    @media (max-width: 620px) {
+      body { padding: 0; background: #fff; }
+      .shell { height: 100svh; min-height: 0; grid-template-columns: minmax(0,1fr); border: 0; border-radius: 0; box-shadow: none; }
+      .sidebar { display: none; }
+      .topbar { min-height: 54px; padding: 7px 11px; }
+      .thread { padding: 11px 11px 8px; }
+      .composer { padding: 7px 10px 9px; }
+      .welcome { padding-top: 14px; }
+      .message { grid-template-columns: 24px minmax(0, 1fr); gap: 7px; }
+      .avatar { width: 24px; height: 24px; }
+      .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Portal 导航预览">
+      <div class="brand"><svg viewBox="0 0 32 35" fill="none" aria-hidden="true"><path d="M16 2 29 9.5v16L16 33 3 25.5v-16L16 2Zm0 15v16M3 9.5l13 7.5 13-7.5M9.5 5.7l13 7.5" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/></svg><span><strong>KEI-Curator</strong><small>个人资料空间</small></span></div>
+      <div class="nav"><span>工作台</span><span>来源与订阅</span><span>获取与更新</span><span>加工与质量</span></div>
+      <p class="nav-label">数据与服务</p>
+      <nav class="nav"><span>资产库</span><span>知识与数据服务</span><a href="#conversation" aria-current="page">Curator</a></nav>
+      <p class="nav-foot">本机个人空间</p>
+    </aside>
+    <main class="workspace">
+      <header class="topbar"><h1>Curator</h1><div class="top-actions"><span>对话原型 · 合成数据</span><button type="button" class="button" id="reset">新对话</button></div></header>
+      <div class="content">
+        <section class="conversation" id="conversation" aria-label="取数对话">
+          <div class="thread" id="thread">
+            <div class="welcome" id="welcome">
+              <h2>你想找什么数据？</h2>
+              <p>说出主题、时间或用途。Curator 会先查已有发布，发现缺口时再调查可用来源。</p>
+              <div class="suggestions" aria-label="示例需求">
+                <button type="button" class="chip" data-prompt="找松湾园区的月度用电量，用于内部分析，要有源行。">找月度用电量</button>
+                <button type="button" class="chip" data-prompt="找逆变器停机的巡检报告，要能核对 PDF 页码。">找巡检报告</button>
+                <button type="button" class="chip" data-prompt="找屋顶组件热斑标注集，要有验证集和原始标注。">找标注数据集</button>
+              </div>
+            </div>
+            <div class="messages" id="messages" role="log" aria-label="对话消息" aria-live="polite"></div>
+          </div>
+          <form class="composer" id="composer">
+            <div class="compose-box"><label for="request" class="sr">输入取数需求</label><textarea id="request" placeholder="输入取数需求，或继续补充条件" rows="2" maxlength="600" required></textarea><button type="button" id="stop" class="button" hidden>停止</button><button type="submit" class="button primary" id="send">发送</button></div>
+            <p class="hint">Enter 发送 · Shift + Enter 换行</p>
+          </form>
+        </section>
+        <aside class="rail" aria-label="当前需求与获取任务">
+          <section><h2>当前需求</h2><dl class="facts"><dt>主题</dt><dd id="scope-topic">待补充</dd><dt>期间</dt><dd id="scope-period">待补充</dd><dt>用途</dt><dd id="scope-purpose">待补充</dd></dl></section>
+          <section><h2>获取任务</h2><p id="task-status">暂无获取任务</p></section>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script>
+    const fixtures = {
+      table: { title: '松湾园区月度用电量', version: 'v2', period: '2026-08', source: '园区能源月报（样例）', coverage: '2026-08 整月', updated: '2026-09-02', quality: '原始月报已核对，源行完整，单位为 kWh', license: '内部分析', location: '月度汇总 · 源行 6 · C6', value: '1,240 kWh' },
+      acquired: { title: '松湾园区月度用电量', version: 'v3', period: '2026-09', source: '城市数据开放平台（样例）', coverage: '2026-09 整月', updated: '2026-10-07', quality: '月份、单位和原始行已核对，已由平台发布', license: '内部分析', location: '月度汇总 · 源行 7 · C7', value: '1,320 kWh' },
+      document: { title: '园区设备巡检报告', version: 'v3', period: '2026-08', source: '园区设备巡检记录（样例）', coverage: '2026-08 设备巡检', updated: '2026-08-31', quality: '定位与原文已核对，保留页码和原文片段', license: '内部分析', location: 'PDF 第 2 页 · 文本块 3', value: '逆变器停机 · 原文引用' },
+      dataset: { title: '屋顶组件热斑图像标注集', version: 'v1', period: null, source: '屋顶巡检标注发布（样例）', coverage: '组件热斑类别 · valid 划分', updated: '2026-08-30', quality: '图像和标注清单完整，语义质量以发布抽检范围为准', license: '内部分析', location: 'COCO · valid · 原图片和标注 ID', value: '热斑标注 · 验证集' },
+    };
+    const subjects = { table: '松湾园区月度用电量', document: '逆变器停机巡检', dataset: '屋顶组件热斑标注' };
+    const monthNames = '一二三四五六七八九';
+    const messages = document.querySelector('#messages');
+    const welcome = document.querySelector('#welcome');
+    const thread = document.querySelector('#thread');
+    const request = document.querySelector('#request');
+    const form = document.querySelector('#composer');
+    const send = document.querySelector('#send');
+    const stop = document.querySelector('#stop');
+    const side = {
+      topic: document.querySelector('#scope-topic'), period: document.querySelector('#scope-period'),
+      purpose: document.querySelector('#scope-purpose'), task: document.querySelector('#task-status'),
+    };
+    const initial = () => ({ topic: null, area: null, period: null, purpose: null, source: null, job: null, epoch: 0 });
+    let state = initial();
+    let pending = null;
+
+    function element(tag, text = '', className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function facts(entries) {
+      const list = element('dl', '', 'facts');
+      for (const [label, value] of entries) list.append(element('dt', label), element('dd', value));
+      return list;
+    }
+
+    function action(label, handler, primary = false) {
+      const button = element('button', label, 'button' + (primary ? ' primary' : ''));
+      button.type = 'button';
+      button.addEventListener('click', handler);
+      return button;
+    }
+
+    function scrollThread() {
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function say(role, text, card) {
+      welcome.hidden = true;
+      const line = element('article', '', 'message ' + role);
+      const avatar = element('span', role === 'user' ? '你' : 'C', 'avatar');
+      avatar.setAttribute('aria-hidden', 'true');
+      const body = element('div');
+      body.append(element('h3', role === 'user' ? '你' : 'Curator'), element('p', text));
+      if (card) body.append(card);
+      line.append(avatar, body);
+      messages.append(line);
+      scrollThread();
+      return line;
+    }
+
+    function present() {
+      side.topic.textContent = state.topic === 'table' && !state.area ? '月度用电量 · 待补充园区' : subjects[state.topic] ?? '待补充';
+      side.period.textContent = state.period ?? (state.topic && state.topic !== 'table' ? '以资料覆盖为准' : '待补充');
+      side.purpose.textContent = state.purpose ?? '待补充';
+      const phases = ['已排队', '样本待质量核对', '已发布，可交付'];
+      side.task.textContent = state.job ? 'KEI-ACQ-019 · ' + phases[state.job.phase] : '暂无获取任务';
+    }
+
+    function interpret(text) {
+      let topic = state.topic;
+      if (/松湾|用电量|用电|电耗|能源月报/.test(text)) topic = 'table';
+      if (/逆变器|巡检报告/.test(text)) topic = 'document';
+      if (/屋顶|热斑/.test(text)) topic = 'dataset';
+      let area = topic === state.topic ? state.area : null;
+      if (topic === 'table' && /松湾/.test(text)) area = '松湾园区';
+      else if (topic === 'table' && /\p{Script=Han}{2,10}园区/u.test(text)) area = null;
+      const full = text.match(/(20\d{2})\s*[-./年]\s*(0?[1-9]|1[0-2])(?=月|\D|$)/);
+      const month = text.match(/(?:^|\D)([1-9]|1[0-2])\s*月/)?.[1];
+      const chinese = text.match(/([一二三四五六七八九])月/)?.[1];
+      let period = topic === state.topic ? state.period : null;
+      if (full) period = full[1] + '-' + full[2].padStart(2, '0');
+      else if (period && (month || chinese)) period = period.slice(0, 4) + '-' + String(month ?? (monthNames.indexOf(chinese) + 1)).padStart(2, '0');
+      let purpose = topic === state.topic ? state.purpose : null;
+      if (/商用|商业/.test(text)) purpose = '商业使用';
+      else if (/对外|再分发|公开发布|公开报告/.test(text)) purpose = '对外发布';
+      else if (/内部/.test(text)) purpose = '内部分析';
+      const mentioned = /园区|松湾|用电|电耗|月报|逆变器|巡检报告|PDF|屋顶|热斑|标注|COCO|找数据|高质量|进度|继续|获取|内部|公开|分发|对外|商业|商用|查找|证据|质量|版本|可靠|可信/i.test(text);
+      return { topic, area, period, purpose, relevant: Boolean(mentioned || full || month || chinese) };
+    }
+
+    function delivery(item) {
+      const card = element('section', '', 'card');
+      card.setAttribute('aria-label', '可交付结果');
+      card.append(element('h4', item.title + ' · ' + item.version), element('p', item.value, 'value'), facts([
+        ['定位', item.location], ['来源', item.source], ['覆盖', item.coverage], ['更新', item.updated], ['质量', item.quality], ['许可', item.license],
+      ]));
+      const actions = element('div', '', 'actions');
+      actions.append(action('下载固定清单', () => {
+        if (pending) return;
+        if (state.purpose && state.purpose !== '内部分析') {
+          say('assistant', '这份清单的样例许可仅覆盖内部分析。当前用途需要另找授权匹配的资产。');
+          return;
+        }
+        const url = URL.createObjectURL(new Blob([JSON.stringify(item, null, 2) + '\n'], { type: 'application/json' }));
+        const link = document.createElement('a');
+        link.href = url; link.download = 'curator-' + item.version + '-固定清单.json'; link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }));
+      card.append(actions);
+      return card;
+    }
+
+    function sourceCard() {
+      const card = element('section', '', 'card');
+      card.setAttribute('aria-label', '外部来源比较');
+      card.append(element('h4', '候选来源'), facts([
+        ['首选', '城市数据开放平台 · 能源月报接口（新发现）'], ['依据', '机构原始发布 · 覆盖 2026-09 · 样例许可覆盖内部分析'], ['状态', '待准入。取得原件后还需核对单位、期间和源行'],
+      ]), facts([
+        ['备选', '社区镜像（合成）'], ['缺口', '授权依据缺失，更新日期未知'],
+      ]));
+      const actions = element('div', '', 'actions');
+      const epoch = state.epoch;
+      actions.append(action('核对来源与许可', () => reviewSource(epoch), true));
+      card.append(actions);
+      return card;
+    }
+
+    function reviewSource(epoch) {
+      if (!sourceAllowed(epoch)) return;
+      if (state.source === 'admitted') {
+        showPlan(epoch);
+        return;
+      }
+      const card = element('section', '', 'card');
+      card.append(element('h4', '来源准入'), facts([
+        ['申请来源', '城市数据开放平台 · 能源月报接口'], ['用途许可', '仅覆盖内部分析'], ['范围', '松湾园区 · 2026-09 · 月度用电量'],
+      ]));
+      const actions = element('div', '', 'actions');
+      actions.append(action('确认来源准入', event => {
+        if (!sourceAllowed(epoch)) return;
+        event.currentTarget.disabled = true;
+        state.source = 'admitted';
+        showPlan(epoch);
+      }, true));
+      card.append(actions);
+      say('assistant', '请核对这个新来源的许可和使用范围。确认准入后可以提交本次获取。', card);
+    }
+
+    function sourceAllowed(epoch) {
+      if (pending) return false;
+      if (epoch === state.epoch && state.topic === 'table' && state.area && state.period === '2026-09' && state.purpose === '内部分析' && state.source) return true;
+      say('assistant', '需求范围或用途已变化。请按当前条件重新核对来源。');
+      return false;
+    }
+
+    function showPlan(epoch) {
+      if (state.job) {
+        say('assistant', '已有获取任务 KEI-ACQ-019，可以继续查看进度。', jobCard());
+        return;
+      }
+      const card = element('section', '', 'card');
+      card.append(element('h4', '本次获取'), facts([
+        ['来源', '城市数据开放平台 · 已确认准入'], ['范围', '松湾园区 · 2026-09 · 月度用电量'], ['交付', '平台取回并核对原件，发布后提供版本和证据'],
+      ]));
+      const actions = element('div', '', 'actions');
+      actions.append(action('提交获取任务', event => {
+        if (!sourceAllowed(epoch) || state.source !== 'admitted') return;
+        event.currentTarget.disabled = true;
+        if (state.job) { say('assistant', '这项范围已有获取任务 KEI-ACQ-019。', jobCard()); return; }
+        state.job = { phase: 0 };
+        present();
+        say('assistant', '获取任务 KEI-ACQ-019 已排队。你可以在对话里问进度。', jobCard());
+      }, true));
+      card.append(actions);
+      say('assistant', '这个来源已准入。请确认按当前期间获取。', card);
+    }
+
+    function jobCard() {
+      const card = element('section', '', 'card');
+      const actions = element('div', '', 'actions');
+      actions.append(action('刷新任务进度', progress));
+      card.append(element('h4', 'KEI-ACQ-019'), facts([['范围', '松湾园区 · 2026-09'], ['状态', side.task.textContent]]), actions);
+      return card;
+    }
+
+    function progress() {
+      if (pending) return;
+      if (!state.job) {
+        say('assistant', '这段对话还没有提交获取任务。');
+        return;
+      }
+      if (state.job.phase < 2) state.job.phase += 1;
+      present();
+      if (state.job.phase === 1) {
+        say('assistant', '样例平台已取回原件，正在等待质量核对。发布后才可交付。', jobCard());
+      } else if (state.purpose && state.purpose !== '内部分析') {
+        say('assistant', '平台已发布内部分析版。你的当前用途仍需核对适用授权。');
+      } else {
+        say('assistant', '平台已发布本次获取的版本。下面是同一任务返回的版本、数据和来源证据。', delivery(fixtures.acquired));
+      }
+    }
+
+    function respond(text) {
+      if (/进度|任务.{0,4}怎么样/.test(text)) { progress(); return; }
+      const parsed = interpret(text);
+      if (!parsed.relevant) {
+        say('assistant', '请补充你要的数据主题、期间或用途。这个原型内置用电量、巡检 PDF 和热斑标注三个合成样例。');
+        return;
+      }
+      if (parsed.topic !== state.topic || parsed.area !== state.area || parsed.period !== state.period || parsed.purpose !== state.purpose) {
+        const { topic, area, period, purpose } = parsed;
+        state = { ...state, topic, area, period, purpose, epoch: state.epoch + 1 };
+      }
+      present();
+      if (!state.topic) { say('assistant', '你要找哪类数据，准备用于什么？可以告诉我主题、时间范围和希望核对的证据。'); return; }
+      if (state.topic === 'table' && !state.area) { say('assistant', '你要查哪个园区？这个原型可以体验松湾园区的合成样例。'); return; }
+      if (state.topic === 'table' && !state.period) { say('assistant', '我会查松湾园区的月度用电量，并保留源行。你需要哪个年份和月份？例如 2026-08。'); return; }
+      if (!state.purpose) { say('assistant', '你准备把这份资料用于内部分析，还是需要对外发布？我会按用途核对许可。'); return; }
+      if (state.purpose !== '内部分析') { say('assistant', '目前样例资料的许可仅覆盖内部分析。当前用途缺少符合授权的版本。'); return; }
+      if (state.topic !== 'table' || state.period === '2026-08') {
+        const item = fixtures[state.topic];
+        if (state.period && item.period && state.period !== item.period) {
+          say('assistant', '已有发布的覆盖期间与需求不一致。这个样例没有核实可获取的匹配来源。');
+          return;
+        }
+        if (/为什么|怎么核对|质量如何|可靠吗|可信/.test(text)) {
+          say('assistant', '质量依据是这份发布的检查记录。' + item.quality + '。可从「' + item.location + '」回查，许可覆盖内部分析。');
+          return;
+        }
+        say('assistant', '找到符合当前用途的已发布数据。这里是固定版本以及核对依据。', delivery(item));
+        return;
+      }
+      if (state.period === '2026-09') {
+        if (state.job?.phase === 2) { say('assistant', '9 月的获取任务已形成可交付发布。', delivery(fixtures.acquired)); return; }
+        if (state.job) { say('assistant', '9 月已有一条获取任务。等待平台质量核对与发布后再交付。', jobCard()); return; }
+        if (state.source === 'admitted' || (state.source === 'discovered' && /获取|采集/.test(text))) { reviewSource(state.epoch); return; }
+        if (state.source === 'discovered' && /为什么|质量|可信|可靠/.test(text)) {
+          say('assistant', '优先核对机构的原始发布。它覆盖 9 月，许可条款适用于内部分析。社区镜像缺少许可和更新时间，暂留作候选依据。');
+          return;
+        }
+        state.source = 'discovered';
+        say('assistant', '我按松湾园区和内部分析的条件查了已有发布。库内只覆盖到 8 月，我对比了两个可能补齐 9 月的外部候选来源。', sourceCard());
+        return;
+      }
+      say('assistant', '这个月份缺少符合条件的发布。样例候选中也没有可核实的来源。');
+    }
+
+    function clearPending() {
+      if (!pending) return;
+      window.clearTimeout(pending.timer);
+      pending.message.remove();
+      pending = null;
+      stop.hidden = true;
+      send.disabled = false;
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const text = request.value.trim();
+      if (!text || pending) return;
+      request.value = '';
+      say('user', text);
+      const message = say('assistant', '正在核对需求、数据覆盖和许可…');
+      send.disabled = true;
+      stop.hidden = false;
+      const timer = window.setTimeout(() => {
+        clearPending();
+        respond(text);
+      }, 650);
+      pending = { timer, message };
+      request.focus();
+    });
+
+    request.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        if (!send.disabled) form.requestSubmit();
+      }
+    });
+    stop.addEventListener('click', () => {
+      clearPending();
+      say('assistant', '已停止本轮查找。可以继续补充需求。');
+      request.focus();
+    });
+    document.querySelector('#reset').addEventListener('click', () => {
+      clearPending();
+      state = initial();
+      messages.replaceChildren();
+      welcome.hidden = false;
+      request.value = '';
+      present();
+      request.focus();
+    });
+    for (const button of document.querySelectorAll('[data-prompt]')) {
+      button.addEventListener('click', () => {
+        request.value = button.dataset.prompt;
+        request.focus();
+      });
+    }
+    present();
+  </script>
+</body>
+</html>

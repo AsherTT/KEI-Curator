@@ -1,5 +1,7 @@
 # 前端前置设计输入
 
+2026-11-18，「加工与质量」选定 A「并排核对」，待后续开发。已选尝试采用左侧证据、右侧逐项核对，长说明按需在宽表单中填写；窄屏切换证据与清单。参见[设计批准与效果图位置](direction-approved.md#加工与质量布局选择)和[实施范围与验收条件](../development/roadmap.md#加工与质量并排核对)。
+
 2026-11-15新增流程已批准：用户对[M4订阅/获取原型](../../design-demos/m4-subscriptions/README.md)回复**“可以的，开发吧”**，批准范围与原型SHA见[M4批准记录](direction-approved.md#m4来源订阅与持续取数流程2026-11-15)。沿用既有`graphite`视觉，先实施[M4.1持久订阅与检查任务](../development/stages/m4-1/spec.md)，生产工作台在M4.4接入；原型批准不替代业务验收或授权提交/推送。
 
 2026-11-14最新要求：用户否决上版视觉落地，明确要求**一比一复刻[8898首页](http://127.0.0.1:8898/#home)和[8898 Portal](http://127.0.0.1:8898/#portal)的实际样式，固定银墨灰`graphite`**。生产首页和Portal均纳入当前修订，字体尺寸、间距、层级、材质、控件与滚动均依实际原型还原；不是只迁移结构。视觉源为[Apple玻璃深化v3](../../design-demos/apple-glass-refinement-20261114/README.md)原始HTML，SHA-256 `d78cc483c7abe8669aad094980c750758969c447057ea68c7f32db479ed6b36d`。本轮已随[M3最终验收](../development/stages/m3/codex-final-audit.md)收口，功能例外及单项替代验证边界保留；实施与截图/几何要求以[M3视觉还原Spec](../development/stages/m3-visual-fidelity/spec.md)为准，决定见[最新批准记录](direction-approved.md#首页与portal一比一还原银墨灰2026-11-14)。8899右区只保留历史参考，冲突时8898 Home/Portal实际样式优先。
