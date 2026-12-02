@@ -351,6 +351,17 @@ M6 正式开发前先完成[运营体验优化](operations-ux/spec.md)。[第一
 - [M6.1 多轮对话与已有数据检索](m6/m6-1-spec.md) · [候选、开发自检与独立验收](m6/m6-1-handoff.md) · [实现清单](m6/m6-1-implementation-01.json)
 - [M6.1 DeepSeek 首份独立报告](m6/m6-1-independent-test-report.md) · [首份报告技术复核与补验范围](m6/m6-1-codex-review-01.md)
 - [M6.1 DeepSeek 独立补验](m6/m6-1-deepseek-supplement-01.md) · [最终技术复核](m6/m6-1-final-review.md)
+- [M6.2 缺口调查、来源准入与受控获取 Spec](m6/m6-2-spec.md)
+- [M6.2 candidate-01 交接](m6/m6-2-handoff.md) · [DeepSeek 首轮独立报告](m6/m6-2-independent-test-report.md)
+- [M6.2 candidate-02 交接](m6/m6-2-handoff-02.md) · [DeepSeek 二轮增量报告](m6/m6-2-independent-test-report-02.md)
+- [M6.2 candidate-03 交接](m6/m6-2-handoff-03.md) · [DeepSeek 三轮竞态复验](m6/m6-2-independent-test-report-03.md)
+- [M6.2 candidate-04 交接](m6/m6-2-handoff-04.md) · [DeepSeek 四轮反向时序复验](m6/m6-2-independent-test-report-04.md)
+- [M6.2 candidate-05 交接](m6/m6-2-handoff-05.md) · [DeepSeek 五轮 bcdp 插件复验](m6/m6-2-independent-test-report-05.md) · [M6.2 最终技术复核与收口](m6/m6-2-final-review.md)
+- [M6 大阶段 candidate-01 交接](m6/m6-major-handoff.md) · [DeepSeek 全量验收报告](m6/m6-major-acceptance-report.md) · [Standards/Spec 双轴代码审查](m6/m6-dual-axis-code-review.md)
+- [M6 大阶段 candidate-02 交接（SPX-1/SPX-2/S-1）](m6/m6-major-handoff-02.md) · [DeepSeek 增量复验报告 02](m6/m6-major-acceptance-report-02.md)
+- [M6 大阶段 candidate-03 交接（锚点与取消竞态）](m6/m6-major-handoff-03.md) · [DeepSeek 增量复验报告 03](m6/m6-major-acceptance-report-03.md)
+- [M6 大阶段 candidate-04 交接（同摘要追问锚点）](m6/m6-major-handoff-04.md) · [DeepSeek 增量复验报告 04](m6/m6-major-acceptance-report-04.md)
+- [M6 大阶段人工审查材料（待用户签收与提交授权）](m6/m6-human-review.md)
 
 ## 项目维护 H1（2026-11-17）
 
