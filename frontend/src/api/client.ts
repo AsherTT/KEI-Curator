@@ -49,6 +49,14 @@ export type DatasetResult = Schemas['DatasetResult']
 export type CuratorRequest = Schemas['CuratorRequest']
 export type CuratorTask = Schemas['CuratorTask']
 export type CuratorEvidence = NonNullable<Schemas['CuratorResult']['evidence']>[number]
+export type DataNeed = Schemas['DataNeed']
+export type CuratorTurn = Schemas['CuratorTurn']
+export type InvestigationCandidate = Schemas['InvestigationCandidate']
+export type InvestigationResult = Schemas['InvestigationResult']
+export type CuratorAdmitRequest = Schemas['CuratorAdmitRequest']
+export type CuratorAcquireRequest = Schemas['CuratorAcquireRequest']
+export type AcquisitionProgress = Schemas['AcquisitionProgress']
+export type AcquisitionPhase = AcquisitionProgress['phase']
 export type CatalogFilters = {
   q?: string
   kind?: AssetRead['kind']
@@ -174,21 +182,39 @@ function saveBlob(blob: Blob, filename: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export async function downloadCuratorEvidence(task: CuratorTask): Promise<void> {
-  const path = `/api/v1/curator/tasks/${encodeURIComponent(task.id)}/evidence/${encodeURIComponent(task.step_id)}`
-  const response = await checked(await fetch(path, { cache: 'no-store' }))
+const CURATOR_SHA256_QUERY = /^\?sha256=([0-9a-f]{64})$/
+
+export function curatorEvidencePath(task: CuratorTask): { path: string; expectedSha256: string | null } {
+  const base = `/api/v1/curator/tasks/${encodeURIComponent(task.id)}/evidence/${encodeURIComponent(task.step_id)}`
+  const raw = task.evidence_url ?? base
+  if (raw === base) return { path: raw, expectedSha256: null }
+  if (!raw.startsWith(base)) throw new ApiError(503, '固定证据下载路径无效，已停止下载。')
+  const match = CURATOR_SHA256_QUERY.exec(raw.slice(base.length))
+  if (!match) throw new ApiError(503, '固定证据下载路径无效，已停止下载。')
+  return { path: raw, expectedSha256: match[1] }
+}
+
+export async function curatorEvidenceBlob(task: CuratorTask, signal?: AbortSignal): Promise<Blob> {
+  const { path, expectedSha256 } = curatorEvidencePath(task)
+  const response = await checked(await fetch(path, { cache: 'no-store', signal }))
   const digest = response.headers.get('X-Content-SHA256') ?? ''
   const length = response.headers.get('Content-Length') ?? ''
   const byteSize = Number(length)
   if (
-    !/^[0-9a-f]{64}$/.test(digest) || !/^\d+$/.test(length) || !Number.isSafeInteger(byteSize) || byteSize < 1 ||
+    !/^[0-9a-f]{64}$/.test(digest) ||
+    (expectedSha256 !== null && digest !== expectedSha256) ||
+    !/^\d+$/.test(length) || !Number.isSafeInteger(byteSize) || byteSize < 1 ||
     response.headers.get('Content-Type')?.split(';', 1)[0] !== 'application/json' ||
     !/^attachment(?:;|$)/i.test(response.headers.get('Content-Disposition') ?? '')
   ) {
     await response.body?.cancel()
     throw new ApiError(503, '固定证据响应无效，已停止下载。')
   }
-  saveBlob(await verifyBlob(await response.blob(), digest, byteSize), `kei-curator-${task.step_id}.json`)
+  return verifyBlob(await response.blob(), digest, byteSize)
+}
+
+export async function downloadCuratorEvidence(task: CuratorTask): Promise<void> {
+  saveBlob(await curatorEvidenceBlob(task), `kei-curator-${task.step_id}.json`)
 }
 
 export async function downloadCitation(id: string): Promise<void> {
@@ -266,6 +292,10 @@ export const api = {
   openCuratorSession: async () => { await checked(await fetch('/api/v1/curator/session', { method: 'POST', cache: 'no-store' })) },
   requestData: (body: CuratorRequest) => request<CuratorTask>('/curator/tasks', json('POST', body)),
   getDataTask: (id: string, signal?: AbortSignal) => request<CuratorTask>(`/curator/tasks/${encodeURIComponent(id)}`, { signal }),
+  admitDataSource: (id: string, body: CuratorAdmitRequest) =>
+    request<CuratorTask>(`/curator/tasks/${encodeURIComponent(id)}/admit`, json('POST', body)),
+  submitDataAcquisition: (id: string, body: CuratorAcquireRequest) =>
+    request<CuratorTask>(`/curator/tasks/${encodeURIComponent(id)}/acquire`, json('POST', body)),
   cancelDataTask: (task: CuratorTask) => request<CuratorTask>(`/curator/tasks/${encodeURIComponent(task.id)}/cancel/${encodeURIComponent(task.step_id)}`, { method: 'POST' }),
   publishedTables: (signal?: AbortSignal) => request<PublishedTable[]>('/knowledge/tables', { signal }),
   tableQuery: (target: string, query: TableQuery, signal?: AbortSignal) =>

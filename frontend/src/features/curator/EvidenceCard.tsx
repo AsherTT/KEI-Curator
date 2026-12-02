@@ -1,24 +1,61 @@
 import type { CuratorEvidence, TableResult } from '@/api/client'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 
 const badges = { document: '文档引用', table: '表格查询', dataset: 'COCO 标注' }
 
 function TablePreview({ result }: { result: TableResult }) {
-  return <div className="overflow-x-auto rounded-md border" tabIndex={0} role="region" aria-label="固定表格源行">
-    <table className="w-full min-w-max border-collapse text-start text-sm">
-      <caption className="sr-only">固定查询页</caption>
-      <thead className="bg-muted">
-        <tr><th scope="col" className="px-3 py-2 text-start">源行</th>{result.columns.map(column => <th scope="col" key={column.key} className="px-3 py-2 text-start">{column.label}</th>)}</tr>
-      </thead>
-      <tbody>
-        {result.rows.map(row => <tr key={row.source_row} className="border-t">
-          <th scope="row" className="px-3 py-2 text-start font-medium">{row.source_row}</th>
-          {result.columns.map(column => <td className="max-w-64 px-3 py-2 align-top [overflow-wrap:anywhere]" key={column.key}>{row.cells[column.key]?.value ?? '缺值'}</td>)}
-        </tr>)}
-      </tbody>
-    </table>
-  </div>
+  return (
+    <Table
+      className="min-w-max border-collapse text-start"
+      containerProps={{
+        className: 'rounded-md border',
+        tabIndex: 0,
+        role: 'region',
+        'aria-label': '固定表格源行',
+      }}
+    >
+      <TableCaption className="sr-only">固定查询页</TableCaption>
+      <TableHeader className="bg-muted">
+        <TableRow className="hover:bg-transparent">
+          <TableHead scope="col" className="h-auto px-3 py-2 text-start">
+            源行
+          </TableHead>
+          {result.columns.map(column => (
+            <TableHead scope="col" key={column.key} className="h-auto px-3 py-2 text-start">
+              {column.label}
+            </TableHead>
+          ))}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {result.rows.map(row => (
+          <TableRow key={row.source_row} className="border-t">
+            <TableHead scope="row" className="h-auto px-3 py-2 text-start font-medium">
+              {row.source_row}
+            </TableHead>
+            {result.columns.map(column => (
+              <TableCell
+                className="max-w-64 whitespace-normal px-3 py-2 align-top [overflow-wrap:anywhere]"
+                key={column.key}
+              >
+                {row.cells[column.key]?.value ?? '缺值'}
+              </TableCell>
+            ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
 }
 
 export function EvidenceCard({ evidence }: { evidence: CuratorEvidence }) {

@@ -657,6 +657,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/curator/tasks/{task_id}/admit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admit Data Source */
+        post: operations["admit_data_source"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/curator/tasks/{task_id}/acquire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit Data Acquisition */
+        post: operations["submit_data_acquisition"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/curator/tasks/{task_id}/cancel/{step_id}": {
         parameters: {
             query?: never;
@@ -905,6 +939,52 @@ export interface components {
             roboflow_export_state?: components["schemas"]["RoboflowExportState"] | null;
             /** Scheduler Run Id */
             scheduler_run_id?: string | null;
+        };
+        /** AcquisitionProgress */
+        AcquisitionProgress: {
+            /**
+             * Phase
+             * @enum {string}
+             */
+            phase: "awaiting_admission" | "source_admitted" | "queued_check" | "checking" | "check_failed" | "discovered" | "acquiring" | "acquisition_failed" | "pending_quality_review" | "quality_blocked" | "published_deliverable" | "cancelled";
+            /** Status Detail */
+            status_detail: string;
+            /** Blocked Reason */
+            blocked_reason?: string | null;
+            /** Candidate Id */
+            candidate_id?: string | null;
+            /** Proposal Sha256 */
+            proposal_sha256?: string | null;
+            /** Admitted Source Id */
+            admitted_source_id?: string | null;
+            /** Asset Id */
+            asset_id?: string | null;
+            /** Subscription Id */
+            subscription_id?: string | null;
+            /** Check Id */
+            check_id?: string | null;
+            /** Check Attempt Id */
+            check_attempt_id?: string | null;
+            /** Acquisition Task Id */
+            acquisition_task_id?: string | null;
+            /** Acquisition Attempt Id */
+            acquisition_attempt_id?: string | null;
+            /** Asset Version Id */
+            asset_version_id?: string | null;
+            /** Processing Run Id */
+            processing_run_id?: string | null;
+            /** Processing Attempt Id */
+            processing_attempt_id?: string | null;
+            /** Review Id */
+            review_id?: string | null;
+            /** Derived Release Id */
+            derived_release_id?: string | null;
+            /** Publication Event Id */
+            publication_event_id?: number | null;
+            /** Schedule */
+            schedule?: ("manual" | "daily") | null;
+            /** Cancelled At */
+            cancelled_at?: string | null;
         };
         /** AcquisitionRead */
         AcquisitionRead: {
@@ -1224,6 +1304,40 @@ export interface components {
             /** Images */
             images: string;
         };
+        /** CuratorAcquireRequest */
+        CuratorAcquireRequest: {
+            /**
+             * Step Id
+             * Format: uuid
+             */
+            step_id: string;
+            /** Candidate Id */
+            candidate_id: string;
+            /** Proposal Sha256 */
+            proposal_sha256: string;
+            /**
+             * Schedule
+             * @default manual
+             * @enum {string}
+             */
+            schedule: "manual" | "daily";
+        };
+        /** CuratorAdmitRequest */
+        CuratorAdmitRequest: {
+            /**
+             * Step Id
+             * Format: uuid
+             */
+            step_id: string;
+            /** Candidate Id */
+            candidate_id: string;
+            /** Proposal Sha256 */
+            proposal_sha256: string;
+            /** License Name */
+            license_name: string;
+            /** Usage Notes */
+            usage_notes?: string | null;
+        };
         /** CuratorRequest */
         CuratorRequest: {
             /**
@@ -1277,6 +1391,35 @@ export interface components {
             usage?: components["schemas"]["ModelUsage"] | null;
             /** Evidence Url */
             evidence_url?: string | null;
+            need?: components["schemas"]["DataNeed"];
+            /** Turns */
+            turns?: components["schemas"]["CuratorTurn"][];
+            investigation?: components["schemas"]["InvestigationResult"] | null;
+            acquisition?: components["schemas"]["AcquisitionProgress"] | null;
+        };
+        /** CuratorTurn */
+        CuratorTurn: {
+            /**
+             * Step Id
+             * Format: uuid
+             */
+            step_id: string;
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "message" | "admit" | "acquire" | "cancel";
+            /** Text */
+            text: string;
+            /** Status */
+            status: ("satisfied" | "partial" | "needs_clarification" | "needs_authorization" | "no_results") | ("processing" | "failed" | "cancelled") | ("awaiting_admission" | "source_admitted" | "queued_check" | "checking" | "check_failed" | "discovered" | "acquiring" | "acquisition_failed" | "pending_quality_review" | "quality_blocked" | "published_deliverable" | "cancelled");
+            /** Summary */
+            summary?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** DataNeed */
         DataNeed: {
@@ -1579,6 +1722,61 @@ export interface components {
              * Format: date-time
              */
             built_at: string;
+        };
+        /** InvestigationCandidate */
+        InvestigationCandidate: {
+            /** Candidate Id */
+            candidate_id: string;
+            /** Title */
+            title: string;
+            /** Publisher */
+            publisher: string;
+            /**
+             * Connector Kind
+             * @enum {string}
+             */
+            connector_kind: "official_http" | "huggingface" | "roboflow" | "registered";
+            /** Origin Url */
+            origin_url?: string | null;
+            /** Target */
+            target?: (components["schemas"]["OfficialTarget"] | components["schemas"]["HuggingFaceTarget"] | components["schemas"]["RoboflowTarget"]) | null;
+            /** Registered Source Id */
+            registered_source_id?: string | null;
+            /** Coverage */
+            coverage: string;
+            /** License Name */
+            license_name?: string | null;
+            /**
+             * License Status
+             * @enum {string}
+             */
+            license_status: "verified" | "unverified" | "blocked";
+            /** Freshness */
+            freshness: string;
+            /** Quality Risks */
+            quality_risks?: string[];
+            /** Cost */
+            cost: string;
+            /**
+             * Recommended
+             * @default false
+             */
+            recommended: boolean;
+            /** Gaps */
+            gaps?: string[];
+            /** Blocking Reasons */
+            blocking_reasons?: string[];
+            /** Upstream Revision */
+            upstream_revision?: string | null;
+        };
+        /** InvestigationResult */
+        InvestigationResult: {
+            /** Proposal Sha256 */
+            proposal_sha256: string;
+            /** Candidates */
+            candidates: components["schemas"]["InvestigationCandidate"][];
+            /** Summary */
+            summary: string;
         };
         /** ManifestConfig */
         ManifestConfig: {
@@ -4012,6 +4210,76 @@ export interface operations {
             };
         };
     };
+    admit_data_source: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CuratorAdmitRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CuratorTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_data_acquisition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CuratorAcquireRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CuratorTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     cancel_data_task_api_v1_curator_tasks__task_id__cancel__step_id__post: {
         parameters: {
             query?: never;
@@ -4046,7 +4314,9 @@ export interface operations {
     };
     download_data_evidence_api_v1_curator_tasks__task_id__evidence__step_id__get: {
         parameters: {
-            query?: never;
+            query?: {
+                sha256?: string | null;
+            };
             header?: never;
             path: {
                 task_id: string;
