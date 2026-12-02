@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2346566b'/%3E%3Cpath d='M16 6l9 5.2v10.4L16 26.8 7 21.6V11.2L16 6z' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E" />
+<title>KEI-Curator · 首页方案 H1：浮岛群首屏画廊</title>
+<style>
+  :root {
+    --ink: #172b3a;
+    --ink-soft: #3a4a59;
+    --muted: #526273;
+    --line: #d8dfe7;
+    --accent: #46566b;
+    --accent-strong: #2b384a;
+    --accent-soft: #e8edf2;
+    --surface: #fcfdff;
+    --glass: rgba(248, 251, 254, 0.76);
+    --good: #1b6e4d;
+    --warn: #8f5c14;
+    --bad: #ad3c44;
+    --bg: #f1f4f7;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0; font-family: var(--font); font-size: 14px; line-height: 1.6;
+    color: var(--ink); -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(ellipse 68% 46% at 12% 14%, rgba(212, 224, 237, 0.85), transparent 54%),
+      radial-gradient(ellipse 58% 44% at 88% 8%, rgba(224, 233, 243, 0.9), transparent 54%),
+      var(--bg);
+    overflow-x: hidden;
+  }
+
+  /* Subtle background glass arcs */
+  .bg-arc {
+    position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+  }
+  .bg-arc-1 {
+    width: 1120px; height: 540px; left: -590px; top: 80px;
+    border: 84px solid color-mix(in srgb, var(--accent) 7%, #fff);
+    transform: rotate(-28deg); opacity: 0.62;
+  }
+  .bg-arc-2 {
+    width: 780px; height: 780px; right: -500px; top: 280px;
+    border: 92px solid rgba(255, 255, 255, 0.58);
+    transform: rotate(-20deg); opacity: 0.65;
+  }
+
+  /* Sticky Liquid-Glass Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50; height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    background: rgba(246, 249, 252, 0.74);
+    backdrop-filter: blur(26px) saturate(155%);
+    border-bottom: 1px solid rgba(216, 223, 231, 0.72);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 16.5px; letter-spacing: -0.025em; }
+  .brand svg { color: var(--accent-strong); }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 500; transition: color .18s; }
+  .nav-links a:hover { color: var(--ink); }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 40px; padding: 0 18px; border-radius: 999px;
+    font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.85); color: var(--ink);
+    transition: transform .18s, background .18s, box-shadow .18s;
+  }
+  .btn:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 8px 20px -12px rgba(35,63,92,0.28); }
+  .btn.primary {
+    border-color: transparent;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 90%, #fff), var(--accent));
+    color: #fff;
+    box-shadow: 0 8px 20px -10px rgba(43,56,74,0.52), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .btn.primary:hover { background: var(--accent-strong); }
+  .btn.lg { min-height: 46px; padding: 0 24px; font-size: 14px; }
+
+  .wrap { position: relative; z-index: 2; width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+
+  /* =========================================================
+     HERO: 1440x900 Balanced Centered Copy + 3D Floating Triad
+     ========================================================= */
+  .hero {
+    min-height: calc(100svh - 68px);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 36px 0 24px;
+    text-align: center;
+  }
+  .hero-copy { max-width: 720px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 14px; border-radius: 999px;
+    background: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.92);
+    box-shadow: 0 4px 14px -8px rgba(35,63,92,0.16);
+    font-size: 12px; font-weight: 550; color: var(--accent-strong);
+    margin-bottom: 16px;
+  }
+  .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: dotPulse 3.6s ease-in-out infinite; }
+  @keyframes dotPulse { 0%,100%{opacity:0.45;transform:scale(0.85)} 50%{opacity:1;transform:scale(1.25)} }
+
+  .hero h1 {
+    margin: 0; font-size: clamp(38px, 4.1vw, 54px); line-height: 1.15;
+    font-weight: 660; letter-spacing: -0.045em;
+  }
+  .hero h1 span.accent-line { color: var(--accent); font-weight: 540; }
+  .tr-word {
+    display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 3px;
+  }
+  .tr-word > b {
+    display: inline-block; font-weight: inherit;
+    opacity: 0; transform: translateY(104%);
+    animation: wordUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--wi, 0) * 70ms + 40ms);
+  }
+  @keyframes wordUp { to { opacity: 1; transform: translateY(0); } }
+
+  .hero-sub {
+    margin: 14px auto 0; max-width: 560px; font-size: 15.5px; color: var(--muted); line-height: 1.75;
+    opacity: 0; transform: translateY(10px);
+    animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+  }
+  @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+  .hero-actions {
+    margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 12px;
+    opacity: 0; transform: translateY(10px);
+    animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+  }
+
+  /* 3D Floating Triad Stage */
+  .triad-stage {
+    position: relative;
+    width: min(1080px, 100%);
+    height: 368px;
+    margin: 22px auto 0;
+    isolation: isolate;
+  }
+  .triad-orbit {
+    position: absolute; left: 48px; right: 48px; top: 82px; height: 210px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.92);
+    box-shadow: 0 1px 0 rgba(70,86,107,0.12), inset 0 0 40px rgba(255,255,255,0.45);
+    transform: rotate(-4.5deg);
+    pointer-events: none;
+  }
+  .triad-orbit::after {
+    content: ""; position: absolute; inset: 24px; border-radius: 50%;
+    border: 1px dashed rgba(70,86,107,0.14);
+  }
+  .triad-floor {
+    position: absolute; left: 16%; right: 16%; bottom: 10px; height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(70,86,107,0.14), transparent 68%);
+    pointer-events: none;
+  }
+
+  .island-slot {
+    position: absolute;
+    perspective: 1150px;
+  }
+  .slot-doc { left: 2%; top: 54px; width: 292px; z-index: 2; }
+  .slot-sheet { left: 50%; margin-left: -214px; top: 14px; width: 428px; z-index: 4; }
+  .slot-det { right: 2%; top: 58px; width: 292px; z-index: 2; }
+
+  .slot-shadow {
+    position: absolute; left: 14%; right: 14%; bottom: -22px; height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(35,55,78,0.22), transparent 72%);
+    filter: blur(8px); pointer-events: none;
+  }
+
+  .float-card {
+    position: relative; width: 100%; text-align: left; border: 0; padding: 0;
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(255,255,255,0.92), rgba(248,251,254,0.72));
+    backdrop-filter: blur(26px) saturate(160%);
+    box-shadow:
+      0 26px 56px -26px rgba(32, 54, 80, 0.25),
+      inset 0 1px 0 #fff,
+      inset 0 0 0 1px rgba(255,255,255,0.88);
+    transform-style: preserve-3d;
+    cursor: pointer; color: inherit; font: inherit;
+    will-change: transform, opacity, filter;
+  }
+  .float-card.is-hover {
+    box-shadow:
+      0 38px 76px -24px rgba(32, 54, 80, 0.36),
+      inset 0 1px 0 #fff,
+      inset 0 0 0 1px rgba(70, 86, 107, 0.28);
+  }
+  /* Dual-layer subtle glass backplate on side floating islands */
+  .card-back {
+    position: absolute; inset: 7px -7px -9px 7px; border-radius: 22px;
+    background: linear-gradient(155deg, rgba(255,255,255,0.62), rgba(214,226,238,0.34));
+    border: 1px solid rgba(255,255,255,0.78);
+    transform: translateZ(-20px); pointer-events: none;
+    transition: transform .3s cubic-bezier(0.22,1,0.36,1);
+  }
+  .slot-det .card-back { inset: 7px 7px -9px -7px; }
+  .float-card.is-hover .card-back { transform: translateZ(-30px) scale(0.985); }
+
+  .card-glare {
+    position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle 210px at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,0.75), rgba(210,225,240,0.16) 45%, transparent 72%);
+    mix-blend-mode: overlay; transform: translateZ(3px); transition: opacity .28s;
+  }
+  .float-card.is-hover .card-glare { opacity: 1; }
+
+  .fc-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 11px 16px; border-radius: 22px 22px 0 0;
+    background: rgba(242, 246, 250, 0.85);
+    border-bottom: 1px solid rgba(216, 223, 231, 0.75);
+    font-size: 12px; font-weight: 600; color: var(--ink-soft);
+    transform: translateZ(14px);
+  }
+  .fc-pill {
+    font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-strong);
+  }
+  .fc-pill.ok { background: #e8f5ee; color: var(--good); }
+  .fc-body { padding: 16px 18px 15px; transform: translateZ(24px); }
+  .fc-title { font-size: 16px; font-weight: 640; letter-spacing: -0.025em; margin-bottom: 6px; }
+  .fc-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .fc-line { height: 5px; border-radius: 3px; background: rgba(70,86,107,0.13); margin-top: 8px; }
+  .fc-line.hi { background: linear-gradient(90deg, rgba(70,86,107,0.32), rgba(70,86,107,0.1)); }
+
+  .mini-tbl { display: flex; flex-direction: column; border: 1px solid #e4eaf0; border-radius: 11px; overflow: hidden; background: #fff; font-size: 11.5px; }
+  .mini-tr { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; border-bottom: 1px solid #eef2f6; }
+  .mini-tr:last-child { border-bottom: 0; }
+  .mini-tr span { padding: 7px 8px; font-variant-numeric: tabular-nums; }
+  .mini-tr.hd { background: #f6f9fc; color: var(--muted); font-weight: 550; }
+  .mini-tr .sel { background: var(--accent-soft); color: var(--accent-strong); font-weight: 650; }
+
+  .scene-art {
+    border-radius: 11px; overflow: hidden; background: #e8eef4; border: 1px solid rgba(70,86,107,0.1);
+  }
+  .scene-art svg { display: block; width: 100%; height: auto; }
+
+  .fc-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 18px 13px; border-top: 1px solid rgba(216,223,231,0.65);
+    font-size: 11.5px; color: var(--muted);
+    transform: translateZ(30px);
+  }
+  .fc-foot .cta-hint { color: var(--accent-strong); font-weight: 600; }
+
+  /* Edge-masked ambient Marquee at bottom of Hero */
+  .marquee-wrap {
+    position: relative; overflow: hidden; margin-top: 14px; padding: 10px 0;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee-track {
+    display: flex; gap: 12px; width: max-content;
+    animation: mqScroll 34s linear infinite;
+  }
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+  @keyframes mqScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .m-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,255,255,0.78); border: 1px solid rgba(255,255,255,0.94);
+    box-shadow: 0 2px 8px rgba(35,63,92,0.05);
+    font-size: 12px; color: var(--ink-soft); white-space: nowrap;
+  }
+  .m-chip i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.7; }
+
+  /* =========================================================
+     SECTION 2: Scroll-Revealed Interactive Material Structure Board
+     ========================================================= */
+  .section { padding: 88px 0 40px; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s cubic-bezier(0.22,1,0.36,1), transform .65s cubic-bezier(0.22,1,0.36,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; margin-bottom: 30px; }
+  .sec-head h2 { margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.28; font-weight: 640; letter-spacing: -0.04em; }
+  .sec-head p { margin: 0; max-width: 420px; font-size: 14.5px; color: var(--muted); line-height: 1.8; }
+
+  .board { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 22px; }
+  .board-tabs { display: flex; flex-direction: column; gap: 10px; }
+  .board-tabs button {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    padding: 16px 18px; border-radius: 18px; border: 1px solid transparent;
+    background: transparent; text-align: left; cursor: pointer; font: inherit;
+    transition: background .2s, box-shadow .2s, border-color .2s;
+  }
+  .board-tabs button strong { font-size: 15px; font-weight: 620; color: var(--ink); }
+  .board-tabs button small { font-size: 12px; color: var(--muted); }
+  .board-tabs button[aria-selected="true"] {
+    background: rgba(255,255,255,0.88);
+    border-color: rgba(255,255,255,0.96);
+    box-shadow: 0 16px 36px -22px rgba(35,63,92,0.24), inset 0 1px 0 #fff;
+  }
+
+  .board-panel {
+    border-radius: 24px; background: rgba(255,255,255,0.95);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 56px -30px rgba(35,63,92,0.22);
+    overflow: hidden;
+  }
+  .bp-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; background: #f7f9fc; border-bottom: 1px solid var(--line);
+    font-size: 13px; font-weight: 600;
+  }
+  .bp-body {
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px;
+    padding: 26px 28px; min-height: 276px;
+  }
+  .bp-body.anim > * { animation: bpIn 0.45s cubic-bezier(0.22,1,0.36,1) both; }
+  .bp-body.anim > *:nth-child(2) { animation-delay: 80ms; }
+  @keyframes bpIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .bp-main h3 { margin: 8px 0 10px; font-size: 21px; font-weight: 630; letter-spacing: -0.025em; }
+  .bp-main p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+  .bp-quote {
+    margin-top: 16px; padding: 13px 16px; border-radius: 12px;
+    background: var(--accent-soft); border-left: 3px solid var(--accent);
+    font-size: 13px; color: var(--accent-strong);
+  }
+  .bp-side { border-left: 1px solid var(--line); padding-left: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .bp-side .item { padding: 10px 12px; border-radius: 11px; background: #f8fafc; border: 1px solid #edf1f6; }
+  .bp-side .item strong { display: block; font-size: 13px; }
+  .bp-side .item small { font-size: 11.5px; color: var(--muted); }
+
+  .bp-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 24px; border-top: 1px solid var(--line); background: #fafbfd;
+    font-size: 12px; color: var(--muted);
+  }
+
+  /* =========================================================
+     SECTION 3: 3-Step Reversible Pipeline Cards + Closing
+     ========================================================= */
+  .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .step-card {
+    padding: 24px; border-radius: 22px; background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(255,255,255,0.95);
+    box-shadow: 0 20px 48px -28px rgba(35,63,92,0.2);
+  }
+  .step-num {
+    display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px;
+    background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .step-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 630; letter-spacing: -0.02em; }
+  .step-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+  .footer {
+    margin-top: 56px; padding: 26px 0 42px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--muted);
+  }
+
+  @media (max-width: 1060px) {
+    .nav-links { display: none; }
+    .triad-stage { height: auto; display: grid; gap: 16px; margin-top: 24px; }
+    .triad-orbit, .triad-floor, .slot-shadow, .card-back { display: none; }
+    .island-slot { position: static; width: 100% !important; margin: 0 !important; }
+    .board { grid-template-columns: 1fr; }
+    .bp-body { grid-template-columns: 1fr; }
+    .bp-side { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 16px; }
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .topbar { padding: 0 18px; }
+    .wrap { width: calc(100% - 32px); }
+    .hero { min-height: auto; padding-top: 28px; }
+    .sec-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-arc bg-arc-1"></div>
+  <div class="bg-arc bg-arc-2"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg width="26" height="28" viewBox="0 0 30 34" fill="none"><path d="M15 2 28 9.5v15L15 32 2 24.5v-15L15 2Z" stroke="currentColor" stroke-width="1.7"/><path d="m2 9.5 13 7.7 13-7.7M15 17v15M8.5 6l13 7.5v15" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span>KEI-Curator</span>
+    </a>
+    <nav class="nav-links" aria-label="首页导航">
+      <a href="#materials">结构展开</a>
+      <a href="#pipeline">可逆加工</a>
+      <a href="index.html">切换方案对比</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn" href="login-clean-island.html">登录 / 注册</a>
+      <a class="btn primary" href="login-clean-island.html">进入工作台</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" aria-label="首屏浮岛画廊">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i>首页方案 H1 · 浮岛群首屏画廊</span>
+        <h1>
+          <span class="tr-word"><b style="--wi:0">让资料，</b></span><br />
+          <span class="tr-word"><b style="--wi:1" class="accent-line">在同一个空间里展开。</b></span>
+        </h1>
+        <p class="hero-sub">从原件到可用的内容，始终留得住来处。点击下方任意 3D 浮岛切片，直接检视文档、表格或图片标注的真实结构与回溯定位。</p>
+        <div class="hero-actions">
+          <a class="btn primary lg" href="login-clean-island.html">进入 Portal 工作台 →</a>
+          <a class="btn lg" href="#materials">展开示例资料</a>
+        </div>
+      </div>
+
+      <!-- 3 Interactive 3D Floating Island Material Slices -->
+      <div class="triad-stage" aria-label="三座可交互 3D 资料浮岛">
+        <div class="triad-orbit"></div>
+        <div class="triad-floor"></div>
+
+        <!-- Left Floating Island: Document -->
+        <div class="island-slot slot-doc">
+          <div class="slot-shadow" id="shDoc"></div>
+          <button type="button" class="float-card" id="cardDoc" data-kind="pdf" data-phase="0.2" data-rz="-6.5" data-speed="0.88" data-ethereal="true">
+            <div class="card-back"></div>
+            <div class="card-glare"></div>
+            <div class="fc-bar"><span>行业观察 2026Q3.pdf</span><span class="fc-pill">文档</span></div>
+            <div class="fc-body">
+              <div class="fc-title">行业观察 · 第三季度</div>
+              <div class="fc-sub">页码、章节与正文定位</div>
+              <div class="fc-line hi" style="width:94%"></div>
+              <div class="fc-line" style="width:76%"></div>
+              <div class="fc-line" style="width:62%"></div>
+              <div class="fc-line" style="width:82%"></div>
+            </div>
+            <div class="fc-foot"><span>第 1–2 页</span><span class="cta-hint">点击展开结构 →</span></div>
+          </button>
+        </div>
+
+        <!-- Center Hero Floating Island: Workbook -->
+        <div class="island-slot slot-sheet">
+          <div class="slot-shadow" id="shSheet"></div>
+          <button type="button" class="float-card" id="cardSheet" data-kind="xlsx" data-phase="1.9" data-rz="0.6" data-speed="0.70" data-ethereal="false">
+            <div class="card-glare"></div>
+            <div class="fc-bar"><span>经营指标.xlsx · v2</span><span class="fc-pill ok">单元格追溯</span></div>
+            <div class="fc-body">
+              <div class="fc-title">经营口径 · 2026 年度</div>
+              <div class="fc-sub">单位：万元 · 工作表 1 / A1:D4</div>
+              <div class="mini-tbl">
+                <div class="mini-tr hd"><span>指标</span><span>Q1</span><span>Q2</span><span>Q3</span></div>
+                <div class="mini-tr"><span>营业收入</span><span>128.6</span><span>146.2</span><span class="sel">159.8</span></div>
+                <div class="mini-tr"><span>经营成本</span><span>86.0</span><span>95.0</span><span>102.0</span></div>
+                <div class="mini-tr"><span>研发投入</span><span>21.0</span><span>26.0</span><span>31.0</span></div>
+              </div>
+            </div>
+            <div class="fc-foot"><span>等待口径人工核对</span><span class="cta-hint">点击查看字段核对 →</span></div>
+          </button>
+        </div>
+
+        <!-- Right Floating Island: Detection -->
+        <div class="island-slot slot-det">
+          <div class="slot-shadow" id="shDet"></div>
+          <button type="button" class="float-card" id="cardDet" data-kind="coco" data-phase="3.4" data-rz="6.2" data-speed="0.78" data-ethereal="true">
+            <div class="card-back"></div>
+            <div class="card-glare"></div>
+            <div class="fc-bar"><span>场景检测集.zip</span><span class="fc-pill">标注集</span></div>
+            <div class="fc-body">
+              <div class="scene-art">
+                <svg viewBox="0 0 320 132" aria-hidden="true">
+                  <rect width="320" height="132" fill="#e6edf4"/>
+                  <path d="M0 98 118 62l108 34 94-22v58H0Z" fill="#cfdbe7"/>
+                  <path d="M0 112 126 80l98 32 96-18v38H0Z" fill="#9fb2c5"/>
+                  <rect x="26" y="42" width="96" height="62" rx="4" fill="none" stroke="#2b384a" stroke-width="2"/>
+                  <rect x="26" y="28" width="58" height="14" rx="3" fill="#2b384a"/>
+                  <text x="32" y="38" fill="#fff" font-size="9" font-family="sans-serif">object 01</text>
+                  <rect x="196" y="24" width="94" height="72" rx="4" fill="none" stroke="#46566b" stroke-width="2"/>
+                  <rect x="196" y="10" width="58" height="14" rx="3" fill="#46566b"/>
+                  <text x="202" y="20" fill="#fff" font-size="9" font-family="sans-serif">object 02</text>
+                </svg>
+              </div>
+              <div class="fc-sub" style="margin:10px 0 0">图片、类别框与旧发布版本并存</div>
+            </div>
+            <div class="fc-foot"><span>旧版 v1 已发布</span><span class="cta-hint">点击检视标注 →</span></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Restrained Edge-Masked Capability Marquee -->
+      <div class="marquee-wrap" aria-label="平台核心能力">
+        <div class="marquee-track">
+          <span class="m-chip"><i></i>PDF 原文页码定位</span>
+          <span class="m-chip"><i></i>XLSX 单元格与单位口径</span>
+          <span class="m-chip"><i></i>COCO 标注集版本并存</span>
+          <span class="m-chip"><i></i>OGL / CC0 许可门禁</span>
+          <span class="m-chip"><i></i>SHA-256 固定版本封存</span>
+          <span class="m-chip"><i></i>Curator 受控对话取数</span>
+          <span class="m-chip"><i></i>人工复核轨迹保留</span>
+          <span class="m-chip"><i></i>PDF 原文页码定位</span>
+          <span class="m-chip"><i></i>XLSX 单元格与单位口径</span>
+          <span class="m-chip"><i></i>COCO 标注集版本并存</span>
+          <span class="m-chip"><i></i>OGL / CC0 许可门禁</span>
+          <span class="m-chip"><i></i>SHA-256 固定版本封存</span>
+          <span class="m-chip"><i></i>Curator 受控对话取数</span>
+          <span class="m-chip"><i></i>人工复核轨迹保留</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Interactive Material Board Linked to Hero Floating Islands -->
+    <section class="section reveal" id="materials">
+      <div class="sec-head">
+        <h2>不止打开文件。<br />把有用的结构带出来。</h2>
+        <p>点击首屏任意 3D 浮岛或左侧标签，立即查看同一原件如何保留返回原处的页码、单元格或标注依据。</p>
+      </div>
+      <div class="board">
+        <div class="board-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-kind="pdf"><strong>文档 · PDF</strong><small>页码、正文段落与内嵌表格</small></button>
+          <button type="button" role="tab" aria-selected="false" data-kind="xlsx"><strong>表格 · XLSX</strong><small>单元格、单位、期间与口径说明</small></button>
+          <button type="button" role="tab" aria-selected="false" data-kind="coco"><strong>图片标注 · COCO</strong><small>图片、类别框与坏新版隔离保护</small></button>
+        </div>
+        <div class="board-panel">
+          <div class="bp-head"><span id="bpFile">行业观察 2026Q3.pdf</span><span class="fc-pill">固定合成示例</span></div>
+          <div class="bp-body" id="bpBody">
+            <div class="bp-main">
+              <span class="fc-pill" id="bpBadge">第 1–2 页 · 原文回跳</span>
+              <h3 id="bpTitle">章节正文与表格分别展开，原件始终独立保留</h3>
+              <p id="bpDesc">系统不会把整份 PDF 揉成无法验证的扁平摘要，而是保留页码、阅读顺序与表格边界，让每一条引用都能直接回跳原件核对。</p>
+              <div class="bp-quote" id="bpQuote">证据定位：第 1 页第 3 段 · 可直接回看原始 PDF 页面与自动检查项</div>
+            </div>
+            <div class="bp-side" id="bpSide">
+              <div class="item"><strong>正文产物（MD）</strong><small>章节树 · 段落索引 · 页码锚点</small></div>
+              <div class="item"><strong>结构化表格（JSON）</strong><small>列标题 · 数值区域 · 表下注释</small></div>
+              <div class="item"><strong>质量报告</strong><small>自动核验通过 · 1 项待人工确认</small></div>
+            </div>
+          </div>
+          <div class="bp-foot"><span id="bpFoot">已绑定原件 v1 · 未修改原始文件</span><a class="btn" href="login-clean-island.html" style="min-height:34px;padding:0 14px;font-size:12px">登录进入资产库 →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Reversible 3-Step Summary -->
+    <section class="section reveal" id="pipeline">
+      <div class="sec-head">
+        <h2>内容有层次。<br />每个决定，也有来处。</h2>
+        <p>从外部来源准入到固定版本交付，每一步都保留可核验的记录，坏新版绝不覆盖旧可用发布。</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h3>许可准入与原件留存</h3>
+          <p>进入空间前核验明确开源或内部授权，原件独立封存、绝不破坏或改写原始输入。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h3>定位到具体页码与单元格</h3>
+          <p>待核对项与硬失败严格区分，人工只需针对具体定位范围写明依据，无需盲审。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h3>SHA-256 固定版本交付</h3>
+          <p>内容、许可依据与核对范围一起绑定成不可变版本，供资产库、知识库与 Curator 安全取数。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>KEI-Curator · 银墨灰液态玻璃工作台</span>
+      <span>首页方案 H1 · 浮岛群首屏画廊（示例数据）</span>
+    </footer>
+  </main>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. 60fps Ambient Levitation + Ethereal Side Breath + Interactive 3D Tilt */
+  function attachFloatTilt(card, shadow) {
+    const phase = parseFloat(card.dataset.phase || '0');
+    const baseRz = parseFloat(card.dataset.rz || '0');
+    const speed = parseFloat(card.dataset.speed || '0.8');
+    const ethereal = card.dataset.ethereal === 'true';
+    const s = { hover: false, rx: 0, ry: 0, rz: baseRz, y: 0, sc: 1, op: 1, bl: 0, tRx: 0, tRy: 0, tRz: baseRz, tY: 0, tSc: 1, tOp: 1, tBl: 0 };
+
+    card.addEventListener('pointerenter', () => { s.hover = true; card.classList.add('is-hover'); });
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      const py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      s.tRy = (px - 0.5) * 24;
+      s.tRx = (0.5 - py) * 20;
+      s.tRz = baseRz * 0.12;
+      s.tY = -12;
+      s.tSc = 1.035;
+      s.tOp = 1;
+      s.tBl = 0;
+      card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', () => { s.hover = false; card.classList.remove('is-hover'); });
+
+    return function tick(sec) {
+      if (!s.hover) {
+        const w1 = Math.sin(sec * speed + phase);
+        const w2 = Math.cos(sec * speed * 0.62 + phase);
+        const wave = 0.5 + 0.5 * Math.sin(sec * speed * 0.55 + phase + 0.8);
+        s.tY = w1 * (ethereal ? 11 : 7);
+        s.tRx = w2 * (ethereal ? 3.5 : 1.8);
+        s.tRy = Math.sin(sec * speed * 0.48 + phase) * (ethereal ? 4.8 : 2.2);
+        s.tRz = baseRz + w2 * 0.8;
+        s.tSc = 0.992 + wave * 0.015;
+        s.tOp = ethereal ? (0.64 + wave * 0.34) : 1;
+        s.tBl = ethereal ? ((1 - wave) * 0.38) : 0;
+      }
+      const k = s.hover ? 0.16 : 0.06;
+      s.rx += (s.tRx - s.rx) * k; s.ry += (s.tRy - s.ry) * k; s.rz += (s.tRz - s.rz) * k;
+      s.y += (s.tY - s.y) * k; s.sc += (s.tSc - s.sc) * k; s.op += (s.tOp - s.op) * k; s.bl += (s.tBl - s.bl) * k;
+
+      card.style.transform = `translate3d(0,${s.y.toFixed(2)}px,0) rotateX(${s.rx.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) rotateZ(${s.rz.toFixed(2)}deg) scale(${s.sc.toFixed(4)})`;
+      card.style.opacity = s.op.toFixed(3);
+      card.style.filter = s.bl > 0.04 ? `blur(${s.bl.toFixed(2)}px)` : 'none';
+      const lift = (11 - s.y) / 22;
+      shadow.style.transform = `scaleX(${(0.84 + (1 - lift) * 0.22).toFixed(3)})`;
+      shadow.style.opacity = (0.28 + (1 - lift) * 0.42).toFixed(3);
+    };
+  }
+
+  const ticks = [
+    attachFloatTilt(cardDoc, shDoc),
+    attachFloatTilt(cardSheet, shSheet),
+    attachFloatTilt(cardDet, shDet)
+  ];
+  if (!reduced && window.innerWidth > 1060) {
+    const t0 = performance.now();
+    (function loop(now) { const sec = (now - t0) / 1000; ticks.forEach(fn => fn(sec)); requestAnimationFrame(loop); })(t0);
+  }
+
+  /* 2. Real Interactive Link: Hero Floating Island Click -> Scroll & Switch Material Board */
+  const data = {
+    pdf: {
+      file: '行业观察 2026Q3.pdf', badge: '第 1–2 页 · 原文回跳',
+      title: '章节正文与表格分别展开，原件始终独立保留',
+      desc: '系统不会把整份 PDF 揉成无法验证的扁平摘要，而是保留页码、阅读顺序与表格边界，让每一条引用都能直接回跳原件核对。',
+      quote: '证据定位：第 1 页第 3 段 · 可直接回看原始 PDF 页面与自动检查项',
+      foot: '已绑定原件 v1 · 未修改原始文件',
+      side: [['正文产物（MD）','章节树 · 段落索引 · 页码锚点'],['结构化表格（JSON）','列标题 · 数值区域 · 表下注释'],['质量报告','自动核验通过 · 1 项待人工确认']]
+    },
+    xlsx: {
+      file: '经营指标.xlsx · v2', badge: '工作表 1 / A1:D4 · 单元格口径',
+      title: '保留单位、统计期间与源行坐标，口径不再失真',
+      desc: '自动识别工作表中的“万元”单位与“2026 年”统计期间，并在需要口径确认的区域停下提示人工核对。',
+      quote: '待核对定位：工作表 1 / D2（159.8 万元）· 需确认口径与前三季一致',
+      foot: '已绑定原件 v2 · 源行映射率 100%',
+      side: [['结构化字段','营业收入 / 经营成本 / 研发投入'],['单位与期间','万元 · 2026 Q1–Q3'],['人工核对记录','范围清晰 · 可随时导出']]
+    },
+    coco: {
+      file: '场景检测集.zip', badge: '版本并存 · 坏新版隔离',
+      title: '图片与类别标注彼此对应，失败新版本不覆盖旧发布',
+      desc: '若新一批次检测到缺图或标注越界，系统立即触发硬失败并隔离新批次，同时完好保留旧版 v1 已发布快照供下游使用。',
+      quote: '质量门禁：v2 新批次因缺图阻断，v1 已发布版本继续稳定可交付',
+      foot: '旧版 v1 保留可用 · 每次获取重验来源许可',
+      side: [['检测标注层','object 01 / object 02 边界框'],['版本隔离保护','坏新版硬失败不可人工绕过'],['固定发布快照','SHA-256 完整绑定']]
+    }
+  };
+
+  function setKind(kind, scroll) {
+    const d = data[kind]; if (!d) return;
+    document.querySelectorAll('.board-tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.kind === kind)));
+    bpFile.textContent = d.file; bpBadge.textContent = d.badge; bpTitle.textContent = d.title;
+    bpDesc.textContent = d.desc; bpQuote.textContent = d.quote; bpFoot.textContent = d.foot;
+    bpSide.innerHTML = d.side.map(([t, s]) => `<div class="item"><strong>${t}</strong><small>${s}</small></div>`).join('');
+    bpBody.classList.remove('anim'); void bpBody.offsetWidth; bpBody.classList.add('anim');
+    if (scroll) document.getElementById('materials').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }
+
+  document.querySelectorAll('.float-card').forEach(btn => btn.addEventListener('click', () => setKind(btn.dataset.kind, true)));
+  document.querySelectorAll('.board-tabs button').forEach(btn => btn.addEventListener('click', () => setKind(btn.dataset.kind, false)));
+
+  /* 3. Scroll Reveal */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.14 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
