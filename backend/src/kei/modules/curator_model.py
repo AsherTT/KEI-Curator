@@ -30,6 +30,7 @@ columns(必需字段名列表)、filters(只有明确提供了源列键、匹配
 category(标注类别)、split(数据集划分)、target(用户明确给出的固定 UUID)、
 quality_requirements(需要核查、又无法用上述字段表达的具体要求列表)。
 保留上轮未改变的条件。updates 只包含本轮新提供或纠正的属性，禁止编造 UUID、日期或条件。
+只问任务进度、状态或能否下载时返回空 updates 和 null question。指定新来源是范围变更。
 没有明说用途时省略 purpose。用 document 处理报告和 PDF，table 处理 CSV、XLSX 和数据表，
 dataset 处理 COCO、图像与标注集。query 只保留匹配标题或正文的主题关键词，用空格分隔。
 """

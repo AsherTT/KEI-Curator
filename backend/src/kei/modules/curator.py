@@ -3,6 +3,7 @@
 import re
 from collections.abc import Callable, Sequence
 from datetime import date, datetime
+from uuid import UUID
 
 from kei.contracts.curator import (
     CuratorResult,
@@ -96,7 +97,11 @@ class CuratorEvidence:
         self.datasets = datasets
 
     def resolve(
-        self, need: DataNeed, checkpoint: Callable[[], None] | None = None
+        self,
+        need: DataNeed,
+        checkpoint: Callable[[], None] | None = None,
+        *,
+        publication: UUID | None = None,
     ) -> CuratorResult:
         # It takes explicit, separately enforced permission to release data externally.
         if need.purpose == "external":
@@ -131,11 +136,11 @@ class CuratorEvidence:
             )
         try:
             if need.kind == "document":
-                result = self._documents(need, checkpoint)
+                result = self._documents(need, checkpoint, publication)
             elif need.kind == "table":
-                result = self._table(need, checkpoint)
+                result = self._table(need, checkpoint, publication)
             else:
-                result = self._dataset(need, checkpoint)
+                result = self._dataset(need, checkpoint, publication)
         except KnowledgeError as exc:
             if exc.status not in (404, 409):
                 raise
@@ -195,13 +200,16 @@ class CuratorEvidence:
         )
 
     def _documents(
-        self, need: DataNeed, checkpoint: Callable[[], None] | None
+        self,
+        need: DataNeed,
+        checkpoint: Callable[[], None] | None,
+        publication: UUID | None,
     ) -> CuratorResult:
-        if need.target:
+        if need.target and publication is None:
             records = [self.knowledge.citation(need.target)]
         else:
             records = self.knowledge.search(
-                need.query, limit=8, checkpoint=checkpoint
+                need.query, limit=8, checkpoint=checkpoint, target=publication
             ).results
         matches = [
             record
@@ -217,11 +225,14 @@ class CuratorEvidence:
         return _resolved([DocumentEvidence(citation=item) for item in matches], gaps)
 
     def _table(
-        self, need: DataNeed, checkpoint: Callable[[], None] | None
+        self,
+        need: DataNeed,
+        checkpoint: Callable[[], None] | None,
+        publication: UUID | None,
     ) -> CuratorResult:
         scope = TableQuery(filters=need.filters, limit=_PAGE)
-        if need.target:
-            result = self.tables.query(need.target, scope)
+        if target := publication or need.target:
+            result = self.tables.query(target, scope)
             if not _published_since(result.table.published_at, need.published_since):
                 return _missing_evidence("该固定表格未达到要求的发布时间。")
         else:
@@ -285,13 +296,16 @@ class CuratorEvidence:
         )
 
     def _dataset(
-        self, need: DataNeed, checkpoint: Callable[[], None] | None
+        self,
+        need: DataNeed,
+        checkpoint: Callable[[], None] | None,
+        publication: UUID | None,
     ) -> CuratorResult:
         if need.month:
             return _missing_evidence("已发布标注的固定范围缺少可验证的采集月份。")
         scope = DatasetQuery(category=need.category, split=need.split, limit=_PAGE)
-        if need.target:
-            result = self.datasets.query(need.target, scope)
+        if target := publication or need.target:
+            result = self.datasets.query(target, scope)
             if not _published_since(result.dataset.published_at, need.published_since):
                 return _missing_evidence("该固定标注发布未达到要求的发布时间。")
         else:

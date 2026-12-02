@@ -296,8 +296,16 @@ def _operations(value: object, permitted: set[str]) -> dict[str, Any]:
 
 
 def discover(target: RoboflowTarget, key: str) -> CheckResult:
+    result, _ = inspect_project(target, key)
+    return result
+
+
+def inspect_project(
+    target: RoboflowTarget, key: str, *, deadline: float | None = None
+) -> tuple[CheckResult, str | None]:
     identity = f"{target.workspace}/{target.project}"
-    deadline = monotonic() + CHECK_SECONDS
+    budget = monotonic() + CHECK_SECONDS
+    deadline = budget if deadline is None else min(budget, deadline)
     _, data, _ = _api(f"/{identity}", key, deadline)
     project, versions = data.get("project"), data.get("versions")
     if (
@@ -372,7 +380,15 @@ def discover(target: RoboflowTarget, key: str) -> CheckResult:
             raise RoboflowError("invalid_response") from None
     found.sort(key=lambda v: int(v.revision.rsplit("-", 1)[1]))
     checkpoint = ",".join(v.revision.removeprefix("rf-version-") for v in found)
-    return CheckResult(versions=found, checkpoint=checkpoint or None)
+    license_name = project.get("license")
+    if (
+        not isinstance(license_name, str)
+        or len(license_name) > 200
+        or not license_name.isprintable()
+        or key in license_name
+    ):
+        license_name = None
+    return CheckResult(versions=found, checkpoint=checkpoint or None), license_name
 
 
 def _download_url(link: str, key: str) -> SplitResult:

@@ -1,6 +1,7 @@
 import hashlib
 import json
 import re
+from contextlib import nullcontext
 from datetime import UTC
 from pathlib import Path
 from typing import Literal, cast
@@ -55,8 +56,14 @@ class Catalog:
         self.blobs = blobs
         self.max_upload_bytes = max_upload_bytes
 
-    def create_source(self, data: SourceInput) -> SourceRead:
-        with self.sessions.begin() as session:
+    def create_source(
+        self, data: SourceInput, *, session: Session | None = None
+    ) -> SourceRead:
+        with (
+            self.sessions.begin()
+            if session is None
+            else nullcontext(session) as session
+        ):
             source = Source(
                 name=data.name,
                 origin_url=str(data.origin_url) if data.origin_url else None,
@@ -78,8 +85,14 @@ class Catalog:
             )
             return [SourceRead.model_validate(row) for row in rows]
 
-    def approve_source(self, source_id: UUID, data: SourceApproval) -> SourceRead:
-        with self.sessions.begin() as session:
+    def approve_source(
+        self, source_id: UUID, data: SourceApproval, *, session: Session | None = None
+    ) -> SourceRead:
+        with (
+            self.sessions.begin()
+            if session is None
+            else nullcontext(session) as session
+        ):
             source = session.scalar(
                 select(Source).where(Source.id == source_id).with_for_update()
             )

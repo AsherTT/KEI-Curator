@@ -27,6 +27,8 @@ from kei.modules.acquisition import OfficialAcquisitions
 from kei.modules.catalog import Catalog, CatalogError
 from kei.modules.curator import CuratorEvidence
 from kei.modules.curator_access import CuratorAccess, CuratorError
+from kei.modules.curator_acquisition import CuratorAcquisition
+from kei.modules.curator_investigation import CuratorInvestigation
 from kei.modules.curator_model import CuratorModel
 from kei.modules.curator_tasks import CuratorTasks
 from kei.modules.dataset_query import DatasetQueries
@@ -76,6 +78,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.knowledge = Knowledge(app.state.catalog, app.state.releases)
     app.state.table_queries = TableQueries(app.state.knowledge)
     app.state.dataset_queries = DatasetQueries(app.state.knowledge)
+    acquisitions = OfficialAcquisitions(
+        engine,
+        app.state.catalog,
+        hf_proxy=settings.hf_proxy,
+        roboflow_key=settings.roboflow_api_key,
+    )
+    app.state.acquisitions = acquisitions
+    app.state.subscriptions = acquisitions.subscriptions
     curator_model = (
         CuratorModel(
             settings.curator_model_url,
@@ -91,15 +101,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.knowledge, app.state.table_queries, app.state.dataset_queries
         ),
         curator_model.plan if curator_model else None,
+        investigation=CuratorInvestigation(
+            app.state.catalog.sessions,
+            hf_proxy=settings.hf_proxy,
+            roboflow_key=settings.roboflow_api_key,
+        ),
+        acquisition=CuratorAcquisition(acquisitions),
     )
     app.state.curator_tasks = curator_tasks
     app.state.curator_access = CuratorAccess(settings.curator_access_file)
-    app.state.acquisitions = OfficialAcquisitions(
-        engine,
-        app.state.catalog,
-        roboflow_key=settings.roboflow_api_key,
-    )
-    app.state.subscriptions = app.state.acquisitions.subscriptions
 
     @app.exception_handler(SubscriptionError)
     async def subscription_error(

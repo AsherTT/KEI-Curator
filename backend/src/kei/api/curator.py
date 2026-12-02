@@ -5,12 +5,17 @@ from dataclasses import dataclass
 from typing import Annotated, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import Response
 
-from kei.contracts.curator import CuratorRequest, CuratorTask
+from kei.contracts.curator import (
+    CuratorAcquireRequest,
+    CuratorAdmitRequest,
+    CuratorRequest,
+    CuratorTask,
+)
 from kei.modules.curator_access import Caller, CuratorAccess, CuratorError
-from kei.modules.curator_tasks import Check, CuratorTasks
+from kei.modules.curator_tasks import Check, CuratorTasks, evidence_bytes
 
 router = APIRouter(prefix="/curator", tags=["Curator 对话取数"])
 _COOKIE = "kei_curator_session"
@@ -85,6 +90,28 @@ async def get_data_task(task_id: UUID, tasks: TasksDep, auth: AuthDep) -> Curato
     return await tasks.get(auth.caller, task_id, auth.check)
 
 
+@router.post(
+    "/tasks/{task_id}/admit",
+    operation_id="admit_data_source",
+    response_model=CuratorTask,
+)
+async def admit_data_source(
+    task_id: UUID, body: CuratorAdmitRequest, tasks: TasksDep, auth: AuthDep
+) -> CuratorTask:
+    return await tasks.confirm(auth.caller, task_id, body, auth.check)
+
+
+@router.post(
+    "/tasks/{task_id}/acquire",
+    operation_id="submit_data_acquisition",
+    response_model=CuratorTask,
+)
+async def submit_data_acquisition(
+    task_id: UUID, body: CuratorAcquireRequest, tasks: TasksDep, auth: AuthDep
+) -> CuratorTask:
+    return await tasks.confirm(auth.caller, task_id, body, auth.check)
+
+
 @router.post("/tasks/{task_id}/cancel/{step_id}", response_model=CuratorTask)
 async def cancel_data_task(
     task_id: UUID, step_id: UUID, tasks: TasksDep, auth: AuthDep
@@ -94,10 +121,16 @@ async def cancel_data_task(
 
 @router.get("/tasks/{task_id}/evidence/{step_id}", response_class=Response)
 async def download_data_evidence(
-    task_id: UUID, step_id: UUID, tasks: TasksDep, auth: AuthDep
+    task_id: UUID,
+    step_id: UUID,
+    tasks: TasksDep,
+    auth: AuthDep,
+    sha256: Annotated[str | None, Query(pattern=r"^[a-f0-9]{64}$")] = None,
 ) -> Response:
-    result = await tasks.bundle(auth.caller, task_id, step_id, auth.check)
-    body = (result.model_dump_json(indent=2) + "\n").encode()
+    result = await tasks.bundle(
+        auth.caller, task_id, step_id, auth.check, sha256=sha256
+    )
+    body = evidence_bytes(result)
     return Response(
         body,
         media_type="application/json",

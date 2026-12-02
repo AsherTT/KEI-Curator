@@ -304,7 +304,12 @@ class Knowledge:
             return state
 
     def search(
-        self, query: str, limit: int, *, checkpoint: Callable[[], None] | None = None
+        self,
+        query: str,
+        limit: int,
+        *,
+        checkpoint: Callable[[], None] | None = None,
+        target: UUID | None = None,
     ) -> DocumentSearch:
         terms = list(dict.fromkeys(normalize(query).split()))
         if not terms or "\x00" in query:
@@ -325,7 +330,7 @@ class Knowledge:
             versions: dict[UUID, list[PublishedData]] = {}
             documents: dict[UUID, PublishedData] = {}
             for document in sorted(
-                published_data(session, indexed=True),
+                published_data(session, indexed=True, target=target),
                 key=lambda item: (item.version.number, item.published_at, item.target),
                 reverse=True,
             ):

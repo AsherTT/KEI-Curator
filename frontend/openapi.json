@@ -2197,6 +2197,112 @@
         }
       }
     },
+    "/api/v1/curator/tasks/{task_id}/admit": {
+      "post": {
+        "tags": [
+          "Curator 对话取数"
+        ],
+        "summary": "Admit Data Source",
+        "operationId": "admit_data_source",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CuratorAdmitRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CuratorTask"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/curator/tasks/{task_id}/acquire": {
+      "post": {
+        "tags": [
+          "Curator 对话取数"
+        ],
+        "summary": "Submit Data Acquisition",
+        "operationId": "submit_data_acquisition",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CuratorAcquireRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CuratorTask"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/curator/tasks/{task_id}/cancel/{step_id}": {
       "post": {
         "tags": [
@@ -2276,6 +2382,23 @@
               "type": "string",
               "format": "uuid",
               "title": "Step Id"
+            }
+          },
+          {
+            "name": "sha256",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sha256"
             }
           }
         ],
@@ -3158,6 +3281,256 @@
         ],
         "title": "AcquisitionAttemptRead"
       },
+      "AcquisitionProgress": {
+        "properties": {
+          "phase": {
+            "type": "string",
+            "enum": [
+              "awaiting_admission",
+              "source_admitted",
+              "queued_check",
+              "checking",
+              "check_failed",
+              "discovered",
+              "acquiring",
+              "acquisition_failed",
+              "pending_quality_review",
+              "quality_blocked",
+              "published_deliverable",
+              "cancelled"
+            ],
+            "title": "Phase"
+          },
+          "status_detail": {
+            "type": "string",
+            "title": "Status Detail"
+          },
+          "blocked_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blocked Reason"
+          },
+          "candidate_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Id"
+          },
+          "proposal_sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Sha256"
+          },
+          "admitted_source_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Admitted Source Id"
+          },
+          "asset_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asset Id"
+          },
+          "subscription_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subscription Id"
+          },
+          "check_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check Id"
+          },
+          "check_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check Attempt Id"
+          },
+          "acquisition_task_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acquisition Task Id"
+          },
+          "acquisition_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acquisition Attempt Id"
+          },
+          "asset_version_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asset Version Id"
+          },
+          "processing_run_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processing Run Id"
+          },
+          "processing_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processing Attempt Id"
+          },
+          "review_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Id"
+          },
+          "derived_release_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Derived Release Id"
+          },
+          "publication_event_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publication Event Id"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "manual",
+                  "daily"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schedule"
+          },
+          "cancelled_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cancelled At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phase",
+          "status_detail"
+        ],
+        "title": "AcquisitionProgress"
+      },
       "AcquisitionRead": {
         "properties": {
           "task": {
@@ -4008,6 +4381,90 @@
         ],
         "title": "CocoSplit"
       },
+      "CuratorAcquireRequest": {
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Step Id"
+          },
+          "candidate_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Candidate Id"
+          },
+          "proposal_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Proposal Sha256"
+          },
+          "schedule": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "daily"
+            ],
+            "title": "Schedule",
+            "default": "manual"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "step_id",
+          "candidate_id",
+          "proposal_sha256"
+        ],
+        "title": "CuratorAcquireRequest"
+      },
+      "CuratorAdmitRequest": {
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Step Id"
+          },
+          "candidate_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Candidate Id"
+          },
+          "proposal_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Proposal Sha256"
+          },
+          "license_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "License Name"
+          },
+          "usage_notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "step_id",
+          "candidate_id",
+          "proposal_sha256",
+          "license_name"
+        ],
+        "title": "CuratorAdmitRequest"
+      },
       "CuratorRequest": {
         "properties": {
           "step_id": {
@@ -4212,6 +4669,36 @@
               }
             ],
             "title": "Evidence Url"
+          },
+          "need": {
+            "$ref": "#/components/schemas/DataNeed"
+          },
+          "turns": {
+            "items": {
+              "$ref": "#/components/schemas/CuratorTurn"
+            },
+            "type": "array",
+            "title": "Turns"
+          },
+          "investigation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InvestigationResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acquisition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AcquisitionProgress"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -4223,6 +4710,94 @@
           "remaining_model_calls"
         ],
         "title": "CuratorTask"
+      },
+      "CuratorTurn": {
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Step Id"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "message",
+              "admit",
+              "acquire",
+              "cancel"
+            ],
+            "title": "Action"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "satisfied",
+                  "partial",
+                  "needs_clarification",
+                  "needs_authorization",
+                  "no_results"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "processing",
+                  "failed",
+                  "cancelled"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "awaiting_admission",
+                  "source_admitted",
+                  "queued_check",
+                  "checking",
+                  "check_failed",
+                  "discovered",
+                  "acquiring",
+                  "acquisition_failed",
+                  "pending_quality_review",
+                  "quality_blocked",
+                  "published_deliverable",
+                  "cancelled"
+                ]
+              }
+            ],
+            "title": "Status"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "step_id",
+          "action",
+          "text",
+          "status",
+          "created_at"
+        ],
+        "title": "CuratorTurn"
       },
       "DataNeed": {
         "properties": {
@@ -5079,6 +5654,194 @@
           "built_at"
         ],
         "title": "IndexRead"
+      },
+      "InvestigationCandidate": {
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Candidate Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "publisher": {
+            "type": "string",
+            "title": "Publisher"
+          },
+          "connector_kind": {
+            "type": "string",
+            "enum": [
+              "official_http",
+              "huggingface",
+              "roboflow",
+              "registered"
+            ],
+            "title": "Connector Kind"
+          },
+          "origin_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Url"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OfficialTarget"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HuggingFaceTarget"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RoboflowTarget"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "kind",
+                  "mapping": {
+                    "huggingface": "#/components/schemas/HuggingFaceTarget",
+                    "official_http": "#/components/schemas/OfficialTarget",
+                    "roboflow": "#/components/schemas/RoboflowTarget"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "registered_source_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registered Source Id"
+          },
+          "coverage": {
+            "type": "string",
+            "title": "Coverage"
+          },
+          "license_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License Name"
+          },
+          "license_status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "unverified",
+              "blocked"
+            ],
+            "title": "License Status"
+          },
+          "freshness": {
+            "type": "string",
+            "title": "Freshness"
+          },
+          "quality_risks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Quality Risks"
+          },
+          "cost": {
+            "type": "string",
+            "title": "Cost"
+          },
+          "recommended": {
+            "type": "boolean",
+            "title": "Recommended",
+            "default": false
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Gaps"
+          },
+          "blocking_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blocking Reasons"
+          },
+          "upstream_revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upstream Revision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "title",
+          "publisher",
+          "connector_kind",
+          "coverage",
+          "license_status",
+          "freshness",
+          "cost"
+        ],
+        "title": "InvestigationCandidate"
+      },
+      "InvestigationResult": {
+        "properties": {
+          "proposal_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Proposal Sha256"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/InvestigationCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposal_sha256",
+          "candidates",
+          "summary"
+        ],
+        "title": "InvestigationResult"
       },
       "ManifestConfig": {
         "properties": {

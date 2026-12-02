@@ -50,6 +50,7 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 @dataclass
 class HFOrigin:
     branch: str = SHA_ONE
+    license: str | None = "cc0-1.0"
     contents: dict[str, bytes] = field(
         default_factory=lambda: {SHA_ONE: OLD_CONTENT, SHA_TWO: NEW_CONTENT}
     )
@@ -78,7 +79,7 @@ def hf_origin(monkeypatch: pytest.MonkeyPatch) -> Iterator[HFOrigin]:
                         "sha": sha,
                         "private": False,
                         "gated": False,
-                        "tags": ["license:cc0-1.0"],
+                        "tags": [f"license:{state.license}"] if state.license else [],
                         "lastModified": "2024-01-02T03:04:00Z",
                     }
                 ).encode()

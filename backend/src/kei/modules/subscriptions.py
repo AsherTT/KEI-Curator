@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import date, datetime
 from typing import Any, Literal, cast
 from uuid import UUID
@@ -358,13 +358,37 @@ class Subscriptions:
             observations=[_observation_view(row[0], row[1]) for row in observations],
         )
 
-    def create(self, data: SubscriptionCreate, key: str) -> SubscriptionRead:
+    def create(
+        self,
+        data: SubscriptionCreate,
+        key: str,
+        *,
+        session: Session | None = None,
+        reuse_target: bool = False,
+    ) -> SubscriptionRead:
         _key(key)
         # Keep legacy fingerprints for requests binding an existing asset.
         fingerprint = _digest(data.model_dump(mode="json", exclude_none=True))
         target = data.target.model_dump(mode="json")
         target_sha = _digest(target)
-        with self.sessions.begin() as session:
+        with (
+            self.sessions.begin()
+            if session is None
+            else nullcontext(session) as session
+        ):
+            same_target = None
+            if reuse_target:
+                # Existing check workers lock the subscription before its source.
+                same_target = session.scalar(
+                    select(Subscription)
+                    .where(
+                        Subscription.source_id == data.source_id,
+                        Subscription.target_sha256 == target_sha,
+                    )
+                    .order_by(Subscription.created_at, Subscription.id)
+                    .limit(1)
+                    .with_for_update()
+                )
             source = session.scalar(
                 select(Source).where(Source.id == data.source_id).with_for_update()
             )
@@ -382,6 +406,10 @@ class Subscriptions:
                 if existing.request_digest != fingerprint:
                     raise SubscriptionError(409, "幂等键已用于不同的订阅请求。")
                 return self._subscription_view(session, existing)
+            if same_target is not None:
+                if same_target.schedule != data.schedule:
+                    raise SubscriptionError(409, "已有同源同目标订阅的检查计划不同。")
+                return self._subscription_view(session, same_target)
             if data.asset_id is None:
                 asset = Asset(
                     source_id=source.id,
@@ -469,9 +497,22 @@ class Subscriptions:
             sub.enabled = data.enabled
             return self._subscription_view(session, sub)
 
-    def create_check(self, subscription_id: UUID, key: str) -> SubscriptionCheckRead:
+    def create_check(
+        self,
+        subscription_id: UUID,
+        key: str,
+        *,
+        session: Session | None = None,
+        reuse_active: bool = False,
+    ) -> SubscriptionCheckRead:
         _key(key)
-        return self._create_check(subscription_id, key, daily=False)
+        return self._create_check(
+            subscription_id,
+            key,
+            daily=False,
+            session=session,
+            reuse_active=reuse_active,
+        )
 
     def create_daily_check(
         self, subscription_id: UUID, day: date
@@ -479,9 +520,19 @@ class Subscriptions:
         return self._create_check(subscription_id, daily_check_key(day), daily=True)
 
     def _create_check(
-        self, subscription_id: UUID, key: str, *, daily: bool
+        self,
+        subscription_id: UUID,
+        key: str,
+        *,
+        daily: bool,
+        session: Session | None = None,
+        reuse_active: bool = False,
     ) -> SubscriptionCheckRead:
-        with self.sessions.begin() as session:
+        with (
+            self.sessions.begin()
+            if session is None
+            else nullcontext(session) as session
+        ):
             sub = self._sub(session, subscription_id, lock=True)
             self._require_allowed(session, sub)
             if daily and (sub.schedule != "daily" or not sub.enabled):
@@ -507,6 +558,8 @@ class Subscriptions:
                 .limit(1)
             )
             if active is not None:
+                if reuse_active:
+                    return self._check_view(session, self._check(session, active))
                 raise SubscriptionError(409, "订阅已有待执行或执行中的检查。")
             check = SubscriptionCheck(
                 subscription_id=sub.id,

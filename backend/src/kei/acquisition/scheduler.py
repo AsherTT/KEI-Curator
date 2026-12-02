@@ -20,6 +20,7 @@ from kei.adapters.database import (
 )
 from kei.adapters.leases import advisory_lease, lease_key, require_lease
 from kei.modules.acquisition import OfficialAcquisitions
+from kei.modules.curator_acquisition import bridge_ready, enqueue_discovered
 from kei.modules.subscriptions import SubscriptionError, daily_check_key
 
 _DISPATCH_KEY = lease_key(b"acquisition-dispatch:", UUID(int=0))
@@ -36,7 +37,7 @@ _RETRYABLE = {
 
 @dataclass(frozen=True)
 class Work:
-    kind: Literal["check", "fetch", "daily"]
+    kind: Literal["check", "fetch", "daily", "curator"]
     identity: UUID
     status: str
     created_at: datetime
@@ -159,6 +160,10 @@ class AcquisitionDispatcher:
                 Work("fetch", row[0], row[1], row[2])
                 for row in session.execute(fetches)
             )
+            result.extend(
+                Work("curator", identity, "discovered", created_at)
+                for identity, created_at in bridge_ready(session, _LOOKAHEAD)
+            )
             result.sort(key=lambda work: (work.created_at, work.identity))
             local = now.astimezone(_SHANGHAI)
             if local.hour < 9:
@@ -233,6 +238,8 @@ class AcquisitionDispatcher:
                 status = self.acquisitions.check(
                     identity, scheduler_run_id=run_id
                 ).status
+        elif kind == "curator":
+            status = enqueue_discovered(self.acquisitions, identity)
         elif item.status == "running":
             status = self.acquisitions.recover(identity).status
         else:

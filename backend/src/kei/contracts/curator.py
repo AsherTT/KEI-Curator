@@ -1,13 +1,15 @@
 """Structured requirements and evidence shared by the two Curator clients."""
 
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from kei.contracts.catalog import InputModel
 from kei.contracts.dataset_query import DatasetResult
 from kei.contracts.knowledge import CitationRead
+from kei.contracts.subscriptions import SubscriptionTarget
 from kei.contracts.table_query import TableFilter, TableResult
 
 DataKind = Literal["document", "table", "dataset"]
@@ -59,6 +61,99 @@ Evidence = Annotated[
 ResultStatus = Literal[
     "satisfied", "partial", "needs_clarification", "needs_authorization", "no_results"
 ]
+TaskStatus = ResultStatus | Literal["processing", "failed", "cancelled"]
+AcquisitionSchedule = Literal["manual", "daily"]
+ProposalDigest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+CandidateID = Annotated[str, Field(min_length=1, max_length=100)]
+AcquisitionPhase = Literal[
+    "awaiting_admission",
+    "source_admitted",
+    "queued_check",
+    "checking",
+    "check_failed",
+    "discovered",
+    "acquiring",
+    "acquisition_failed",
+    "pending_quality_review",
+    "quality_blocked",
+    "published_deliverable",
+    "cancelled",
+]
+TurnAction = Literal["message", "admit", "acquire", "cancel"]
+TurnStatus = TaskStatus | AcquisitionPhase
+
+
+class CuratorTurn(BaseModel):
+    step_id: UUID
+    action: TurnAction
+    text: str
+    status: TurnStatus
+    summary: str | None = None
+    created_at: datetime
+
+
+class InvestigationCandidate(BaseModel):
+    candidate_id: CandidateID
+    title: str
+    publisher: str
+    connector_kind: Literal["official_http", "huggingface", "roboflow", "registered"]
+    origin_url: str | None = None
+    target: SubscriptionTarget | None = None
+    registered_source_id: UUID | None = None
+    coverage: str
+    license_name: str | None = None
+    license_status: Literal["verified", "unverified", "blocked"]
+    freshness: str
+    quality_risks: list[str] = Field(default_factory=list)
+    cost: str
+    recommended: bool = False
+    gaps: list[str] = Field(default_factory=list)
+    blocking_reasons: list[str] = Field(default_factory=list)
+    upstream_revision: str | None = None
+
+
+class InvestigationResult(BaseModel):
+    proposal_sha256: ProposalDigest
+    candidates: list[InvestigationCandidate]
+    summary: str
+
+
+class CuratorCandidateAction(InputModel):
+    step_id: UUID
+    candidate_id: CandidateID
+    proposal_sha256: ProposalDigest
+
+
+class CuratorAdmitRequest(CuratorCandidateAction):
+    license_name: str = Field(min_length=1, max_length=200)
+    usage_notes: str | None = Field(default=None, max_length=2000)
+
+
+class CuratorAcquireRequest(CuratorCandidateAction):
+    schedule: AcquisitionSchedule = "manual"
+
+
+class AcquisitionProgress(BaseModel):
+    phase: AcquisitionPhase
+    status_detail: str
+    blocked_reason: str | None = None
+    candidate_id: CandidateID | None = None
+    proposal_sha256: ProposalDigest | None = None
+    admitted_source_id: UUID | None = None
+    asset_id: UUID | None = None
+    subscription_id: UUID | None = None
+    check_id: UUID | None = None
+    check_attempt_id: UUID | None = None
+    acquisition_task_id: UUID | None = None
+    acquisition_attempt_id: UUID | None = None
+    asset_version_id: UUID | None = None
+    processing_run_id: UUID | None = None
+    processing_attempt_id: UUID | None = None
+    review_id: UUID | None = None
+    derived_release_id: UUID | None = None
+    publication_event_id: int | None = None
+    schedule: AcquisitionSchedule | None = None
+    cancelled_at: datetime | None = None
 
 
 class CuratorResult(BaseModel):
@@ -99,10 +194,14 @@ class ModelUsage(BaseModel):
 class CuratorTask(BaseModel):
     id: UUID
     step_id: UUID
-    status: ResultStatus | Literal["processing", "failed", "cancelled"]
+    status: TaskStatus
     remaining_turns: int
     remaining_model_calls: int
     result: CuratorResult | None = None
     reason: str | None = None
     usage: ModelUsage | None = None
     evidence_url: str | None = None
+    need: DataNeed = Field(default_factory=DataNeed)
+    turns: list[CuratorTurn] = Field(default_factory=list)
+    investigation: InvestigationResult | None = None
+    acquisition: AcquisitionProgress | None = None

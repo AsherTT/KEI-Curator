@@ -462,6 +462,7 @@ class Repository:
     gated: bool
     license: str | None
     last_modified: datetime | None
+    files: tuple[str, ...] = ()
 
 
 def resolve_commit(
@@ -504,6 +505,19 @@ def resolve_commit(
                 parsed_modified = candidate.astimezone(UTC)
         except ValueError:
             parsed_modified = None
+    siblings = data.get("siblings")
+    files = ()
+    if isinstance(siblings, list) and len(siblings) <= 64:
+        files = tuple(
+            sorted(
+                item["rfilename"]
+                for item in siblings
+                if isinstance(item, dict)
+                and isinstance(item.get("rfilename"), str)
+                and len(item["rfilename"]) <= 500
+                and all(_safe_component(part) for part in item["rfilename"].split("/"))
+            )
+        )
     return Repository(
         repo,
         sha,
@@ -511,6 +525,7 @@ def resolve_commit(
         bool(data.get("gated") or False),
         license_name,
         parsed_modified,
+        files,
     )
 
 

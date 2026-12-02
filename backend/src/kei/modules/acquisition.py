@@ -5,7 +5,7 @@ import json
 import re
 import shutil
 from collections.abc import Iterator
-from contextlib import contextmanager, suppress
+from contextlib import contextmanager, nullcontext, suppress
 from datetime import timedelta
 from pathlib import Path
 from time import monotonic
@@ -413,15 +413,24 @@ class OfficialAcquisitions:
             raise SnapshotUnavailable()
         return sub, snapshot
 
-    def request(self, task_id: UUID) -> AcquisitionRead:
-        with self.sessions.begin() as session:
+    def request(
+        self,
+        task_id: UUID,
+        *,
+        session: Session | None = None,
+        retry_failed: bool = True,
+    ) -> AcquisitionRead:
+        with (
+            self.sessions.begin()
+            if session is None
+            else nullcontext(session) as session
+        ):
             task = self._task(session, task_id, lock=True)
             _, snapshot = self._validate(session, task)
             previous = self._latest(session, task.id)
-            if previous is not None and previous.status in (
-                "queued",
-                "running",
-                "succeeded",
+            if previous is not None and (
+                not retry_failed
+                or previous.status in ("queued", "running", "succeeded")
             ):
                 return self._view(session, task)
             if previous is not None and isinstance(snapshot, RoboflowSnapshot):

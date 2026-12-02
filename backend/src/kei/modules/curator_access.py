@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StringConstraints
 
 _Name = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{1,80}$")]
 _Digest = Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{64}$")]
@@ -20,18 +20,32 @@ class CuratorError(Exception):
         self.status, self.detail = status, detail
 
 
+class _AgentPermissions(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    allow_admit: StrictBool = False
+    allow_acquire: StrictBool = False
+
+
 class _AccessFile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     project: _Name
     portal_key: _Digest
     agents: dict[_Name, _Digest] = Field(default_factory=dict, max_length=32)
+    portal_can_admit: StrictBool = True
+    portal_can_acquire: StrictBool = True
+    agent_permissions: dict[_Name, _AgentPermissions] = Field(
+        default_factory=dict, max_length=32
+    )
 
 
 @dataclass(frozen=True)
 class Caller:
     project: str
     key: str
+    allow_admit: bool = False
+    allow_acquire: bool = False
 
 
 class CuratorAccess:
@@ -72,7 +86,12 @@ class CuratorAccess:
         nonce, _, signature = token.partition(".")
         if _TOKEN.fullmatch(nonce) and re.fullmatch(r"[a-f0-9]{64}", signature):
             if hmac.compare_digest(signature, self._sign(config, nonce)):
-                return Caller(config.project, f"portal:{nonce}")
+                return Caller(
+                    config.project,
+                    f"portal:{nonce}",
+                    config.portal_can_admit,
+                    config.portal_can_acquire,
+                )
         return None
 
     def authorize(self, authorization: str | None, cookie: str | None) -> Caller:
@@ -83,7 +102,13 @@ class CuratorAccess:
                 digest = hashlib.sha256(token.encode()).hexdigest()
                 for agent, expected in config.agents.items():
                     if hmac.compare_digest(digest, expected):
-                        return Caller(config.project, f"agent:{agent}")
+                        permissions = config.agent_permissions.get(agent)
+                        return Caller(
+                            config.project,
+                            f"agent:{agent}",
+                            permissions is not None and permissions.allow_admit,
+                            permissions is not None and permissions.allow_acquire,
+                        )
         elif cookie and (caller := self._portal(config, cookie)):
             return caller
         raise CuratorError(401, "Curator 调用方凭据缺失、无效或已撤权。")

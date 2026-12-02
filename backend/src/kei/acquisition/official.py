@@ -5,7 +5,7 @@ import json
 import re
 import ssl
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from email.message import Message
 from email.utils import parsedate_to_datetime
 from http.client import HTTPException, HTTPResponse, HTTPSConnection
@@ -33,6 +33,18 @@ _ORIGIN = "https://www.gov.uk/government/statistics/business-population-estimate
 
 
 @dataclass(frozen=True)
+class OfficialCoverage:
+    title: str
+    publisher: str
+    keywords: tuple[str, ...]
+    coverage: str
+    license_name: str
+    published_on: date
+    quality_risks: tuple[str, ...]
+    cost: str
+
+
+@dataclass(frozen=True)
 class OfficialResource:
     key: str
     origin_url: str
@@ -41,6 +53,21 @@ class OfficialResource:
     asset_kind: Literal["text", "table"]
     allowed_hosts: tuple[str, ...]
     max_bytes: int = _MAX_BYTES
+    investigation: OfficialCoverage | None = None
+
+
+_BPE_KEYWORDS = (
+    "business population estimates",
+    "bpe",
+    "英国企业人口",
+    "英国企业数量",
+    "英国企业统计",
+    "英国商业人口",
+)
+_BPE_PUBLISHER = "UK Department for Business and Trade"
+_BPE_LICENSE = "Open Government Licence v3.0"
+_BPE_PUBLISHED = date(2025, 10, 2)
+_BPE_COST = "公开，无 API 费用。仅允许受控目录中的 HTTPS 资源。"
 
 
 RESOURCES: dict[str, OfficialResource] = {
@@ -56,6 +83,16 @@ RESOURCES: dict[str, OfficialResource] = {
         filename="business-population-estimates-2025.json",
         asset_kind="text",
         allowed_hosts=("www.gov.uk",),
+        investigation=OfficialCoverage(
+            title="英国 2025 企业人口估计统计摘要",
+            publisher=_BPE_PUBLISHER,
+            keywords=_BPE_KEYWORDS,
+            coverage="英国及各地区 2025 年年初私营企业数量和统计方法。",
+            license_name=_BPE_LICENSE,
+            published_on=_BPE_PUBLISHED,
+            quality_risks=("年度统计仍在开发中，与其他机构统计的口径可能不同。",),
+            cost=_BPE_COST,
+        ),
     ),
     "bpe-2025-table": OfficialResource(
         key="bpe-2025-table",
@@ -67,6 +104,18 @@ RESOURCES: dict[str, OfficialResource] = {
         filename="BPE_2025_detailed_tables.xlsx",
         asset_kind="table",
         allowed_hosts=("assets.publishing.service.gov.uk",),
+        investigation=OfficialCoverage(
+            title="英国 2025 企业人口估计明细表",
+            publisher=_BPE_PUBLISHER,
+            keywords=_BPE_KEYWORDS,
+            coverage=(
+                "英国及各地区 2025 年年初私营企业，含规模、法律形式、行业和地理划分。"
+            ),
+            license_name=_BPE_LICENSE,
+            published_on=_BPE_PUBLISHED,
+            quality_risks=("年度统计仍在开发中。XLSX 需确认工作表、统计口径和源行。",),
+            cost=_BPE_COST,
+        ),
     ),
 }
 
