@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { AppearanceProvider } from '@/features/appearance/Appearance'
 
 const HomePage = lazy(() => import('./features/home/HomePage'))
+const AuthPage = lazy(() => import('./features/auth/AuthPage'))
 const PortalLayout = lazy(() => import('./features/portal/PortalLayout').then(module => ({ default: module.PortalLayout })))
 const OverviewPage = lazy(() => import('./features/portal/OverviewPage').then(module => ({ default: module.OverviewPage })))
 const AssetLibraryPage = lazy(() => import('./features/portal/AssetLibraryPage').then(module => ({ default: module.AssetLibraryPage })))
@@ -88,6 +89,8 @@ export function App() {
       <Suspense fallback={<LoadingPage />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<AuthPage />} />
+          <Route path="/register" element={<AuthPage />} />
           <Route path="/portal" element={<PortalLayout />}>
             <Route index element={<OverviewPage />} />
             <Route path="assets" element={<AssetLibraryPage />} />

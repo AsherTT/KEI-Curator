@@ -29,7 +29,9 @@ body:has(.portal-shell){--primary:var(--kei-accent,#46566b);--primary-foreground
 .portal-sidebar-nav .portal-nav-group-title{padding:27px 14px 8px;font-size:12px;line-height:19.2px;color:#616b76}
 .portal-shell [data-slot=sidebar-footer]{padding:24px 0 0;gap:0;margin-top:auto}
 .portal-local{display:flex;align-items:center;gap:10px;padding:17px 12px 0;border-top:1px solid #a6b3c52a;color:var(--portal-muted);font-size:12px;line-height:19.2px}
-.portal-local i{width:7px;height:7px;background:var(--portal-accent);border-radius:50%;flex:none}.portal-local>span{margin-left:auto}
+.portal-local i{width:7px;height:7px;background:var(--portal-accent);border-radius:50%;flex:none}.portal-local .portal-account{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.portal-local>a,.portal-local>button{flex:none;margin-left:auto;color:var(--portal-accent);cursor:pointer}
+.portal-local>a:hover,.portal-local>button:hover{text-decoration:underline}
 .portal-header{height:72px;min-height:72px;padding:12px 30px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #d4dae15c;background:#ffffffb8;backdrop-filter:blur(26px);position:sticky;top:0;z-index:4}
 .portal-header h1{font-size:16px;font-weight:600;letter-spacing:0;white-space:nowrap}
 .portal-icon-button{display:grid;place-items:center;flex:none;min-width:44px;min-height:44px;padding:1px 6px;border:1px solid transparent;border-radius:50%;background:none;color:var(--portal-muted);cursor:pointer}
@@ -45,6 +47,9 @@ body:has(.portal-shell){--primary:var(--kei-accent,#46566b);--primary-foreground
 .portal-primary:hover{background:var(--portal-accent-strong)}
 .portal-header-tools .portal-button{font-size:13px;min-height:40px;padding:8px 17px}.portal-header-tools .portal-button:after,.portal-search-action:before{content:"";position:absolute;inset:-2px 0}
 .portal-content{min-width:0}
+@media (max-width:560px) {
+  .portal-content:has(> [data-session-notice]) { max-height:calc(100svh - 64px); overflow-y:auto; }
+}
 .workspace-page{padding:27px 32px 22px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .workspace-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .workspace-heading h2{font-size:28px;line-height:1.25;font-weight:650;letter-spacing:-1px;margin:0}

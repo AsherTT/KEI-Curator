@@ -1,0 +1,24 @@
+.breath-orb {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #46566b;
+}
+.breath-orb::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: #46566b30;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .breath-orb::after { animation: kei-orb-breathe 4.6s ease-in-out infinite; }
+}
+[data-less-motion="true"] .breath-orb::after { animation: none; }
+@keyframes kei-orb-breathe {
+  0%, 100% { transform: scale(.8); opacity: .45; }
+  50% { transform: scale(1.35); opacity: .9; }
+}
